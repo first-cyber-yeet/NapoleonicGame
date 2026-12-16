@@ -6,7 +6,7 @@
 #define AppExeName "NapoleonicConquest.exe"
 
 [Setup]
-AppId={{A1B3C5D7-9E21-4F60-8A13-1800C0NQUEST}}
+AppId={{A1B3C5D7-9E21-4F60-8A13-1800C0CE0001}}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher=Napoleonic Conquest
