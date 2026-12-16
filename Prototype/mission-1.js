@@ -25,6 +25,14 @@ function storageGet(key){try{return localStorage.getItem(key)}catch{return fallb
 function storageSet(key,value){try{localStorage.setItem(key,value)}catch{fallbackStore[key]=value}}
 try{const saved=JSON.parse(storageGet('nc-options'));if(saved)state.options={...state.options,...saved}}catch{}
 const svg=document.getElementById('map'),ns='http://www.w3.org/2000/svg';
+const mapView={x:0,y:0,w:1250,h:610};
+let panDrag=null;
+function applyMapView(){svg.setAttribute('viewBox',`${mapView.x} ${mapView.y} ${mapView.w} ${mapView.h}`)}
+svg.addEventListener('wheel',e=>{e.preventDefault();const rect=svg.getBoundingClientRect();const px=(e.clientX-rect.left)/rect.width*mapView.w+mapView.x;const py=(e.clientY-rect.top)/rect.height*mapView.h+mapView.y;const factor=e.deltaY<0?.9:1.1;const nextW=Math.max(520,Math.min(2200,mapView.w*factor));const ratio=nextW/mapView.w;mapView.x=px-(px-mapView.x)*ratio;mapView.y=py-(py-mapView.y)*ratio;mapView.w=nextW;mapView.h=610*nextW/1250;applyMapView()},{passive:false});
+svg.addEventListener('pointerdown',e=>{if(e.button===1){e.preventDefault();panDrag={x:e.clientX,y:e.clientY,vx:mapView.x,vy:mapView.y};svg.setPointerCapture(e.pointerId)}});
+svg.addEventListener('pointermove',e=>{if(!panDrag)return;mapView.x=panDrag.vx-(e.clientX-panDrag.x)/svg.clientWidth*mapView.w;mapView.y=panDrag.vy-(e.clientY-panDrag.y)/svg.clientHeight*mapView.h;applyMapView()});
+svg.addEventListener('pointerup',()=>panDrag=null);
+svg.addEventListener('pointercancel',()=>panDrag=null);
 function faction(id){return factions.find(f=>f.id===id)}
 function region(id){return regions.find(r=>r.id===id)}
 function addSvg(tag,attrs,parent=svg){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.appendChild(el);return el}
