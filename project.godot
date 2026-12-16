@@ -7,7 +7,7 @@ config/name="Napoleonic Conquest"
 run/main_scene="res://src/Napoleonic.Godot/Scenes/Main.tscn"
 
 [dotnet]
-project/assembly_name="NapoleonicGame"
+project/assembly_name="NapoleonicConquest"
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
