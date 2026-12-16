@@ -25,3 +25,8 @@ A rectangular bounding box alone also captures West/Central African regions and 
 Natural Earth Admin-1 is a modern geometric reference, not a map of Europe in 1800. Political ownership remains separate in `Data/Scenarios/`; manual game-region changes are tracked in `region-overrides.json`. The Altbayern/Franken/Schwaben split is a requirement only: no child geometry is invented. Bavaria is one Natural Earth Admin-1 polygon and needs a separately sourced or project-authored subdivision.
 
 Natural Earth describes the Admin-1 theme as beta. Review disputed boundaries and missing microstates before release. Isolated/no-land-neighbor polygons are often legitimate islands or disconnected territories; they are not automatically import failures. They will need sea-lane adjacency or a documented exception in the game layer.
+
+
+## Historical curation catalogue
+
+See [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md) and [historical-region-catalogue.json](historical-region-catalogue.json) for the Game Director's first researched region-identity tranche. These records are candidates, not approved polygons or ownership. Do not feed them into production geometry generation until their status is explicitly approved. The current tranche has 53 candidate concepts covering Central Europe, Habsburg lands, Prussian partition lands and the Batavian Republic.
