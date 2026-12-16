@@ -187,6 +187,33 @@ jobs:
           if (!$installer) { throw "Installer executable was not created." }
           Get-FileHash $installer.FullName -Algorithm SHA256 | Format-List
 
+      - name: Install, launch and uninstall smoke test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $installer = Get-ChildItem build/installer -Filter "NapoleonicConquest-Setup-*.exe" | Select-Object -First 1
+          if (!$installer) { throw "Installer executable missing before installation test." }
+
+          $testRoot = Join-Path $env:RUNNER_TEMP "NapoleonicConquest-InstallSmoke"
+          $installDir = Join-Path $testRoot "Installed"
+          New-Item -ItemType Directory -Force $testRoot | Out-Null
+          $installArgs = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR="' + $installDir + '"'
+          $install = Start-Process -FilePath $installer.FullName -ArgumentList $installArgs -Wait -PassThru -WindowStyle Hidden
+          if ($install.ExitCode -ne 0) { throw "Silent installation failed with exit code $($install.ExitCode)." }
+
+          $installedExe = Join-Path $installDir "NapoleonicConquest.exe"
+          $uninstaller = Join-Path $installDir "unins000.exe"
+          if (!(Test-Path $installedExe)) { throw "Installed game executable was not found." }
+          if (!(Test-Path $uninstaller)) { throw "Installed uninstaller was not found." }
+
+          $launch = Start-Process -FilePath $installedExe -ArgumentList @("--headless", "--quit-after", "3") -Wait -PassThru -WindowStyle Hidden
+          if ($launch.ExitCode -ne 0) { throw "Installed game launch smoke test failed with exit code $($launch.ExitCode)." }
+
+          $remove = Start-Process -FilePath $uninstaller -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait -PassThru -WindowStyle Hidden
+          if ($remove.ExitCode -ne 0) { throw "Silent uninstallation failed with exit code $($remove.ExitCode)." }
+          if (Test-Path $installedExe) { throw "Game executable still exists after uninstall." }
+          Write-Host "Installer install, application launch and uninstall smoke tests passed."
+
       - name: Upload Windows installer artifact
         uses: actions/upload-artifact@v4
         with:
