@@ -671,9 +671,7 @@
       "geometry_reference_admin0_a3": [
         "AUT"
       ],
-      "geometry_reference_source_feature_ids": [
-        "aut-2325"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Modern Carinthia is a coarse anchor; historic extent should be checked.",
       "historical_basis": "Part of Inner Austria and a Habsburg hereditary land.",
       "design_note": "",
@@ -752,9 +750,7 @@
       "geometry_reference_admin0_a3": [
         "AUT"
       ],
-      "geometry_reference_source_feature_ids": [
-        "aut-2330"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Natural Earth Lower Austria is a usable modern anchor; historic provincial extent and boundary still require review.",
       "historical_basis": "Hereditary Habsburg land centred on Vienna; part of the Habsburg monarchy and the Austrian Circle of the Holy Roman Empire.",
       "design_note": "",
@@ -815,9 +811,7 @@
       "geometry_reference_admin0_a3": [
         "AUT"
       ],
-      "geometry_reference_source_feature_ids": [
-        "aut-2323"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Modern Styria is a coarse geometry anchor; inspect historical boundary and frontier districts.",
       "historical_basis": "Part of Inner Austria and a Habsburg hereditary land.",
       "design_note": "",
@@ -837,9 +831,7 @@
         "AUT",
         "ITA"
       ],
-      "geometry_reference_source_feature_ids": [
-        "aut-2329"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Combine/partition historic Tyrol with appropriate south-of-Alps geometry; preserve the Italian-speaking southern parts inside the historic territory where applicable.",
       "historical_basis": "Habsburg hereditary county/land, including northern and southern Tyrolean areas. Its historic reach differs from modern Austrian Tyrol and Trentino-South Tyrol.",
       "design_note": "",
@@ -858,9 +850,7 @@
       "geometry_reference_admin0_a3": [
         "AUT"
       ],
-      "geometry_reference_source_feature_ids": [
-        "aut-2326"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Use modern Upper Austria as a first geometry anchor; check historical Innviertel/Inn boundary.",
       "historical_basis": "Hereditary Habsburg land; preserve its identity separately from Lower Austria and from the Innviertel, which Austria acquired from Bavaria in 1779.",
       "design_note": "",
@@ -902,9 +892,7 @@
         "AUT",
         "DEU"
       ],
-      "geometry_reference_source_feature_ids": [
-        "aut-2320"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Modern Vorarlberg is a coarse anchor; inspect the patchwork of Further Austrian lands and Swabian possessions.",
       "historical_basis": "Vorarlberg and the wider Further Austrian possessions must not be treated as one unified modern administrative unit in 1800.",
       "design_note": "",
@@ -988,9 +976,7 @@
       "geometry_reference_admin0_a3": [
         "DEU"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1576"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Split historical Welf principalities where strategically useful; identify boundaries from a dated historical atlas.",
       "historical_basis": "The Welf lands were divided into multiple principalities and lines; avoid representing all Lower Saxony as one Hanoverian territory.",
       "design_note": "",
@@ -1010,9 +996,7 @@
       "geometry_reference_admin0_a3": [
         "DEU"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1576"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Reconstruct the 1800 Electorate boundaries and exclaves; Lower Saxony is only a broad source anchor.",
       "historical_basis": "A prince-electorate of the Empire in personal union with the British crown under George III. Personal union must be distinguished from annexation or ordinary British province status.",
       "design_note": "",
@@ -1035,9 +1019,7 @@
       "geometry_reference_admin0_a3": [
         "DEU"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1574"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Split modern Hesse and reconstruct Hesse-Kassel/Hesse-Darmstadt plus enclaves; map independent Waldeck and other small territories if relevant.",
       "historical_basis": "Hessian territories were divided among distinct lines; the labels Hesse-Kassel and Hesse-Darmstadt must remain distinct if the campaign scale can support it.",
       "design_note": "",
@@ -1058,9 +1040,7 @@
         "DEU",
         "DNK"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1579"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Separate Holstein from Schleswig using historical boundaries; note Danish dynastic control and imperial membership separately.",
       "historical_basis": "Holstein was a duchy within the Empire, held by the Danish king; Schleswig and Holstein must not be treated as one identical constitutional territory.",
       "design_note": "",
@@ -1080,9 +1060,7 @@
       "geometry_reference_admin0_a3": [
         "DEU"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-3488"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Use the modern Mecklenburg-Western Pomerania polygon only as a rough anchor; separate Pomerania and both Mecklenburg duchies in the historic overlay.",
       "historical_basis": "Two distinct Mecklenburg duchies existed; a combined game area is a possible abstraction only if their separate political status is preserved in scenario notes.",
       "design_note": "",
@@ -1101,10 +1079,7 @@
       "geometry_reference_admin0_a3": [
         "DEU"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1601",
-        "deu-1600"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Reconstruct the 1800 electorate and its outlying territories; modern Saxony/Saxony-Anhalt are only anchors.",
       "historical_basis": "The Electorate of Saxony was a major imperial estate. Its extent did not equal the modern Free State of Saxony.",
       "design_note": "",
@@ -1124,10 +1099,7 @@
       "geometry_reference_admin0_a3": [
         "DEU"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1577",
-        "deu-1600"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Aggregate only where strategic scale requires it; retain source identities and avoid assigning all Thuringia to Electoral Saxony.",
       "historical_basis": "Thuringia was a patchwork of Ernestine Saxon lines and other small states, not one unified territorial state.",
       "design_note": "",
@@ -1147,9 +1119,7 @@
       "geometry_reference_admin0_a3": [
         "DEU"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1573"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Split Baden from Württemberg and from Further Austria using 1800 boundaries.",
       "historical_basis": "Baden was a separate margraviate; nearby Breisgau and other Further Austrian/imperial territories must be separately considered.",
       "design_note": "",
@@ -1217,9 +1187,7 @@
         "AUT"
       ],
       "geometry_reference_source_feature_ids": [
-        "deu-1573",
-        "deu-1591",
-        "aut-2320"
+        "deu-1591"
       ],
       "geometry_method": "Identify major territories, free cities, abbeys, Württemberg, Baden and Further Austrian lands; use an imperial-estate historical map.",
       "historical_basis": "The Swabian Circle was a multi-polity patchwork, not equivalent to the modern Bavarian administrative district of Swabia or the modern state Baden-Württemberg.",
@@ -1241,9 +1209,7 @@
       "geometry_reference_admin0_a3": [
         "DEU"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1573"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Reconstruct Württemberg and its exclaves inside the modern Baden-Württemberg source polygon.",
       "historical_basis": "Duchy of Württemberg was an imperial estate in 1800; do not conflate it with all present-day Baden-Württemberg.",
       "design_note": "",
@@ -1263,11 +1229,7 @@
       "geometry_reference_admin0_a3": [
         "DEU"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1580",
-        "deu-1572",
-        "deu-1574"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Use historical territorial boundaries; modern Rhineland-Palatinate and North Rhine-Westphalia are anchor layers only.",
       "historical_basis": "Mainz, Trier, Cologne, Palatinate and numerous smaller secular/clerical states created a complex Rhine corridor. Fortress and river-crossing value should influence region design.",
       "design_note": "",
@@ -1288,9 +1250,7 @@
       "geometry_reference_admin0_a3": [
         "DEU"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1572"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Identify major territories (for example Münster, Paderborn, Lippe, Mark, Berg and others) and create strategic regions at campaign scale.",
       "historical_basis": "The Lower Rhenish-Westphalian space contained numerous secular and ecclesiastical territories and free cities; a single modern North Rhine-Westphalia polygon is not a defensible 1800 region.",
       "design_note": "",
@@ -1540,9 +1500,7 @@
       "geometry_reference_admin0_a3": [
         "DEU"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-3487"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Use Natural Earth DEU source geography as a coarse anchor only; reconstruct the 1800 Brandenburg boundary and exclaves from dated historical boundaries.",
       "historical_basis": "The Hohenzollern Margraviate/Electorate of Brandenburg formed the dynastic core. Brandenburg-Prussia was an aggregate of distinct and often disconnected territories; Prussia outside the Empire must be distinguished from Brandenburg inside it.",
       "design_note": "",
