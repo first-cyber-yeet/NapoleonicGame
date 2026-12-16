@@ -4,21 +4,22 @@ const factions=[
 {id:'at',name:'Österreich',color:'#d2c9b8'},{id:'pr',name:'Preußen',color:'#53677e'},
 {id:'ba',name:'Bayern',color:'#6e9bc5'},{id:'ru',name:'Russland',color:'#557b55'},
 {id:'ot',name:'Osmanisches Reich',color:'#a58a55'},{id:'es',name:'Spanien',color:'#b77a38'},
-{id:'se',name:'Schweden',color:'#638caa'},{id:'pt',name:'Portugal',color:'#4e8a65'},
+{id:'se',name:'Schweden',color:'#638caa'},{id:'dn',name:'Dänemark-Norwegen',color:'#527d91'},{id:'pt',name:'Portugal',color:'#4e8a65'},
 {id:'ma',name:'Marokko',color:'#8a674e'},{id:'dz',name:'Algier',color:'#8d765b'},
-{id:'tn',name:'Tunis',color:'#9b8757'},{id:'eg',name:'Ägypten',color:'#a78a4d'}
+{id:'tn',name:'Tunis',color:'#9b8757'},{id:'eg',name:'Ägypten',color:'#a78a4d'},
+{id:'br',name:'Batavische Republik',color:'#b47b42'},{id:'tu',name:'Toskana',color:'#8a8c68'},{id:'na',name:'Königreich Neapel',color:'#9b684e'},{id:'tr',name:'Tripolitanien',color:'#8e7853'}
 ];
 const regions=[
-['scot','Schottland','gb',1,'highlands',1,0],['sweden','Schweden','se',2,'forest',3,0],['norway','Norwegen','se',1,'mountain',2,1],
-['ireland','Irland','gb',1,'hills',0,1],['england','England','gb',3,'plains',1,2],['denmark','Dänemark','se',1,'plains',4,1],['eastpr','Ostpreußen','pr',2,'plains',6,1],
+['scot','Schottland','gb',1,'highlands',1,0],['sweden','Schweden','se',2,'forest',3,0],['norway','Norwegen','dn',1,'mountain',2,1],
+['ireland','Irland','gb',1,'hills',0,1],['england','England','gb',3,'plains',1,2],['denmark','Dänemark','dn',1,'plains',4,1],['eastpr','Ostpreußen','pr',2,'plains',6,1],
 ['brittany','Bretagne','fr',2,'hills',2,3],['normandy','Normandie','fr',2,'plains',3,3],['paris','Île-de-France','fr',3,'plains',4,3],['burgundy','Burgund','fr',2,'hills',5,3],['provence','Provence','fr',2,'hills',6,4],
-['portugal','Portugal','pt',2,'hills',0,5],['castile','Kastilien','es',3,'plains',1,5],['catalonia','Katalonien','es',2,'hills',2,4],['holland','Holland','gb',2,'plains',4,2],['flanders','Flandern','at',1,'plains',5,2],['hanover','Hannover','pr',2,'plains',6,2],
+['portugal','Portugal','pt',2,'hills',0,5],['castile','Kastilien','es',3,'plains',1,5],['catalonia','Katalonien','es',2,'hills',2,4],['holland','Holland','br',2,'plains',4,2],['flanders','Flandern','fr',1,'plains',5,2],['hanover','Hannover','pr',2,'plains',6,2],
 ['brandenburg','Brandenburg','pr',3,'plains',7,2],['saxony','Sachsen','pr',2,'hills',7,3],['franken','Franken','ba',2,'hills',8,3],['altbayern','Altbayern','ba',3,'hills',8,4],['schwaben','Schwaben','ba',2,'hills',7,4],
 ['bohemia','Böhmen','at',2,'mountain',8,2],['austria','Österreich','at',3,'hills',9,3],['tyrol','Tirol','at',1,'mountain',9,4],['swiss','Schweiz','at',1,'mountain',6,4],
-['piedmont','Piemont','at',1,'mountain',5,5],['tuscany','Toskana','at',1,'hills',6,5],['naples','Neapel','es',2,'hills',7,6],
+['piedmont','Piemont','fr',1,'mountain',5,5],['tuscany','Toskana','tu',1,'hills',6,5],['naples','Neapel','na',2,'hills',7,6],
 ['poland','Warschau','pr',2,'plains',9,1],['belarus','Weißrussland','ru',3,'forest',10,1],['ukraine','Ukraine','ru',3,'plains',10,2],['moscow','Großrussland','ru',4,'forest',11,0],
 ['serbia','Serbien','ot',1,'hills',10,4],['rumelia','Rumelien','ot',3,'hills',11,4],['anatolia','Anatolien','ot',3,'hills',12,4],['levant','Syrien','ot',2,'desert',13,4],
-['morocco','Marokko','ma',2,'desert',1,7],['algiers','Algier','dz',2,'desert',3,7],['tunis','Tunis','tn',1,'desert',5,7],['tripoli','Tripolitanien','ot',1,'desert',7,7],['egypt','Ägypten','eg',3,'desert',9,7]
+['morocco','Marokko','ma',2,'desert',1,7],['algiers','Algier','dz',2,'desert',3,7],['tunis','Tunis','tn',1,'desert',5,7],['tripoli','Tripolitanien','tr',1,'desert',7,7],['egypt','Ägypten','eg',3,'desert',9,7]
 ].map(([id,name,owner,troops,terrain,q,r])=>({id,name,owner,troops,terrain,q,r}));
 const key=(q,r)=>q+','+r;
 const byCoord=new Map(regions.map(x=>[key(x.q,x.r),x]));
