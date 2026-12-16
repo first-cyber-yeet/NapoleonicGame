@@ -71,13 +71,44 @@ public sealed class CampaignStateTests
     }
 
     [Fact]
-    public void EndTurnAdvancesFactionAndTurnCounter()
+    public void EndTurnRunsAiAndReturnsControlToPlayer()
     {
         var campaign = CreateCampaign();
-        campaign.EndTurn();
-        Assert.Equal("b", campaign.ActiveFactionId);
-        campaign.EndTurn();
+        var before = campaign.GetBattalions("east");
+
+        campaign.EndTurn(new Random(1234));
+
         Assert.Equal("a", campaign.ActiveFactionId);
         Assert.Equal(2, campaign.TurnNumber);
+        Assert.Equal(3, campaign.ReinforcementsRemaining);
+        Assert.True(campaign.GetBattalions("east") >= before + 3);
+    }
+
+    [Fact]
+    public void AiPlannerChoosesAnExposedBorderForReinforcements()
+    {
+        var campaign = CreateCampaign();
+        var ai = new CampaignAi(AiDifficulty.Normal);
+
+        Assert.Equal("east", ai.ChooseReinforcementRegion(campaign, "b"));
+    }
+
+    [Fact]
+    public void AiCanOnlySelectAnAdjacentEnemyAsAttackTarget()
+    {
+        var campaign = CampaignState.Create(
+            [new Faction("a", "A"), new Faction("b", "B")],
+            [
+                new CampaignRegion("west", "West", "a", 3, "plains", ["east"]),
+                new CampaignRegion("east", "East", "b", 1, "plains", ["west"]),
+                new CampaignRegion("rear", "Rear", "a", 1, "plains", ["west"])
+            ],
+            "a");
+        var ai = new CampaignAi(AiDifficulty.Hard);
+        var choice = ai.ChooseAttack(campaign, "a");
+
+        Assert.NotNull(choice);
+        Assert.Equal("west", choice.Value.SourceId);
+        Assert.Equal("east", choice.Value.TargetId);
     }
 }
