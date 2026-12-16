@@ -8,7 +8,7 @@
 
 ## 1. Purpose and status
 
-This is the Game Director's first researched region framework for the 1800 campaign. It contains **52 candidate region concepts**. It is not yet a production geometry layer and it does not assign final faction ownership.
+This is the Game Director's first researched region framework for the 1800 campaign. It contains **53 candidate region concepts**. It is not yet a production geometry layer and it does not assign final faction ownership.
 
 It answers three questions separately:
 
@@ -97,6 +97,12 @@ Eems, Oude IJssel, Rhine, Amstel, Texel, Delf, Dommel, and Schelde en Maas. It a
 A historical account explains that this 1798 department division did not follow the older provincial borders and applied during the relevant constitutional period beginning in 1799. [Maarten van Boven, dissertation](https://www.bossche-encyclopedie.nl/personen/documenten/boven,%20maarten%20van%20(1944)/proefschrift.pdf)
 
 **Recommendation:** the eight departments are a defensible first-pass Dutch game geography for 1800, but only after digitising the historic boundaries. The twelve modern Dutch provinces are not a substitute for the 1798 department borders.
+
+
+
+### Venetian territories and the Treaty of Campo Formio (1797)
+
+Dalmatia and the eastern Adriatic possessions were transferred to Austria by Article VI of the Treaty of Campo Formio on 17 October 1797. The treaty also transferred Venice and defined mainland Venetian territories, but not every former Venetian territory: the Cisalpine Republic received the western/southern mainland area bounded in the treaty by the Adige/Po frontier. The catalogue therefore separates Dalmatia from the Venetian mainland block and does not collapse all former Venetian possessions into a single Austrian region. The political-control scenario must still distinguish the treaty settlement from later military events and should cite Article VI directly: [Treaty of Campo Formio, 17 October 1797, Article VI](https://documentsdedroitinternational.fr/ressources/TdP/1797-10-17-TraitedeCampo-Formio.pdf).
 
 ## 8. Geometry and source policy
 
