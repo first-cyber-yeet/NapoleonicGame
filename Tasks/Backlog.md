@@ -3,9 +3,10 @@
 ## Section 1 — playable regional campaign slice
 - [x] TASK-010: Lock the campaign date, extent, region model and map licensing policy.
 - [x] TASK-011: Implement engine-independent campaign state, garrisons, deployment, turns and attack/capture rules.
-- [ ] TASK-012: Import Natural Earth 1:10m Admin-1 source data and build the curated Europe–North Africa–Near East game-region layer.
-- [x] TASK-012A: Add a pinned Natural Earth v5.1.1 importer, polygon clipping, stable IDs, shared-border adjacency and GeoJSON QA preview.
-- [ ] TASK-012B: Run and inspect the generated GIS artifact; reconcile missing microstates, coastal edges, Bavarian splits and the final custom game-region catalogue.
+- [ ] TASK-012: Build the curated Europe–North Africa–Near East game-region layer from the Natural Earth geometry base.
+- [x] TASK-012A: Import pinned Natural Earth v5.1.1 polygons with an explicit 70-country geographic scope, clipping, stable IDs, land adjacency and a generated GeoJSON artifact (2,083 polygons validated).
+- [x] TASK-012B: Add geometry/adjacency validation, isolate-region audit, and a projected SVG QA viewer using Lambert azimuthal equal-area.
+- [ ] TASK-012C: Resolve missing microstates and disputed/coastal edge cases; create source-backed Bavarian splits and curated gameplay merges; validate final region catalogue.
 - [ ] TASK-013: Author and historically validate the 1800 faction ownership scenario separately from modern region geometry.
 - [ ] TASK-014: Build the production Godot regional map view with pan, zoom, hover and selected-region styling.
 - [ ] TASK-015: Build production Godot region inspector, faction overview, reinforcement panel and attack confirmation.
