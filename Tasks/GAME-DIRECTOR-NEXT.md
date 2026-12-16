@@ -3,7 +3,7 @@
 **Owner:** Game Director (ChatGPT)  
 **Branch:** `agent/game-director-historical-regions`  
 **Current milestone:** M1 — Strategic Map Foundation  
-**Current catalogue:** `Data/Maps/historical-region-catalogue.json` (version 0.3.0)  
+**Current catalogue:** `Data/Maps/historical-region-catalogue.json` (version 0.4.0)  
 **Status:** Draft historical concept catalogue; not approved production geometry or political ownership.
 
 ## Responsibility
@@ -36,11 +36,10 @@ The structured register was checked for unique region IDs and valid source refer
 
 Continue in this order:
 
-1. **Iberia:** separate Portugal, Spain's major strategic regions, Catalonia/Pyrenees, Gibraltar and the Balearics; verify sovereignty/control and any French occupation or alliance arrangements.
-2. **Scandinavia and Baltic:** Denmark-Norway, Sweden, Finland as a Swedish crown land, Swedish Pomerania, Baltic provinces, and relevant islands/straits.
-3. **North Africa:** Morocco, Algiers, Tunis, Tripolitania and Egypt; distinguish Ottoman suzerainty, local dynastic authority, Regency control, Mamluk power and actual military occupation. Do not equate them all with uniform Ottoman administration.
-4. **Levant and Ottoman Balkans:** identify major province-level or strategic regions, autonomous/tributary areas and local authorities; distinguish local control from Ottoman claims.
-5. **Microstates and city/fortress nodes:** Andorra, Monaco, San Marino, Vatican/Rome, Malta, key imperial/free cities, key ports and strategic crossings.
+1. **Scandinavia and Baltic:** Denmark-Norway, Sweden, Finland as a Swedish crown land, Swedish Pomerania, Baltic provinces, and relevant islands/straits.
+2. **North Africa:** Morocco, Algiers, Tunis, Tripolitania and Egypt; distinguish Ottoman suzerainty, local dynastic authority, Regency control, Mamluk power and actual military occupation. Do not equate them all with uniform Ottoman administration.
+3. **Levant and Ottoman Balkans:** identify major province-level or strategic regions, autonomous/tributary areas and local authorities; distinguish local control from Ottoman claims.
+4. **Microstates and city/fortress nodes:** Andorra, Monaco, San Marino, Vatican/Rome, Malta, key imperial/free cities, key ports and strategic crossings.
 
 ## Required method for each region
 
