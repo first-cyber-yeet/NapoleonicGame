@@ -13,7 +13,7 @@ The main-menu buttons are currently scaffolding: campaign setup, save/load, and 
 - Godot 4.8 .NET edition
 - .NET 10 SDK (64-bit when using the 64-bit Godot editor)
 
-Open `project.godot` with the Godot .NET editor. The Godot application project is `NapoleonicGame.csproj`; the full solution is `NapoleonicConquest.sln`.
+Open `project.godot` with the Godot .NET editor. The Godot application project is `NapoleonicConquest.csproj`; the full solution is `NapoleonicConquest.sln`.
 
 ## Architecture
 
