@@ -45,7 +45,7 @@ function renderMap(){
  addSvg('rect',{x:0,y:0,width:1200,height:610,fill:'#182a36'});
  for(let i=0;i<30;i++){const x=20+(i%6)*175,y=18+Math.floor(i/6)*115;addSvg('path',{d:`M ${x} ${y+48} q 35 -24 72 0 t 72 0`,stroke:'#263f4c','stroke-width':1,fill:'none',opacity:.45})}
  regions.forEach(r=>{
-  const cx=65+r.q*77+(r.r%2)*0,cy=65+r.r*68;
+  const cx=65+r.q*66+r.r*33,cy=65+r.r*57;
   const g=addSvg('g',{});
   const f=faction(r.owner);
   const p=addSvg('polygon',{points:hexPoints(cx,cy),fill:f.color,class:'hex'+(state.selected===r.id?' selected':'')+(state.target===r.id?' target':'')},g);
