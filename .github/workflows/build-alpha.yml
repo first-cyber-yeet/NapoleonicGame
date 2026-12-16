@@ -23,6 +23,7 @@ jobs:
           node --check Prototype/map-data.js
           node --check Prototype/scenario-1800.js
           node Prototype/validate-data.mjs
+          node Prototype/smoke-test.mjs
       - name: Package browser alpha
         run: |
           mkdir -p dist/napoleonic-conquest-alpha
