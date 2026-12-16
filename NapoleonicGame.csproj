@@ -7,6 +7,8 @@
     <RootNamespace>Napoleonic.GodotApp</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="src/Napoleonic.Domain/**/*.cs" />
+    <Compile Remove="Tests/**/*.cs" />
     <ProjectReference Include="src/Napoleonic.Domain/Napoleonic.Domain.csproj" />
   </ItemGroup>
 </Project>
