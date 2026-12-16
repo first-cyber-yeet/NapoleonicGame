@@ -1,0 +1,16 @@
+# Godot generated files
+.godot/
+.import/
+.export/
+mono/
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# IDE
+.idea/
+.vscode/
