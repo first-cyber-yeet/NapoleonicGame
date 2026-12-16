@@ -54,6 +54,8 @@ Open `project.godot` with the Godot .NET editor. The Godot application project i
 - [Unit Asset Library](Assets/README.md)
 - [Backlog](Tasks/Backlog.md)
 - [Active Kimi Code M1 Assignment](Tasks/KIMI-NEXT.md)
+- [Active Claude Visual Design & Battle Animation Assignment](Tasks/CLAUDE-NEXT.md)
+- [Art Direction — Battle Visuals](Documentation/ArtDirection-BattleVisuals.md)
 - [Strategic Map Foundation / M1](Data/Maps/M1-STRATEGIC-MAP-FOUNDATION.md)
 - [Section 1 QA Report](Documentation/QAReports/SECTION-1-DOMAIN.md)
 - [Mission 1 Browser QA Report](Documentation/QAReports/MISSION-1-BROWSER.md)
