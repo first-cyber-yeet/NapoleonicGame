@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "catalogue_version": "0.4.0",
+  "catalogue_version": "0.5.0",
   "as_of_date": "1800-01-01",
   "status": "draft-historical-framework; not a production geometry catalogue",
-  "scope": "Researched concept framework: Central Europe, Habsburg and Prussian lands, Batavian Republic, Italy and eastern Adriatic/Ionian theatres, Metropolitan France, annexed Belgian departments, left-bank Rhineland, Spain and Portugal.",
+  "scope": "Researched concept framework: Central Europe, Habsburg and Prussian lands, Batavian Republic, Italy and eastern Adriatic/Ionian theatres, Metropolitan France, annexed Belgian departments, left-bank Rhineland, Iberia, Scandinavia and Baltic provinces.",
   "target_playable_region_count": {
     "minimum": 350,
     "maximum": 600,
@@ -551,6 +551,117 @@
       "source_refs": [
         "tuscany-icar",
         "cambridge-italy-1793-1830"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "scand-denmark-core",
+      "name": "Kingdom of Denmark",
+      "zone": "Danish composite monarchy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "DNK"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use period Danish administrative and regional mapping; preserve the Jutland peninsula, Funen, Zealand and major straits as separate movement/fortress features where appropriate.",
+      "historical_basis": "The Danish kingdom formed the metropolitan core of the Oldenburg monarchy, geographically spanning Jutland and the Danish islands. It must remain distinct from the separate Kingdom of Norway and the overseas/north Atlantic dependencies.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "aarhus-denmark-norway"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "scand-norway",
+      "name": "Kingdom of Norway",
+      "zone": "Danish composite monarchy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "NOR"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use historical Norwegian regions/counties as geographic references; do not model Norway as a normal Danish province.",
+      "historical_basis": "Norway remained a distinct kingdom under the Danish Crown, retaining separate laws and several institutions even within the composite monarchy.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "aarhus-denmark-norway"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "scand-faroe",
+      "name": "Faroe Islands",
+      "zone": "Danish composite monarchy — North Atlantic dependencies",
+      "status": "candidate-draft",
+      "concept_type": "island-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "island-region-geometry-review-required",
+      "geometry_reference_admin0_a3": [
+        "DNK"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "A single island-chain region is appropriate unless naval strategy makes individual islands meaningful.",
+      "historical_basis": "The Faroe Islands formed a separate North Atlantic dependency under the Danish Crown, distinct from Iceland and mainland Norway.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "aarhus-denmark-norway"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "scand-iceland",
+      "name": "Iceland",
+      "zone": "Danish composite monarchy — North Atlantic dependencies",
+      "status": "candidate-draft",
+      "concept_type": "island-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "island-region-geometry-review-required",
+      "geometry_reference_admin0_a3": [
+        "ISL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use an island-level region and explicit sea-lane links. Consider extent and gameplay scale before adding further subdivisions.",
+      "historical_basis": "Iceland was a distinct North Atlantic dependency under the Danish Crown and should be represented separately from Denmark and Norway for maritime movement.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "aarhus-denmark-norway"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "scand-schleswig",
+      "name": "Duchy of Schleswig",
+      "zone": "Danish composite monarchy and northern German frontier",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "DEU",
+        "DNK"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Reconstruct the 1800 Duchy of Schleswig and its southern border; keep Holstein separately represented in the existing HRE candidate.",
+      "historical_basis": "Schleswig was under the Danish Crown but remained legally distinct from Holstein, which was a fief of the Holy Roman Empire. Schleswig itself had a distinct Danish-fief status; the two duchies must not be collapsed into a single undifferentiated Danish province.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "schleswig-holstein-loc"
       ],
       "flags": [
         "historical-control-research-required"
@@ -2463,6 +2574,118 @@
       ]
     },
     {
+      "id": "baltic-courland",
+      "name": "Duchy of Courland and Semigallia",
+      "zone": "Russian Baltic provinces",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "LVA",
+        "LTU"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the 1795 duchy boundary; do not infer it from the modern Latvian border.",
+      "historical_basis": "The Duchy of Courland and Semigallia was a former vassal territory of the Polish-Lithuanian Commonwealth and entered the Russian Empire in 1795 after the duke's abdication and the submission of its estates.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "baltic-nystad-courland"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "baltic-estonia",
+      "name": "Estonia / Estland",
+      "zone": "Russian Baltic provinces",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "EST"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the Russian-era Estland governorate/territorial outline, not the modern Estonian republic boundary without checking the historic frontier.",
+      "historical_basis": "Estonia was ceded by Sweden to Russia in the Treaty of Nystad in 1721. The Russian imperial province preserved many Baltic German estate privileges; it was not Swedish or an independent Estonian state in 1800.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "baltic-nystad-courland"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "baltic-livonia",
+      "name": "Livonia / Livland",
+      "zone": "Russian Baltic provinces",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "LVA",
+        "EST"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Reconstruct the historic Governorate of Livonia and its border against Estland and Courland; preserve Riga as a major fortress/port node.",
+      "historical_basis": "Livonia was ceded by Sweden to Russia in 1721. Its boundaries and legal structure differed from the modern states of Latvia and Estonia; it straddled both modern countries.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "baltic-nystad-courland"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "baltic-reval",
+      "name": "Reval / Tallinn",
+      "zone": "Russian Baltic provinces — city/fortress node",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "city-fortress-node-review-required",
+      "geometry_reference_admin0_a3": [
+        "EST"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Consider a separate city/port node linked to Estland and the Gulf of Finland sea lanes.",
+      "historical_basis": "Reval was the principal port and administrative centre of Estland. Keep it legible as a Baltic naval and fortress position.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "baltic-nystad-courland"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "baltic-riga",
+      "name": "Riga",
+      "zone": "Russian Baltic provinces — city/fortress node",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "city-fortress-node-review-required",
+      "geometry_reference_admin0_a3": [
+        "LVA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Consider a separate city/port node linked to Livonia and the Baltic sea lanes.",
+      "historical_basis": "Riga was the principal port and administrative centre of Livonia. Its trade, fortress and Daugava river-mouth position are strategically disproportionate to its polygon area.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "baltic-nystad-courland"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
       "id": "italy-naples",
       "name": "Kingdom of Naples / mainland south",
       "zone": "Southern Italy",
@@ -2852,6 +3075,119 @@
       "flags": [
         "historical-control-research-required"
       ]
+    },
+    {
+      "id": "scand-sweden-gotaland",
+      "name": "Götaland / southern Sweden",
+      "zone": "Swedish realm",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "SWE"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Group period Swedish counties into a campaign-scale region, preserving the Öresund and Baltic coastal approaches.",
+      "historical_basis": "A broad southern Swedish geographic region, useful for the main Baltic and Danish straits approaches; not a separate state.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "swedish-territory-1809"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "scand-sweden-norrland",
+      "name": "Norrland / northern Sweden",
+      "zone": "Swedish realm",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "SWE"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Check the historic northern county boundaries and the pre-1809 Sweden–Finland boundary; do not use the post-1809 border as the old one.",
+      "historical_basis": "The northern Swedish lands were not identical to the modern Swedish administrative regions; the frontier and sparsely settled north may be better represented as one large strategic region.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "swedish-territory-1809",
+        "finland-sweden-legal-status"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "scand-sweden-svealand",
+      "name": "Svealand / central Sweden",
+      "zone": "Swedish realm",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "SWE"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Keep Stockholm as a capital/fortress/port node; define the group using late-18th-century county geography.",
+      "historical_basis": "A broad central Swedish region containing the political heartland and Stockholm. It is a geographic grouping inside the Swedish kingdom, not a sovereign unit.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "swedish-territory-1809"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "scand-finland-swedish-east",
+      "name": "Swedish eastern lands (Finland / Österland)",
+      "zone": "Swedish realm — eastern crown lands",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "FIN",
+        "RUS"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the Swedish-era provinces (Finland Proper, Tavastia, Savonia, Karelia, Nyland and Ostrobothnia) as reference units, but check their historical extents. Do not copy the post-1809 Finnish state polygon wholesale.",
+      "historical_basis": "On 1 January 1800 the territory commonly called Finland was the eastern part of the Swedish realm, not an independent state and not yet the Russian Grand Duchy of Finland. It had no separate autonomous popular representation. The old Swedish frontier lay farther east/north than the post-1809 Finland boundary.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "finland-sweden-legal-status",
+        "swedish-territory-1809"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "scand-swedish-pomerania",
+      "name": "Swedish Pomerania and Rügen",
+      "zone": "Swedish realm — Imperial territory",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "DEU"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Reconstruct the Swedish-Pomeranian boundary and its frontier with Prussia; preserve Stralsund, Greifswald and Rügen as strategic coastal/port features.",
+      "historical_basis": "A Swedish possession on the southern Baltic and within the Holy Roman Empire. It included the mainland strip and the island of Rügen; Wismar was also part of Swedish possessions until 1803. It should not be merged into Prussian Pomerania.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "swedish-pomerania"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
     }
   ],
   "sources": {
@@ -3160,6 +3496,42 @@
       "publisher": "UK Parliament, House of Commons Foreign Affairs Committee",
       "url": "https://publications.parliament.uk/pa/cm199899/cmselect/cmfaff/366/36604.htm",
       "use": "Summarises British acquisition of Gibraltar in 1704 and sovereignty under Article X of the 1713 Treaty of Utrecht."
+    },
+    "aarhus-denmark-norway": {
+      "title": "Denmark, Norway, Iceland and the Faroe Islands",
+      "publisher": "Aarhus University — Danish History",
+      "url": "https://cas.au.dk/en/danish-history/modules/module-4-reformation-and-power-state-1523-1660/translate-to-english-1-fra-middelalder-over-reformation-til-tidlig-moderne-tid",
+      "use": "Explains the composite Danish monarchy, with Denmark and Norway as distinct kingdoms and Iceland/Faroe Islands among the realms under the Danish Crown; Norway retained separate laws and institutions."
+    },
+    "swedish-territory-1809": {
+      "title": "Historical Monetary and Financial Statistics for Sweden — The Territory",
+      "publisher": "Sveriges Riksbank",
+      "url": "https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym2/chapter5_-volume2_140613.pdf",
+      "use": "Riksbank historical account: Finland was under Swedish rule until 1809; Estonia, Livonia and Ingria were lost in 1721; Swedish Pomerania and Finland had separate administrations/budgets."
+    },
+    "finland-sweden-legal-status": {
+      "title": "Historical Documents — Finland and the Åland Islands under Swedish rule",
+      "publisher": "U.S. Department of State, Office of the Historian",
+      "url": "https://history.state.gov/historicaldocuments/frus1919Parisv07/d28",
+      "use": "States that before 1809 Finland was not an independent political entity but a generic term for Swedish crown possessions east of the Gulf of Bothnia; it had no autonomous popular representation and was administered as Swedish territory."
+    },
+    "swedish-pomerania": {
+      "title": "Swedish Pomeranian Shipping in the Revolutionary Age (1776–1815)",
+      "publisher": "Magnus Ressel, Swedish Maritime Historical Society",
+      "url": "https://sjohistoriskasamfundet.se/wp-content/uploads/2017/08/fn68-lag.pdf",
+      "use": "Scholarly account identifies Swedish Pomerania as a small Swedish possession on the southern Baltic, including the mainland strip, Rügen and Wismar (the latter until 1803); it remained in the Swedish orbit until 1815."
+    },
+    "baltic-nystad-courland": {
+      "title": "Courland, Livonia and Esthonia — Historical Note",
+      "publisher": "Historical appendix based on the Treaty of Nystad (1721) and historical treaty collections",
+      "url": "https://latvians.com/en/CFBH/CourLivEsth/cle-100-section5.ssi",
+      "use": "Records Courland's accession to the Russian Empire in 1795 and the cession of Estonia and Livonia to Russia by the Treaty of Nystad in 1721, while protecting local privileges."
+    },
+    "schleswig-holstein-loc": {
+      "title": "Schleswig-Holstein — Early History",
+      "publisher": "Library of Congress digitised historical reference",
+      "url": "https://tile.loc.gov/storage-services/service/gdc/gdclccn/a2/20/00/89/4/a22000894/a22000894.pdf",
+      "use": "Explains that both duchies were under the Danish Crown by 1779, while Holstein remained a fief of the Holy Roman Empire until 1806; Schleswig retained its distinct Danish-fief status."
     }
   },
   "open_decisions": [
@@ -3190,13 +3562,14 @@
     }
   ],
   "catalogue_summary": {
-    "candidate_region_count": 125,
-    "documented_source_count": 51,
+    "candidate_region_count": 140,
+    "documented_source_count": 57,
     "researched_tranches": [
       "Central Europe, Habsburg composite lands, Prussian partition lands, Batavian Republic",
       "Italian peninsula, selected eastern Adriatic and Ionian theatres",
       "Metropolitan France strategic groupings, the nine French annexed Low Countries departments and four left-bank Rhineland departments",
-      "Iberian strategic regions: late-18th-century Spanish provinces/intendancies, Portuguese historic provinces, Atlantic/Balearic islands and Gibraltar"
+      "Iberian strategic regions: late-18th-century Spanish provinces/intendancies, Portuguese historic provinces, Atlantic/Balearic islands and Gibraltar",
+      "Scandinavia and Baltic: Danish composite monarchy, Norway, Swedish realm and eastern crown lands, Swedish Pomerania, Estonia, Livonia and Courland"
     ],
     "geometry_catalogue_approved": false,
     "political_control_assignments_approved": false
