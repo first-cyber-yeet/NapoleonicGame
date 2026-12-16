@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "description": "Manual game-region identity overrides. Empty initially by design: Natural Earth Admin-1 polygons remain one-to-one until every merge/split is reviewed.",
+  "source_version": "Natural Earth 5.1.1",
+  "merges": [],
+  "splits": [],
+  "renames": [
+    {
+      "source_admin1_code": "DEU.2_1",
+      "game_name": "Altbayern",
+      "status": "needs-source-code-verification"
+    },
+    {
+      "source_admin1_code": "DEU.3_1",
+      "game_name": "Franken",
+      "status": "needs-source-code-verification"
+    },
+    {
+      "source_admin1_code": "DEU.4_1",
+      "game_name": "Schwaben",
+      "status": "needs-source-code-verification"
+    }
+  ],
+  "rules": [
+    "Never infer a historical border from modern Admin-1 geometry.",
+    "A merge must list all source feature IDs and explain its gameplay/historical rationale.",
+    "A split must include a hand-authored polygon and provenance note.",
+    "Keep source_admin1_code on every derived game region for traceability."
+  ]
+}
