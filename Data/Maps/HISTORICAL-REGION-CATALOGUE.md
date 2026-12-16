@@ -3,12 +3,12 @@
 **Catalogue version:** 0.1.0  
 **Scenario date:** 1 January 1800  
 **Status:** researched first tranche / candidate framework only  
-**Scope of this edition:** Central Europe, Habsburg lands, Prussian partition lands and the Batavian Republic  
+**Scope of this edition:** Central Europe, Habsburg and Prussian lands, the Batavian Republic, Italy and selected eastern Adriatic/Ionian theatres  
 **Structured data:** [historical-region-catalogue.json](historical-region-catalogue.json)
 
 ## 1. Purpose and status
 
-This is the Game Director's first researched region framework for the 1800 campaign. It contains **53 candidate region concepts**. It is not yet a production geometry layer and it does not assign final faction ownership.
+This is the Game Director's first two researched regional tranches for the 1800 campaign. It contains **75 candidate region concepts**. It is not yet a production geometry layer and it does not assign final faction ownership.
 
 It answers three questions separately:
 
@@ -133,3 +133,35 @@ For every new historical polygon, record the map/source date, author/provider, l
 - **The existing hex fixture's owner assignments for `franken`, `schwaben` and `altbayern` remain prototype simplifications, not historically verified 1800 control.**
 - **No 1803–1806 mediatizations applied to the start date.**
 - **The historical-region catalogue and the Kimi GIS implementation work are separate:** Kimi can use this as a future input, but must not auto-implement any candidate until its geometry and control model is approved.
+
+
+## 11. Italy and the eastern Adriatic: 1799–1800 is a moving map
+
+The second tranche adds 22 candidate concepts for the Italian peninsula and selected islands/eastern Adriatic territories. The most useful finding is that the campaign start falls between successive occupations and restorations, so the political scenario must use exact date-valid control records rather than a static map of the 1797 republics or the later Napoleonic Kingdom of Italy.
+
+### Northern Italy
+
+- **Lombardy:** the Cisalpine Republic collapsed in spring 1799. The regional institutional profile for Pavia records Austrian rule from May 1799 until 31 May 1800, covering the former Austrian Lombardy and the former Venetian territories of Bergamo, Brescia and Crema, Mantua and Valtellina. This is a particularly useful date-valid administrative source for 1 January 1800. [Lombardia Beni Culturali — Provincial administration 1799–1800](https://www.lombardiabeniculturali.it/docs/istituzioni/Pavia-s.pdf)
+- **Ligurian Republic:** the Italian State Archives record its existence from 1797 to 1805. Its interruption by Austrian occupation came in June 1800; therefore it still existed on 1 January 1800. [SIAS — Governo della Repubblica democratica ligure](https://sias-archivi.cultura.gov.it/cgi-bin/pagina.pl?Chiave=72508&TipoPag=prodente)
+- **Piedmont:** a contemporary printed record of the December 1798 convention describes French occupation of Turin and the Savoyard monarch's departure for Sardinia. Keep mainland French military occupation distinct from the House of Savoy's continued dynastic position on the island; the legal sovereignty/annexation timeline requires further archival confirmation. [European Magazine, 1799](https://archive.org/details/europeanmagazine35lond)
+- **Venetian mainland:** Article VI of Campo Formio transferred Venice, Istria, Dalmatia and specified other Venetian possessions to Austria, while other former Venetian territories beyond the treaty boundary were assigned to the Cisalpine Republic. Do not treat all former Venetian land as a single Austrian block. [Treaty of Campo Formio, Article VI](https://documentsdedroitinternational.fr/ressources/TdP/1797-10-17-TraitedeCampo-Formio.pdf)
+
+### Central Italy
+
+- **Tuscany:** Ferdinand III left in 1799; an interim government for him persisted through 15 October 1800. The Kingdom of Etruria belongs to the later 1801 settlement and must not be used for the start date. [ICAR / Italian State Archives historical guide](https://icar.cultura.gov.it/fileadmin/risorse/allegati/Notizie_e_guida_di_Firenze_e_de_contorni_.pdf)
+- **Lucca:** the State Archives of Lucca date the Austrian regency to 18 July 1799–8 July 1800. On 1 January 1800 the older republican institutions had been restored under the regency; this is not yet the 1802 second democratic Republic of Lucca. [SIAS — Archivio di Stato di Lucca](https://sias-archivi.cultura.gov.it/cgi-bin/pagina.pl?Chiave=61&RicProgetto=as-lucca&RicSez=contesti&RicTipoScheda=cps&RicVM=indice&TipoPag=contesto)
+- **Papal territories:** the Roman Republic and occupation by French, Austrian and Neapolitan forces created a difficult transition after 1796–1799. The Papal States' broad former territory should be split into strategic regions (Romagna/Legations, Marche, Umbria, Rome/Lazio), but controller and de jure authority on 1 January 1800 require a more exact dated record. [European Journal of International Law — Papal States](https://academic.oup.com/ejil/article/26/4/927/2599610)
+- **Naples:** the Parthenopean Republic declared in January 1799 fell in June, followed by the Bourbon Restoration. The 1800 start-date mainland map should not retain the 1799 republican government. [John A. Davis, Oxford Academic — 1799: The Rise and Fall of the Republic](https://academic.oup.com/book/27274/chapter-abstract/196900416)
+
+### Islands and maritime positions
+
+- **Malta:** French troops still held the fortified island in January 1800. Maltese insurgents and a British/Portuguese naval blockade contested the garrison; Gozo surrendered in October 1798 and the French capitulation on Malta came only in September 1800. Treat the theatre as French garrison + local insurgency/blockade, not as British sovereignty on the start date. [Fondation Napoléon — The Taking and the Siege of Malta](https://www.napoleon.org/en/history-of-the-two-empires/articles/the-taking-and-the-siege-of-malta/)
+- **Ionian Islands:** the Septinsular Republic (1800–1807) was semi-independent, under Ottoman sovereignty and direct Russian political/military protection. Do not treat it as a simple French-held residue of Campo Formio. [Konstantina Zanou, Oxford Scholarship Online — The Russian Adriatic](https://academic.oup.com/book/7720/chapter-abstract/152814690)
+- **Montenegro:** the prince-bishop institution under the Petrović-Njegoš dynasty exercised substantial de facto internal self-rule, while its legal/external relationship with Ottoman power remained complex. Model local authority and external claims separately. [Religions / MDPI — Self-Ruled and Self-Consecrated Ecclesiastic Schism](https://www.mdpi.com/2313-5778/4/2/52)
+- **Ragusa:** retain Dubrovnik as a separate port/fortress candidate; the exact degree of Ottoman suzerainty, tribute and legal neutrality at the chosen date remains an explicit research blocker.
+
+### Regional scale
+
+The 1798–1799 Cambridge Modern History Atlas map shows the peninsula as a patchwork of kingdoms, duchies, republics, islands and occupied areas. Use it as an orientation layer, not a substitute for dated political records. [Italy during the War with Naples, 1798–1799](https://etc.usf.edu/maps/pages/7500/7506/7506.htm) · [J. M. Roberts, *Italy, 1793–1830*](https://www.cambridge.org/core/books/abs/new-cambridge-modern-history/italy-17931830/1949A81711B7BFE893E8E8D11E1E4CEA)
+
+These 22 concepts are draft identities only. None assigns final ownership. In particular, Lucca, Tuscany, Malta, Lombardy and the Ligurian Republic must carry explicit valid-from/valid-to control records if they are represented politically in the campaign.
