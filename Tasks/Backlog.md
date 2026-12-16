@@ -23,6 +23,16 @@
 
 ## Active Kimi-managed roadmap — single source of truth
 
+- [ ] M1-KIMI-01: Verify official BKG VG250 WFS metadata, layer schema, source identifiers, dataset version, CRS and licence.
+- [ ] M1-KIMI-02: Implement reproducible, pinned import of the seven Bavarian Regierungsbezirke.
+- [ ] M1-KIMI-03: Derive Altbayern, Franken and Schwaben with complete provenance and stable game-region IDs.
+- [ ] M1-KIMI-04: Validate geometry validity, overlaps, gaps, parent/child union difference and deterministic output.
+- [ ] M1-KIMI-05: Integrate importer/tests into GIS CI and submit a pull request for Game Director review.
+- [ ] M1-DIRECTOR-01: Build the historically researched strategic-region catalogue for Europe, North Africa and the Near East. First researched Central Europe tranche (153 candidate concepts) is published in `Data/Maps/historical-region-catalogue.json`; further regional tranches and geometry/control review remain open.
+- [ ] M1-DIRECTOR-02: Resolve historical identities, missing coverage and merge/split decisions before any further production curation. Key open issue: distinguish geographic labels Franken/Schwaben from the fragmented 1800 political territories.
+- [ ] M1-DIRECTOR-03: Continue researched regional catalogues for France/Low Countries, Iberia, Scandinavia, North Africa and the Levant; Italy/eastern Adriatic second tranche (22 candidates) and France/Low Countries/Rhineland third tranche (25 candidates) and Iberian fourth tranche (25 candidates) and Scandinavian/Baltic fifth tranche (15 candidates) and North Africa/Egypt sixth tranche (13 candidates) are drafted; cite dated sources and keep political control separate.
+
+Active implementation instructions: [Kimi Code — Next Active Assignment](KIMI-NEXT.md). Game Director research: [GAME-DIRECTOR-NEXT.md](GAME-DIRECTOR-NEXT.md). General agent rules: [AGENTS.md](../AGENTS.md).
 Kimi Code manages and implements every active workstream. No separate agent owners, reviewers or handoffs.
 
 ### P0 — Windows installer
