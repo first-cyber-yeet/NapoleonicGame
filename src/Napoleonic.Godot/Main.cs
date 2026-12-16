@@ -97,7 +97,7 @@ public partial class Main : Control
         {
             Text = text,
             CustomMinimumSize = new Vector2(340, 46),
-            SizeFlagsHorizontal = SizeFlags.ShrinkCenter
+            SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter
         };
         button.AddThemeFontSizeOverride("font_size", 16);
         return button;
