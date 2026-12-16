@@ -5,7 +5,7 @@ import argparse, hashlib, json, math, sys, urllib.request, zipfile
 from pathlib import Path
 import shapefile
 from shapely.geometry import shape, box, mapping
-from shapely.validation import explain_validity
+from shapely.strtree import STRtree
 
 VERSION = "5.1.1"
 URL = "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip"
@@ -83,14 +83,13 @@ def main() -> None:
     # Shared-border adjacency is generated from the clipped polygon geometry.
     geoms = [shape(f["geometry"]) for f in features]
     adjacency = {fid: [] for fid in ids}
+    tree = STRtree(geoms)
     for i, a in enumerate(geoms):
-        for j in range(i + 1, len(geoms)):
-            b = geoms[j]
-            if not a.bounds or not b.bounds:
+        for j in tree.query(a, predicate="intersects"):
+            j = int(j)
+            if j <= i:
                 continue
-            if a.bounds[2] < b.bounds[0] or b.bounds[2] < a.bounds[0] or a.bounds[3] < b.bounds[1] or b.bounds[3] < a.bounds[1]:
-                continue
-            shared = a.boundary.intersection(b.boundary)
+            shared = a.boundary.intersection(geoms[j].boundary)
             if not shared.is_empty and shared.length > 1e-5:
                 adjacency[ids[i]].append(ids[j]); adjacency[ids[j]].append(ids[i])
     for fid in adjacency:
