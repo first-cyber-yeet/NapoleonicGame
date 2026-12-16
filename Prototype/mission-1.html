@@ -39,7 +39,7 @@ dialog::backdrop{background:#000b}.modal-actions{display:flex;justify-content:fl
 <header><div><h1>NAPOLEONIC CONQUEST</h1><small>CAMPAIGN PROTOTYPE · 1 JANUARY 1800 · EUROPE / NORTH AFRICA / NEAR EAST</small></div><div><span id="turnLabel">Runde 1 · Frankreich</span> &nbsp; <button id="optionsBtn">Optionen</button> <button id="endTurnBtn">Zug beenden →</button></div></header>
 <main><section class="panel">
 <div class="toolbar"><div><b>Strategische Karte</b> <span class="muted">· Hex-Regionen · schematische Geografie</span></div><div class="muted" id="phase">Dein Zug</div></div>
-<div id="mapWrap"><svg id="map" viewBox="0 0 920 610" role="img" aria-label="Strategische Karte Europas, Nordafrikas und des Nahen Ostens"></svg></div>
+<div id="mapWrap"><svg id="map" viewBox="0 0 1200 610" role="img" aria-label="Strategische Karte Europas, Nordafrikas und des Nahen Ostens"></svg></div>
 <div class="toolbar" style="margin-top:10px"><span class="muted" id="controlsHint">Linksklick: auswählen · Rechtsklick: Kontextmenü · Mausrad: Browserzoom</span><span class="muted" id="reinforceHint">Verstärkungen: 0</span></div>
 </section>
 <aside id="side">
@@ -102,7 +102,7 @@ function renderMap(){
   const g=addSvg('g',{});
   const f=faction(r.owner);
   const p=addSvg('polygon',{points:hexPoints(cx,cy),fill:f.color,class:'hex'+(state.selected===r.id?' selected':'')+(state.target===r.id?' target':'')},g);
-  p.dataset.id=r.id;p.addEventListener('click',e=>{if(state.options.left==='select')selectRegion(r.id);else if(state.options.left==='attack')prepareAttack(r.id);else openContext(r.id)});
+  p.dataset.id=r.id;p.addEventListener('click',e=>{if(state.options.left==='select'){const picked=region(state.selected);if(picked&&picked.owner===state.player&&r.owner!==state.player&&neighbours.get(picked.id).includes(r.id))prepareAttack(r.id);else selectRegion(r.id)}else if(state.options.left==='attack')prepareAttack(r.id);else openContext(r.id)});
   p.addEventListener('contextmenu',e=>{e.preventDefault();if(state.options.right==='select')selectRegion(r.id);else if(state.options.right==='attack')prepareAttack(r.id);else openContext(r.id)});
   addSvg('text',{x:cx,y:cy-3,class:'region-label'},g).textContent=r.name;
   addSvg('text',{x:cx,y:cy+15,class:'troops'},g).textContent='⚔ '+r.troops;
@@ -134,14 +134,14 @@ function prepareAttack(targetId){
  const source=region(state.selected),target=region(targetId);
  if(!source||source.owner!==state.player||!target||target.owner===state.player||!neighbours.get(source.id).includes(target.id)||source.troops<2){log('Ungültiger Angriff: Wähle eine eigene Region und ein angrenzendes Feindgebiet.');return}
  state.target=targetId;renderMap();
- document.getElementById('attackDetails').innerHTML='<p><b>'+source.name+'</b> greift <b>'+target.name+'</b> an.</p><p>Angriff: bis zu '+Math.min(3,source.troops-1)+' Würfel · Verteidigung: bis zu '+Math.min(2,target.troops)+' Würfel.</p><p>Gelände: '+target.terrain+'. Verteidiger gewinnen bei Gleichstand. Jeder Würfelvergleich verursacht einen Verlust.</p>';
+ const terrainBonus=['mountain','highlands'].includes(target.terrain)?1:0;document.getElementById('attackDetails').innerHTML='<p><b>'+source.name+'</b> greift <b>'+target.name+'</b> an.</p><p>Angriff: bis zu '+Math.min(3,source.troops-1)+' Würfel · Verteidigung: bis zu '+Math.min(2,target.troops)+' Würfel.</p><p>Gelände: '+target.terrain+' · Verteidigungsbonus: +'+terrainBonus+'. Verteidiger gewinnen bei Gleichstand. Jeder Würfelvergleich verursacht einen Verlust.</p>';
  if(state.options.confirm)document.getElementById('attackDialog').showModal();else resolveAttack();
 }
 function roll(n){return Array.from({length:n},()=>1+Math.floor(Math.random()*6)).sort((a,b)=>b-a)}
 function resolveAttack(){
  const a=region(state.selected),d=region(state.target);if(!a||!d)return;
- const ad=roll(Math.min(3,a.troops-1)),dd=roll(Math.min(2,d.troops));let al=0,dl=0;
- for(let i=0;i<Math.min(ad.length,dd.length);i++){if(ad[i]>dd[i])dl++;else al++}
+ const ad=roll(Math.min(3,a.troops-1)),dd=roll(Math.min(2,d.troops));let al=0,dl=0;const bonus=['mountain','highlands'].includes(d.terrain)?1:0;
+ for(let i=0;i<Math.min(ad.length,dd.length);i++){if(ad[i]>dd[i]+bonus)dl++;else al++}
  a.troops-=al;d.troops-=dl;
  log(a.name+' → '+d.name+' | Angriff ['+ad+'] / Verteidigung ['+dd+'] | Verluste: '+al+' / '+dl);
  if(d.troops<=0){d.owner=a.owner;d.troops=Math.max(1,a.troops-1);a.troops=1;log('Eroberung! '+faction(a.owner).name+' übernimmt '+d.name+'.')}
@@ -155,7 +155,7 @@ function endTurn(){
   const rein=reinforceCount(f.id);owned.sort((a,b)=>a.troops-b.troops);owned[0].troops+=rein;
   // Simple, deterministic-in-structure opportunistic AI; dice remain random.
   const candidates=owned.flatMap(src=>neighbours.get(src.id).map(region).filter(t=>t&&t.owner!==f.id&&src.troops>=3).map(t=>({src,t}))).sort((a,b)=>(b.src.troops-b.t.troops)-(a.src.troops-a.t.troops));
-  const choice=candidates[0];if(choice){const {src,t}=choice;const ad=roll(Math.min(3,src.troops-1)),dd=roll(Math.min(2,t.troops));let al=0,dl=0;for(let i=0;i<Math.min(ad.length,dd.length);i++){if(ad[i]>dd[i])dl++;else al++}src.troops-=al;t.troops-=dl;if(t.troops<=0){t.owner=f.id;t.troops=Math.max(1,src.troops-1);src.troops=1;log(f.name+' erobert '+t.name+'.')}}
+  const choice=candidates[0];if(choice){const {src,t}=choice;const ad=roll(Math.min(3,src.troops-1)),dd=roll(Math.min(2,t.troops));let al=0,dl=0;const bonus=['mountain','highlands'].includes(t.terrain)?1:0;for(let i=0;i<Math.min(ad.length,dd.length);i++){if(ad[i]>dd[i]+bonus)dl++;else al++}src.troops-=al;t.troops-=dl;if(t.troops<=0){t.owner=f.id;t.troops=Math.max(1,src.troops-1);src.troops=1;log(f.name+' erobert '+t.name+'.')}}
  }
  state.turn++;state.active=state.player;state.reinforcements=reinforceCount(state.player);log('Dein Zug beginnt. '+state.reinforcements+' Verstärkungen verfügbar.');render();checkVictory()
 }
