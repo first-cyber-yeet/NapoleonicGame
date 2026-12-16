@@ -3,12 +3,12 @@
 **Catalogue version:** 0.1.0  
 **Scenario date:** 1 January 1800  
 **Status:** researched first tranche / candidate framework only  
-**Scope of this edition:** Central Europe, Habsburg and Prussian lands, the Batavian Republic, Italy and selected eastern Adriatic/Ionian theatres  
+**Scope of this edition:** Central Europe, Habsburg and Prussian lands, Batavian Republic, Italy, eastern Adriatic/Ionian theatres, Metropolitan France, annexed Belgian departments and the left-bank Rhineland  
 **Structured data:** [historical-region-catalogue.json](historical-region-catalogue.json)
 
 ## 1. Purpose and status
 
-This is the Game Director's first two researched regional tranches for the 1800 campaign. It contains **75 candidate region concepts**. It is not yet a production geometry layer and it does not assign final faction ownership.
+This is the Game Director's first three researched regional tranches for the 1800 campaign. It contains **100 candidate region concepts**. It is not yet a production geometry layer and it does not assign final faction ownership.
 
 It answers three questions separately:
 
@@ -165,3 +165,24 @@ The second tranche adds 22 candidate concepts for the Italian peninsula and sele
 The 1798–1799 Cambridge Modern History Atlas map shows the peninsula as a patchwork of kingdoms, duchies, republics, islands and occupied areas. Use it as an orientation layer, not a substitute for dated political records. [Italy during the War with Naples, 1798–1799](https://etc.usf.edu/maps/pages/7500/7506/7506.htm) · [J. M. Roberts, *Italy, 1793–1830*](https://www.cambridge.org/core/books/abs/new-cambridge-modern-history/italy-17931830/1949A81711B7BFE893E8E8D11E1E4CEA)
 
 These 22 concepts are draft identities only. None assigns final ownership. In particular, Lucca, Tuscany, Malta, Lombardy and the Ligurian Republic must carry explicit valid-from/valid-to control records if they are represented politically in the campaign.
+
+
+## 12. France, the annexed Low Countries and the left-bank Rhineland
+
+The third tranche adds metropolitan French strategic groupings, the nine French departments in the annexed Belgian/was-Liège territories, and the four left-bank Rhineland departments.
+
+### The French Republic in 1800
+
+A date-specific map of France's 1800 departmental organisation and prefectures is available and should be the geometry orientation layer for the French heartland. The proposed regions in the catalogue are strategic game groupings of these departments, not a return to the old pre-1789 provincial jurisdictions. Paris/Île-de-France, the northern frontier, Normandy, Brittany, the Loire/western interior, Alsace-Lorraine, Burgundy/Franche-Comté, Rhône/Alpine approaches, Provence, Languedoc, Aquitaine/Gascony and the Pyrenean frontier form a first campaign-scale structure. The detailed department grouping still needs map review and balance testing. [France in 1800 — departmental map](https://www.economics.utoronto.ca/munro5/FrenchMaps.pdf) · [Service historique de la Défense — 1800 administrative map catalogue](https://www.servicehistorique.sga.defense.gouv.fr/sites/default/files/2019-10/1%20-%20Cartes%20g%C3%A9n%C3%A9rales.pdf)
+
+### The nine French departments in the annexed Low Countries
+
+The Austrian Netherlands and the territories of Liège were annexed to France in 1795 and divided into nine departments. These were not the same as the later Belgian provinces. Their historic source lands were mixed: the Department of Jemappes, for example, combined Hainaut, Tournai and interwoven former Liège lands; Dyle covered southern Brabant; Deux-Nèthes included northern Brabant and Mechelen; the two Flanders departments divided the County of Flanders; Meuse-Inférieure and Ourthe combined parts of Limburg/Liège; Forêts included the Duchy of Luxembourg and adjoining Liège territories; Sambre-et-Meuse was a composite of Namur, Liège, Brabant and Luxembourg areas. [Henri Pirenne, *Histoire de Belgique*, description of the nine departments](https://fr.wikisource.org/wiki/Histoire_de_Belgique/Tome_6/Livre_1/Chapitre_3/2) · [Académie royale de Belgique — annexation and nine departments](https://www.academiebelgium.be/wp-content/uploads/2019/03/Belgique.pdf)
+
+The nine departments are therefore suitable as date-specific geographic building blocks, but the eventual campaign may group them into fewer strategic regions. The structured catalogue retains all nine candidates so that Brussels, Antwerp, Ghent, Bruges, Mons, Maastricht, Liège, Namur and Luxembourg remain strategically legible. Luxembourg was annexed in 1795 as the Département des Forêts; the present Grand Duchy is not identical to the whole department. [Government of Luxembourg — 400 years of foreign sovereigns](https://luxembourg.public.lu/en/society-and-culture/history/400-ans-occupation.html)
+
+### The left-bank Rhineland: occupied and administered, but not yet formally annexed
+
+This is a critical legal distinction for the campaign date. Revolutionary French armies occupied the left bank after 1792. French-style administration and four departments were introduced in 1798: Roer (Aachen), Sarre (Trier), Rhin-et-Moselle (Koblenz) and Mont-Tonnerre (Mainz). However, scholarly histories distinguish this occupation/administration from the formal de jure annexation that followed the Treaty of Lunéville in 1801. Thus on 1 January 1800 the catalogue uses **French occupation and administration** as the status note, not a claim that the international legal annexation had already occurred. [Michael Rowe, Cambridge — France, Prussia, or Germany?](https://www.cambridge.org/core/journals/central-european-history/article/abs/france-prussia-or-germany-the-napoleonic-wars-and-shifting-allegiances-in-the-rhineland/DCD13BD5495A83AE9AF7A8ABD77CD65F) · [LVR — Annexion des linken Rheinufers](https://rheinische-geschichte.lvr.de/Epochen-und-Themen/Epochen/1794-bis-1815---aufbruch-in-die-moderne.--die-%22franzosenzeit%22/DE-2086/lido/57ab23d29508f8.06009224) · [Hudemann-Simon, Persée](https://www.persee.fr/doc/hes_0752-5702_1996_num_15_4_1889)
+
+This is why the four Rhine departments are separate candidate regions and are not simply added to metropolitan France's legal sovereignty without an explicit valid-date control record.
