@@ -1,6 +1,6 @@
 # Mission 1 — playable regional campaign prototype
 
-Open `mission-1.html` in Firefox, Chrome, or Edge. Keep `mission-1.js` in the same folder.
+Open `mission-1.html` in Firefox, Chrome, or Edge. Keep `mission-1.js`, `map-data.js`, and `scenario-1800.js` in the same folder. Map geometry and political ownership are deliberately separate files.
 
 ## Included in this slice
 - Campaign start date displayed as 1 January 1800.
