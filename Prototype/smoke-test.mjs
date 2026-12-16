@@ -44,4 +44,4 @@ get('cancelAttack').click();get('endTurnBtn').click();assert.match(get('turnLabe
 get('saveBtn').click();get('loadBtn').click();assert.equal(get('gameScreen').hidden,false);
 get('menuOptionsBtn').click();assert.equal(get('optionsDialog').open,true);get('optionsDialog').close();
 get('menuHelpBtn').click();assert.equal(get('helpDialog').open,true);
-console.log('Geographic campaign smoke test passed: 2,083 clickable regions, faction setup, reinforcement deployment, adjacent attack, AI turn, save/load, options and help.');
+console.log(`Geographic campaign smoke test passed: ${data.regions.length.toLocaleString('en-US')} clickable regions, faction setup, reinforcement deployment, adjacent attack, AI turn, save/load, options and help.`);
