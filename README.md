@@ -44,6 +44,10 @@ Open `project.godot` with the Godot .NET editor. The Godot application project i
 - `src/Napoleonic.Godot`: Godot application scripts and scenes
 - `Tests/Napoleonic.Domain.Tests`: automated domain tests
 
+## Project management
+
+Kimi Code is the sole active AI project manager and implementation agent across all development areas. There are no separate Claude or Gemini workstreams. See [Kimi Project Manager](Tasks/KIMI-PROJECT-MANAGER.md) for priorities, operating rules and the complete task scope.
+
 ## Project documentation
 
 - [Architecture](Documentation/Architecture.md)
@@ -53,8 +57,8 @@ Open `project.godot` with the Godot .NET editor. The Godot application project i
 - [Portable Map and Scenario Data](Data/README.md)
 - [Unit Asset Library](Assets/README.md)
 - [Backlog](Tasks/Backlog.md)
-- [Active Kimi Code M1 Assignment](Tasks/KIMI-NEXT.md)
-- [Active Claude Visual Design & Battle Animation Assignment](Tasks/CLAUDE-NEXT.md)
+- [Kimi Project Manager — authoritative assignment](Tasks/KIMI-PROJECT-MANAGER.md)
+- [Kimi Assignment Pointer](Tasks/KIMI-NEXT.md)
 - [Art Direction — Battle Visuals](Documentation/ArtDirection-BattleVisuals.md)
 - [Strategic Map Foundation / M1](Data/Maps/M1-STRATEGIC-MAP-FOUNDATION.md)
 - [Section 1 QA Report](Documentation/QAReports/SECTION-1-DOMAIN.md)
