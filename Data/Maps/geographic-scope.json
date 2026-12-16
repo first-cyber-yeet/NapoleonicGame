@@ -1,13 +1,11 @@
 {
   "schema_version": 1,
   "description": "Europe, North Africa and the Near East; country inclusion is explicit so a rectangular bounding box does not accidentally import West/Central African or Indian Ocean regions.",
-  "included_admin0_a3": [
-    "ALB","AND","ARM","AUT","AZE","BHR","BLR","BEL","BIH","BGR","HRV","CYP","CZE","DNK","EGY","EST","FIN","FRA","GEO","DEU","GRC","HUN","ISL","IRN","IRQ","IRL","ISR","ITA","JOR","KWT","LVA","LBN","LBY","LIE","LTU","LUX","MLT","MRT","MDA","MCO","MNE","MAR","NLD","MKD","NOR","OMN","POL","PRT","QAT","ROU","RUS","SMR","SAU","SRB","SVK","SVN","ESP","SDN","SWE","CHE","SYR","TUN","TUR","UKR","ARE","GBR","VAT","YEM","SAH","AFG"
-  ],
+  "included_admin0_a3": ["ALB","AND","ARM","AUT","AZE","BHR","BLR","BEL","BIH","BGR","HRV","CYP","CZE","DNK","EGY","EST","FIN","FRA","GEO","DEU","GRC","HUN","ISL","IRN","IRQ","IRL","ISR","ITA","JOR","KWT","LVA","LBN","LBY","LIE","LTU","LUX","MLT","MRT","MDA","MCO","MNE","MAR","NLD","MKD","NOR","OMN","POL","PRT","QAT","ROU","RUS","SMR","SAU","SRB","SVK","SVN","ESP","SDN","SWE","CHE","SYR","TUN","TUR","UKR","ARE","GBR","VAT","YEM","SAH","AFG"],
   "notes": [
     "The country whitelist is a cartographic scope filter, not a statement that these modern states existed in 1800.",
     "Western Sahara and Mauritania are included as the western Saharan fringe; Sudan is included as the Nile/Sahel fringe.",
-    "Palestine has no separate Admin-1 records in this source version; the relevant geometry must be handled through a documented supplemental layer if required.",
+    "Palestine has no separate Admin-1 records in this source version; a documented supplemental layer may be required.",
     "Small states without Admin-1 polygons require a separate supplemental polygon layer; do not silently fabricate them.",
     "The southern latitude cut remains 8 degrees north. Review the southern Sahara edge before treating the extent as final."
   ]
