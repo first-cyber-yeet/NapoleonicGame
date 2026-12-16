@@ -12,7 +12,7 @@ A turn-based grand-strategy game set in the Napoleonic era, built with Godot 4.8
 
 ## Playable prototype
 
-A standalone browser campaign slice is available in [`Prototype/mission-1.html`](Prototype/mission-1.html). See [`Prototype/README.md`](Prototype/README.md) for controls and limitations. It includes a schematic 42-region board, 14 factions, Risk-style combat, a basic AI round, adjustable mouse actions, and local save/load. This is a prototype, not yet the final geographic map or Godot application UI.
+A standalone browser campaign slice is available in [`Prototype/mission-1.html`](Prototype/mission-1.html). See [`Prototype/README.md`](Prototype/README.md) for controls and limitations. It includes a schematic 43-region board, 14 factions, Risk-style combat, a basic AI round, adjustable mouse actions, and local save/load. This is a prototype, not yet the final geographic map or Godot application UI.
 
 ## Current foundation
 
