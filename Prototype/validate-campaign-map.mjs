@@ -20,4 +20,4 @@ for(const r of data.regions){
  assert.ok(Array.isArray(r.neighbors)&&r.neighbors.length>0,'Isolated region: '+r.id);
  for(const id of r.neighbors){assert.ok(ids.has(id),'Unknown neighbour '+id+' from '+r.id);const other=data.regions.find(x=>x.id===id);assert.ok(other.neighbors.includes(r.id),'Asymmetric adjacency '+r.id+'/'+id);links++}
 }
-console.log('Validated '+data.regions.length+' geographic regions, '+factions.length+' factions and '+(links/2)+' symmetric land/sea adjacency links.');
+console.log('Validated '+data.regions.length+' geographic regions across '+data.meta.countries+' countries, '+factions.length+' factions and '+(links/2)+' symmetric land/sea adjacency links.');

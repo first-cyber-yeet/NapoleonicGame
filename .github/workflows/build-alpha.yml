@@ -34,7 +34,7 @@ jobs:
           NAPOLEONIC CONQUEST — BROWSER ALPHA
           Start: open mission-1.html in Firefox, Chrome or Edge.
           Keep all five files in this folder.
-          This is a 2,083-region geographic campaign alpha using Natural Earth Admin-1 geometry; 1800 ownership remains provisional.
+          This is a 2,131-region geographic campaign alpha using Natural Earth Admin-1 geometry; 1800 ownership remains provisional.
           Start date: 1 January 1800. Ownership and borders are simplified.
           Controls: left-click selects/attacks adjacent enemy; right-click opens context menu;
           mouse wheel zooms; middle mouse button pans.

@@ -25,12 +25,12 @@ const context={window,document,localStorage:{getItem:k=>store.get(k)??null,setIt
 vm.createContext(context);
 for(const file of ['map-data.js','scenario-1800.js','campaign-map-data.js','mission-1.js'])vm.runInContext(readFileSync(new URL('./'+file,import.meta.url),'utf8'),context);
 const data=window.NCCampaignMapData;
-assert.equal(data.regions.length,2083);
+assert.equal(data.regions.length,2131);
 assert.equal(get('mainMenu').hidden,false);
 get('newGameBtn').click();assert.equal(get('setupScreen').hidden,false);
 get('playerFaction').value='fr';get('playerFaction').onchange();get('beginCampaignBtn').click();
 assert.equal(get('gameScreen').hidden,false);
-assert.equal(get('map').children.length,2084,'Map should render background plus all 2,083 region groups');
+assert.equal(get('map').children.length,data.regions.length+1,'Map should render the background plus every geographic region');
 const source=data.regions.find(r=>r.owner==='fr'&&r.neighbors.some(id=>data.regions.find(x=>x.id===id)?.owner!=='fr'));
 assert.ok(source,'France should have an adjacent enemy region');
 const enemyId=source.neighbors.find(id=>data.regions.find(x=>x.id===id)?.owner!=='fr');
