@@ -26,6 +26,8 @@ jobs:
         run: python Tools/GeoImport/import_natural_earth.py
       - name: Validate geometry and adjacency
         run: python Tools/GeoImport/validate_polygon_map.py
+      - name: Audit strategic region sizes and candidate merges
+        run: python Tools/GeoImport/audit_game_regions.py
       - name: Upload generated map data
         uses: actions/upload-artifact@v4
         with:
@@ -33,5 +35,6 @@ jobs:
           path: |
             build/europe-north-africa-near-east.geojson
             build/polygon-map-summary.json
+            build/region-audit/**
           if-no-files-found: error
           retention-days: 30

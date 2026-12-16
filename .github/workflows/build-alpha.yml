@@ -1,0 +1,46 @@
+name: Build browser alpha
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "Prototype/**"
+      - "Data/Maps/game-region-policy.json"
+      - ".github/workflows/build-alpha.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate playable slice
+        run: |
+          node --check Prototype/mission-1.js
+          node --check Prototype/map-data.js
+          node --check Prototype/scenario-1800.js
+          node Prototype/validate-data.mjs
+      - name: Package browser alpha
+        run: |
+          mkdir -p dist/napoleonic-conquest-alpha
+          cp Prototype/mission-1.html Prototype/mission-1.js Prototype/map-data.js Prototype/scenario-1800.js dist/napoleonic-conquest-alpha/
+          cat > dist/napoleonic-conquest-alpha/START_HERE.txt <<'EOF'
+          NAPOLEONIC CONQUEST — BROWSER ALPHA
+          Start: open mission-1.html in Firefox, Chrome or Edge.
+          Keep all four files in this folder.
+          This is a 43-region schematic rules/UI test, not the final polygon map.
+          Start date: 1 January 1800. Ownership and borders are simplified.
+          Controls: left-click selects/attacks adjacent enemy; right-click opens context menu;
+          mouse wheel zooms; middle mouse button pans.
+          Deploy, fortify, save/load and end-turn buttons are in the interface.
+          Browser local storage is used for save games and options.
+          EOF
+          cd dist && zip -qr napoleonic-conquest-alpha.zip napoleonic-conquest-alpha
+      - uses: actions/upload-artifact@v4
+        with:
+          name: napoleonic-conquest-browser-alpha
+          path: dist/napoleonic-conquest-alpha.zip
+          retention-days: 30

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "status": "policy-defined; curated catalogue not yet approved",
+  "target_playable_region_count": {
+    "minimum": 350,
+    "maximum": 600,
+    "rationale": "Enough regional texture for a broad campaign without treating every modern administrative unit as a separate strategic province."
+  },
+  "principles": [
+    "Use Natural Earth Admin-1 only as a geometric source layer, not as 1800 political geography.",
+    "Prefer historically recognizable provinces, duchies, frontier districts, islands and major strategic corridors.",
+    "Merge small adjacent source polygons only after human review of historical identity, terrain, coastlines and gameplay.",
+    "Do not merge across modern country boundaries merely to hit a target count.",
+    "Preserve every source feature ID in each derived game region.",
+    "Splits must be backed by openly licensed boundaries or documented project-authored tracing and must cover the parent without overlaps or gaps beyond a declared tolerance.",
+    "Islands and disconnected regions need explicit sea-lane links or a documented isolation exception.",
+    "Every derived region needs a stable ID, display names, source IDs, area, adjacency and curation rationale."
+  ],
+  "review_thresholds": {
+    "small_region_km2": 1500,
+    "very_small_region_km2": 250,
+    "large_region_km2": 100000,
+    "high_connectivity_neighbor_count": 8,
+    "merge_candidate_combined_area_km2": 5000
+  },
+  "required_supplements": [
+    {
+      "id": "bavaria-altbayern",
+      "name": "Altbayern",
+      "status": "geometry-required",
+      "source_requirement": "Openly licensed official boundary or documented project-authored trace."
+    },
+    {
+      "id": "bavaria-franken",
+      "name": "Franken",
+      "status": "geometry-required",
+      "source_requirement": "Openly licensed official boundary or documented project-authored trace."
+    },
+    {
+      "id": "bavaria-schwaben",
+      "name": "Schwaben",
+      "status": "geometry-required",
+      "source_requirement": "Openly licensed official boundary or documented project-authored trace."
+    },
+    {
+      "id": "microstates-and-enclaves",
+      "name": "Microstates and enclaves",
+      "status": "coverage-audit-required",
+      "source_requirement": "Check source coverage individually; add only source-backed geometry."
+    },
+    {
+      "id": "palestine-historical-localities",
+      "name": "Palestine / Levant localities",
+      "status": "coverage-audit-required",
+      "source_requirement": "Document appropriate historical/geographic units and openly licensed geometry."
+    }
+  ],
+  "merge_policy": "No merge is applied automatically. The audit emits review candidates only."
+}

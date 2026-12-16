@@ -9,7 +9,7 @@ window.NCScenario1800 = {
 {id:'se',name:'Schweden',color:'#638caa'},{id:'dn',name:'Dänemark-Norwegen',color:'#527d91'},{id:'pt',name:'Portugal',color:'#4e8a65'},
 {id:'ma',name:'Marokko',color:'#8a674e'},{id:'dz',name:'Algier',color:'#8d765b'},
 {id:'tn',name:'Tunis',color:'#9b8757'},{id:'eg',name:'Ägypten',color:'#a78a4d'},
-{id:'br',name:'Batavische Republik',color:'#b47b42'},{id:'tu',name:'Toskana',color:'#8a8c68'},{id:'na',name:'Königreich Neapel',color:'#9b684e'},{id:'tr',name:'Tripolitanien',color:'#8e7853'}
+{id:'br',name:'Batavische Republik',color:'#b47b42'},{id:'tu',name:'Toskana',color:'#8a8c68'},{id:'na',name:'Königreich Neapel',color:'#9b684e'},{id:'tr',name:'Tripolitanien',color:'#8e7853'},{id:'hr',name:'Helvetische Republik',color:'#7d9a83'}
 ],
   owners: {
   "scot": "gb",
@@ -29,7 +29,7 @@ window.NCScenario1800 = {
   "catalonia": "es",
   "holland": "br",
   "flanders": "fr",
-  "hanover": "pr",
+  "hanover": "gb",
   "brandenburg": "pr",
   "saxony": "pr",
   "franken": "ba",
@@ -38,7 +38,7 @@ window.NCScenario1800 = {
   "bohemia": "at",
   "austria": "at",
   "tyrol": "at",
-  "swiss": "at",
+  "swiss": "hr",
   "piedmont": "fr",
   "tuscany": "tu",
   "naples": "na",

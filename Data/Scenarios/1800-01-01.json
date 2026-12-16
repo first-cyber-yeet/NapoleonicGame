@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "1800-01-01",
-  "historicalAccuracy": "Simplified game scenario; see Documentation/HistoricalScenario-1800-01-01.md",
+  "historicalAccuracy": "Simplified game scenario. Hanover is represented under the British crown's personal union; Switzerland is represented as the Helvetic Republic. See Documentation/HistoricalScenario-1800-01-01.md and Data/Scenarios/1800-01-01-RESEARCH.md.",
   "factions": [
     {
       "id": "fr",
@@ -97,6 +97,11 @@
       "id": "tr",
       "name": "Tripolitanien",
       "color": "#8e7853"
+    },
+    {
+      "id": "hr",
+      "name": "Helvetische Republik",
+      "color": "#7d9a83"
     }
   ],
   "owners": {
@@ -117,7 +122,7 @@
     "catalonia": "es",
     "holland": "br",
     "flanders": "fr",
-    "hanover": "pr",
+    "hanover": "gb",
     "brandenburg": "pr",
     "saxony": "pr",
     "franken": "ba",
@@ -126,7 +131,7 @@
     "bohemia": "at",
     "austria": "at",
     "tyrol": "at",
-    "swiss": "at",
+    "swiss": "hr",
     "piedmont": "fr",
     "tuscany": "tu",
     "naples": "na",
