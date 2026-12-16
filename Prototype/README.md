@@ -5,7 +5,7 @@ Open `mission-1.html` in Firefox, Chrome, or Edge. Keep `mission-1.js`, `map-dat
 ## Included in this slice
 - Campaign start date displayed as 1 January 1800.
 - Europe, North Africa, and Near East campaign board.
-- 42 hand-authored hex territories, including separate Altbayern, Franken, and Schwaben.
+- 43 hand-authored hex territories, including separate Altbayern, Franken, and Schwaben.
 - Fourteen selectable starting factions with separate ownership colours.
 - Troop garrisons and faction strength overview.
 - Risk-style turn loop, minimum-three reinforcements, deployment, adjacency-based attacks, dice comparison, defender wins ties, capture and advance.
