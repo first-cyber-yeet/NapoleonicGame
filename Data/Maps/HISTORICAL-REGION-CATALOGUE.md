@@ -3,12 +3,12 @@
 **Catalogue version:** 0.1.0  
 **Scenario date:** 1 January 1800  
 **Status:** researched first tranche / candidate framework only  
-**Scope of this edition:** Central Europe, Habsburg and Prussian lands, Batavian Republic, Italy, eastern Adriatic/Ionian theatres, Metropolitan France, annexed Belgian departments and the left-bank Rhineland  
+**Scope of this edition:** Central Europe, Habsburg and Prussian lands, Batavian Republic, Italy, eastern Adriatic/Ionian theatres, Metropolitan France, annexed Belgian departments, the left-bank Rhineland, Spain and Portugal  
 **Structured data:** [historical-region-catalogue.json](historical-region-catalogue.json)
 
 ## 1. Purpose and status
 
-This is the Game Director's first three researched regional tranches for the 1800 campaign. It contains **100 candidate region concepts**. It is not yet a production geometry layer and it does not assign final faction ownership.
+This is the Game Director's first four researched regional tranches for the 1800 campaign. It contains **125 candidate region concepts**. It is not yet a production geometry layer and it does not assign final faction ownership.
 
 It answers three questions separately:
 
@@ -186,3 +186,29 @@ The nine departments are therefore suitable as date-specific geographic building
 This is a critical legal distinction for the campaign date. Revolutionary French armies occupied the left bank after 1792. French-style administration and four departments were introduced in 1798: Roer (Aachen), Sarre (Trier), Rhin-et-Moselle (Koblenz) and Mont-Tonnerre (Mainz). However, scholarly histories distinguish this occupation/administration from the formal de jure annexation that followed the Treaty of Lunéville in 1801. Thus on 1 January 1800 the catalogue uses **French occupation and administration** as the status note, not a claim that the international legal annexation had already occurred. [Michael Rowe, Cambridge — France, Prussia, or Germany?](https://www.cambridge.org/core/journals/central-european-history/article/abs/france-prussia-or-germany-the-napoleonic-wars-and-shifting-allegiances-in-the-rhineland/DCD13BD5495A83AE9AF7A8ABD77CD65F) · [LVR — Annexion des linken Rheinufers](https://rheinische-geschichte.lvr.de/Epochen-und-Themen/Epochen/1794-bis-1815---aufbruch-in-die-moderne.--die-%22franzosenzeit%22/DE-2086/lido/57ab23d29508f8.06009224) · [Hudemann-Simon, Persée](https://www.persee.fr/doc/hes_0752-5702_1996_num_15_4_1889)
 
 This is why the four Rhine departments are separate candidate regions and are not simply added to metropolitan France's legal sovereignty without an explicit valid-date control record.
+
+
+## 13. Iberia: late-eighteenth-century provinces, not the 1833 map
+
+The fourth tranche adds 25 candidate concepts for Spain, Portugal, their Atlantic/Balearic island theatres and Gibraltar.
+
+### Spain
+
+The correct baseline is the late-eighteenth-century provincial/intendancy structure. Research describes 29 traditional provinces or intendancies, with separate treatment for the Basque provinces and Navarre under their fueros; La Mancha was added as an intendancy in 1749, and Asturias retained a distinct identity. Maritime provincial reforms began around 1799, so the exact 1 January 1800 administrative position needs checking. The modern 1833 provincial boundaries must not be retrojected. [Journal of Maps — 18th-century Spanish provinces](https://www.tandfonline.com/doi/full/10.1080/19475683.2026.2617189) · [Instituto Geográfico Nacional — Bourbon territorial organisation](https://www.ign.es/web/resources/docs/IGNCnig/ANE/Capitulos/06_Historicaloverview_2024.pdf)
+
+A contemporary 1790 map of Spain and Portugal shows principal political divisions, cities, roads, relief, coastlines and islands. It is an excellent orientation layer for game-geography concepts, but the maps and boundary records should be digitised separately rather than assumed to be the modern autonomous communities. [William Faden, *A new map of the kingdoms of Spain and Portugal*, 1790](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~346003~90113493)
+
+The current candidate framework distinguishes Galicia, Asturias/Cantabrian coast, Basque provinces, Navarre, Old Castile/León, New Castile/Madrid, Aragon, Catalonia, Valencia, Murcia, western/eastern Andalusia, Extremadura, La Mancha, Balearics and Canary Islands. These are game-geography groupings, not a claim that each was a sovereign polity.
+
+### Portugal
+
+Portugal's historic six broad provinces/comarcas are supported by contemporary printed maps from 1762–1763: Entre Douro e Minho, Trás-os-Montes, Beira, Estremadura, Alentejo and the Kingdom of Algarve. The boundaries changed over time and the units were not all equivalent to later administrative provinces; treat them as a near-date geographic reference. [Biblioteca Digital Luso-Brasileira — *Mappas das provincias de Portugal*](https://bdlb.bn.gov.br/acervo/handle/20.500.12156.3/7148) · [Portuguese Army Geographic Information Centre — regional mapping history](https://www.igeoe.pt/downloads/Mapas_das_Regioes_Portugal_t.pdf)
+
+The catalogue retains the six historic groupings and separately identifies the Azores and Madeira as Atlantic island theatres. A later administrative division should not be substituted for these historic region concepts.
+
+### Olivenza and Gibraltar: date-sensitive frontier nodes
+
+- **Olivenza:** it remained Portuguese on 1 January 1800. Spain conquered it in May 1801 during the War of the Oranges and formalised the transfer in the Treaty of Badajoz on 6 June 1801. Do not start the 1800 scenario with Olivenza under Spain. [Diputación de Badajoz — Olivenza history](https://www.dip-badajoz.es/municipios/municipio_dinamico/historia/index_historia.php?archivo=0.html&codigo=108&correo=olivenza) · [Finisterra / SciELO — Olivenza and the 1801 Treaty](https://scielo.pt/scielo.php?pid=S0430-50272022000200007&script=sci_arttext)
+- **Gibraltar:** Article X of the Treaty of Utrecht (1713) ceded the city, castle, port, defences and fortresses to the British Crown. Represent it as a British-held fortress/port node, not a large ordinary province. The extent of the ceded territory and the neighbouring isthmus should not be conflated. [UK Parliament — Gibraltar historical summary](https://publications.parliament.uk/pa/cm199899/cmselect/cmfaff/366/36604.htm)
+
+All 25 Iberian entries remain candidate identities. The current political ownership table is not modified here; the Spanish Bourbon monarchy, Portuguese Crown, British Gibraltar and local institutions must be encoded in a separate, date-valid authority/controller layer with supporting citations.
