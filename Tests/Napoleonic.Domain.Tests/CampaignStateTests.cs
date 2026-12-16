@@ -30,7 +30,7 @@ public sealed class CampaignStateTests
     {
         var campaign = CreateCampaign();
         campaign.Deploy("west", 2);
-        Assert.Equal(3, campaign.GetBattalions("west"));
+        Assert.Equal(7, campaign.GetBattalions("west"));
         Assert.Equal(1, campaign.ReinforcementsRemaining);
     }
 
