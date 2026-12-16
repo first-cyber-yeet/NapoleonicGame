@@ -24,7 +24,7 @@ jobs:
         run: python -m pip install -r Tools/GeoImport/requirements.txt
       - name: Import and validate Natural Earth polygons
         run: python Tools/GeoImport/import_natural_earth.py
-      - name: Upload generated map data
+      - name: Validate geometry and adjacency\n        run: python Tools/GeoImport/validate_polygon_map.py\n      - name: Upload generated map data
         uses: actions/upload-artifact@v4
         with:
           name: natural-earth-polygon-map
