@@ -30,6 +30,15 @@ for(const x of regions)for(const [dq,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-
 }
 // Add a small number of historically plausible sea connections to make the board playable.
 [['scot','england'],['ireland','england'],['norway','sweden'],['norway','denmark'],['england','normandy'],['england','holland'],['england','brittany'],['sweden','denmark'],['holland','hanover'],['brandenburg','poland'],['bohemia','austria'],['provence','swiss'],['provence','piedmont'],['swiss','tyrol'],['swiss','schwaben'],['swiss','tuscany'],['piedmont','tuscany'],['tuscany','naples'],['schwaben','tyrol'],['austria','serbia'],['ukraine','rumelia'],['ukraine','moscow'],['naples','tripoli'],['anatolia','egypt'],['egypt','levant'],['tripoli','egypt'],['morocco','algiers'],['algiers','tunis'],['tunis','tripoli'],['morocco','portugal']].forEach(([a,b])=>{if(!neighbours.get(a).includes(b))neighbours.get(a).push(b);if(!neighbours.get(b).includes(a))neighbours.get(b).push(a)});
+const regionIdSet=new Set(regions.map(r=>r.id));
+if(regionIdSet.size!==regions.length)throw new Error('Region IDs must be unique.');
+if(new Set(regions.map(r=>key(r.q,r.r))).size!==regions.length)throw new Error('Map coordinates must be unique.');
+for(const r of regions){
+ if(!factions.some(f=>f.id===r.owner))throw new Error('Unknown initial owner for '+r.id);
+ for(const n of neighbours.get(r.id)){
+  if(!regionIdSet.has(n)||!neighbours.get(n).includes(r.id))throw new Error('Invalid or asymmetric adjacency: '+r.id+' / '+n);
+ }
+}
 const state={player:'fr',turn:1,active:'fr',selected:null,target:null,reinforcements:0,log:[],options:{left:'select',right:'context',confirm:true},gameOver:false};
 const fallbackStore={};
 function storageGet(key){try{return localStorage.getItem(key)}catch{return fallbackStore[key]??null}}
