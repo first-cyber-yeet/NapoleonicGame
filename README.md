@@ -58,6 +58,7 @@ Open `project.godot` with the Godot .NET editor. The Godot application project i
 - [Art Direction — Battle Visuals](Documentation/ArtDirection-BattleVisuals.md)
 - [Strategic Map Foundation / M1](Data/Maps/M1-STRATEGIC-MAP-FOUNDATION.md)
 - [Historical Region Catalogue — M1 Director Workstream](Data/Maps/HISTORICAL-REGION-CATALOGUE.md)
+- [Active Game Director Research Assignment](Tasks/GAME-DIRECTOR-NEXT.md)
 - [Structured Historical Region Candidates](Data/Maps/historical-region-catalogue.json)
 - [Section 1 QA Report](Documentation/QAReports/SECTION-1-DOMAIN.md)
 - [Mission 1 Browser QA Report](Documentation/QAReports/MISSION-1-BROWSER.md)
