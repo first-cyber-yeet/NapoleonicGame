@@ -19,7 +19,7 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Validate browser prototype JavaScript
-        run: node --check Prototype/mission-1.js && node -e "JSON.parse(require('fs').readFileSync('Assets/Units/catalog.json', 'utf8'))"
+        run: node --check Prototype/mission-1.js && node --check Prototype/map-data.js && node --check Prototype/scenario-1800.js && node -e "JSON.parse(require('fs').readFileSync('Assets/Units/catalog.json', 'utf8'))"
 
       - name: Restore
         run: dotnet restore NapoleonicConquest.sln
