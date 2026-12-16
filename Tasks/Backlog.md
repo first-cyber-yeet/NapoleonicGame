@@ -47,6 +47,13 @@ Active implementation instructions: [Kimi Code — Next Active Assignment](KIMI-
 
 Active implementation instructions: [Claude — Visual Design & Battle Animations](CLAUDE-NEXT.md). Art direction: [Art Direction — Battle Visuals](../Documentation/ArtDirection-BattleVisuals.md).
 
+## Windows distribution
+
+- [x] PACK-001: Add a Godot 4.8 .NET Windows x86_64 export preset, reproducible map-resource staging and Inno Setup per-user installer workflow.
+- [ ] PACK-002: Validate the first packaged Windows installer, exported executable smoke test and artifact/release publication.
+
+See [Windows Build and Installer](../Documentation/WindowsBuildAndInstaller.md).
+
 ## Existing foundation
 
 - [x] TASK-001A: Configure Godot 4.8 .NET / .NET 10 and compile in GitHub Actions.
