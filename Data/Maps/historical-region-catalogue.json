@@ -716,7 +716,7 @@
       "historical_basis": "Habsburg possession acquired after the 1797 Treaty of Campo Formio; not to be conflated with Croatia-Slavonia.",
       "design_note": "",
       "source_refs": [
-        "ghdi-habsburg-1780"
+        "treaty-campo-formio-1797"
       ]
     },
     {
@@ -1232,6 +1232,27 @@
       "flags": [
         "departmental-boundary-is-1798-not-old-province"
       ]
+    },
+    {
+      "id": "habsburg-venetian-lands",
+      "name": "Venetian lands transferred to Austria (Venice, Istria and adjacent Terraferma)",
+      "zone": "Habsburg composite monarchy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "ITA",
+        "SVN",
+        "HRV"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Apply the Treaty of Campo Formio Article VI boundary line and separate the Austrian Venetian territories from the Cisalpine Republic. Do not equate this with the whole modern Veneto/Friuli or Lombardy.",
+      "historical_basis": "Under Article VI of the Treaty of Campo Formio (17 October 1797), Austria acquired Venice, Istria, Dalmatia, the former Venetian Adriatic islands and the Venetian mainland districts defined by the treaty's Adige/Po frontier. The western/southern territories beyond the treaty boundary were assigned to the Cisalpine Republic.",
+      "design_note": "Keep this as a separate territorial block from Lombardy and from Dalmatia. At 1 January 1800 the treaty settlement was in force; exact military control during the 1799 campaign context should still be documented in the scenario layer.",
+      "source_refs": [
+        "treaty-campo-formio-1797"
+      ]
     }
   ],
   "sources": {
@@ -1342,6 +1363,12 @@
       "publisher": "Caroline Schelling edition; cites Boetticher (London 1800) and Chauchard/Neele (map published 1800)",
       "url": "https://www.carolineschelling.com/appendices/volume-1/sup-ap-germany-late-18th-century/",
       "use": "Points to a contemporary 1800 map and account of the territorial hierarchy; useful orientation source, not a substitute for boundary-level georeferencing."
+    },
+    "treaty-campo-formio-1797": {
+      "title": "Treaty of Campo Formio (17 October 1797), Article VI",
+      "publisher": "Contemporary treaty transcription, Documents de droit international",
+      "url": "https://documentsdedroitinternational.fr/ressources/TdP/1797-10-17-TraitedeCampo-Formio.pdf",
+      "use": "Article VI transfers Istria, Dalmatia, former Venetian Adriatic islands, the Bocche di Cattaro and Venice to the Austrian Emperor; this confirms Dalmatian Habsburg control before 1 January 1800."
     }
   },
   "open_decisions": [
