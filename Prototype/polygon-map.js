@@ -2,7 +2,7 @@
 "use strict";
 const URL="../build/europe-north-africa-near-east.geojson";
 const svg=document.getElementById("map"),ns="http://www.w3.org/2000/svg",W=1200,H=700;
-const bounds={west:-25,south:-5,east:65,north:75};
+const bounds={west:-25,south:8,east:65,north:75};
 const project=([lon,lat])=>[(lon-bounds.west)/(bounds.east-bounds.west)*W,(bounds.north-lat)/(bounds.north-bounds.south)*H];
 function pathForGeometry(g){const ps=g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[];return ps.map(poly=>poly.map(ring=>ring.map((p,i)=>{const [x,y]=project(p);return(i?"L":"M")+x.toFixed(2)+" "+y.toFixed(2)}).join(" ")+" Z").join(" ")).join(" ")}
 function colorFor(code){let h=0;for(const c of String(code||""))h=(h*31+c.charCodeAt(0))|0;return "hsl("+Math.abs(h)%360+" 27% 68%)"}
