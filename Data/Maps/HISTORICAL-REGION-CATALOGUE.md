@@ -8,7 +8,7 @@
 
 ## 1. Purpose and status
 
-This is the Game Director's first five researched regional tranches for the 1800 campaign. It contains **140 candidate region concepts**. It is not yet a production geometry layer and it does not assign final faction ownership.
+This is the Game Director's first six researched regional tranches for the 1800 campaign. It contains **153 candidate region concepts**. It is not yet a production geometry layer and it does not assign final faction ownership.
 
 It answers three questions separately:
 
@@ -239,3 +239,42 @@ Swedish Pomerania was a distinct Swedish possession on the southern Baltic and w
 The catalogue deliberately keeps these three territories separate and leaves their final polygon boundaries unassigned until the 1721/1795 source lines can be georeferenced. [Historical note on Courland, Livonia and Estonia](https://latvians.com/en/CFBH/CourLivEsth/cle-100-section5.ssi)
 
 These are draft region concepts only. No political ownership or control has been copied into the 1800 scenario from the modern country codes.
+
+
+## 15. North Africa and Egypt: regencies, dynasties and occupation
+
+The sixth tranche adds 13 candidate identities for Morocco, the Regency of Algiers, Tunis, Tripolitania/Cyrenaica/Fezzan and the Egyptian theatre.
+
+### Morocco
+
+Morocco should be represented as a separate Alaouite sultanate under Mawlay Sulayman, who reigned from 1792 to 1822. It was not an Ottoman regency, and Ottoman suzerainty should not be extended across the Maghreb as a uniform political layer. [Mawlay Sulayman — biographical historical reference](https://www.islam.museum/en/person/moulay-slimane/)
+
+### Regency of Algiers
+
+The Regency of Algiers was nominally Ottoman, but effective Porte influence over its domestic government had waned. The Dey directly administered Dar al-Sultan around Algiers and appointed beys over three provincial beyliks:
+
+- **Constantine** in the east.
+- **Titteri** in the central inland area, with Médéa as its centre.
+- **Oran** in the west; Oran returned to Ottoman-Algerian control in 1791 after the Spanish evacuation.
+
+This distinction is important for the game: the Dey's direct territory and the three beyliks should not be treated as one uniform administrative province. Algiers, Constantine and Oran are major fortress/city nodes. [Library of Congress — Algeria: A Country Study](https://www.loc.gov/resource/gdcmassbookdig.algeriacountryst00metz_0/?sp=64) · [Cambridge — History of Algeria, 1516–1830](https://www.cambridge.org/core/books/history-of-algeria/ecologies-societies-cultures-and-the-state-15161830/6C59DEAD9F70913EC060EDD1465FA6A5)
+
+### Regency of Tunis
+
+The Tunisian eyalet was governed by the Husaynid Bey Hammuda Pasha (1777–1814). Its local dynasty and military-administrative system had substantial authority, but the connection to the Ottoman Porte remained politically significant. Avoid both extremes: it was neither an ordinary centrally administered Ottoman province nor a fully detached modern nation-state. [Asma Moalla — *The Regency of Tunis and the Ottoman Porte, 1777–1814*](https://www.routledge.com/The-Regency-of-Tunis-and-the-Ottoman-Porte-1777-1814-Army-and-Government-of-a-North-African-Eyalet-at-the-End-of-the-Eighteenth-Century/Moalla/p/book/9780415589413)
+
+### Tripolitania, Cyrenaica and Fezzan
+
+The Karamanli dynasty had ruled Tripoli since 1711 and built a semi-independent pashalik across Tripolitania and Cyrenaica. The Ottoman Porte retained nominal authority and recognised the Karamanlis as pashas, while the dynasty exercised substantial local autonomy. Fezzan's relationship to the Karamanli state was more contested and locally mediated; it should not automatically be assigned the same direct control as Tripoli and Benghazi. [Congressional Research Service — Libya's Pre-Qadhafi History](https://www.everycrsreport.com/files/20060613_RL33142_19a3d0dde5b0a703231ac2baab00cced8cdcc546.pdf) · [International legal status of the Ottoman Regencies](https://icj-web.leman.un-icc.cloud/sites/default/files/case-related/83/6691.pdf)
+
+### Egypt: Ottoman authority, Mamluk power and French occupation
+
+Egypt was nominally an Ottoman province, but Mamluk beys exercised powerful local authority before the French expedition. France invaded in 1798 and maintained military occupation from 1798 to 1801. On 1 January 1800, the map therefore needs at least three separate concepts:
+
+1. Ottoman de jure claims / provincial framework.
+2. French de facto military occupation over the occupied campaign theatre.
+3. Continuing Mamluk social, military and local power, which did not disappear simply because French troops controlled major cities.
+
+The proposed strategic regions are Lower Egypt/Nile Delta, Cairo/central Nile as a major city-logistics node, Upper Egypt/Said, and Alexandria as a Mediterranean port/fortress node. The exact local controller and occupation record must be date-valid and should not be inferred from modern Egyptian administrative boundaries. [Darrell Dykstra — *The French Occupation of Egypt, 1798–1801*](https://www.cambridge.org/core/books/abs/cambridge-history-of-egypt/french-occupation-of-egypt-17981801/EC35DFFD4C524E25F58937DDAA3E6FEA) · [Bibliothèque nationale de France — The Egyptian Campaign](https://heritage.bnf.fr/bibliothequesorient/en/egyptian-campaign) · [Alain Silvera — Egypt and the French Revolution, 1798–1801](https://www.persee.fr/doc/outre_0300-9513_1982_num_69_257_2389)
+
+All 13 North African/Egyptian entries remain candidate identities. None has a final political owner assigned in this catalogue; the eventual 1800 scenario must store Ottoman claims, local dynastic authority and French occupation in separate date-valid fields.
