@@ -71,8 +71,10 @@ jobs:
       - name: Cache Godot 4.8 .NET editor and export templates
         uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/godot-downloads
-          key: godot-${{ env.GODOT_RELEASE_TAG }}-mono-win64-export-templates-v1
+          path: |
+            ${{ runner.temp }}/godot-downloads/Godot_v4.8-stable_mono_win64.zip
+            ${{ runner.temp }}/godot-downloads/Godot_v4.8-stable_mono_export_templates.tpz
+          key: godot-${{ env.GODOT_RELEASE_TAG }}-mono-win64-export-templates-v2
 
       - name: Download official Godot 4.8 .NET editor and templates
         shell: pwsh
@@ -112,8 +114,11 @@ jobs:
           New-Item -ItemType Directory -Force $installTemplates | Out-Null
           Copy-Item (Join-Path $templatesRoot "*") $installTemplates -Recurse -Force
 
-          & $godotExe.FullName --version
-          if ($LASTEXITCODE -ne 0) { throw "Godot editor failed its version check." }
+          $versionOutput = & $godotExe.FullName --headless --version 2>&1
+          $versionExitCode = $LASTEXITCODE
+          $versionOutput | Write-Host
+          if ($versionExitCode -ne 0) { throw "Godot headless editor failed its version check (exit $versionExitCode)." }
+          if (($versionOutput -join " ") -notmatch "4\.8") { throw "Expected Godot 4.8 .NET editor, received: $versionOutput" }
 
       - name: Restore, build and test .NET solution
         shell: pwsh
