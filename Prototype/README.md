@@ -10,14 +10,19 @@ Open `mission-1.html` in Firefox, Chrome, or Edge. Keep `mission-1.js`, `map-dat
 - Troop garrisons and faction strength overview.
 - Risk-style turn loop, minimum-three reinforcements, deployment, adjacency-based attacks, dice comparison, defender wins ties, capture and advance.
 - Mountain/highland defensive bonus.
-- Simple AI: each surviving AI faction reinforces and attempts one opportunistic attack per round.
-- Fortification between adjacent friendly regions.
-- Configurable left-click and right-click actions, attack confirmation, visible action buttons.
-- Local save/load and locally persisted mouse options where browser storage is available.
-- 75% territory victory condition.
+- Simple AI, fortification, configurable mouse actions, local save/load and 75% territory victory condition.
 
-## Controls
-Default:
+## New: Natural Earth polygon QA viewer
+The imported geometry is now available as a separate geographic preview; it does not replace the playable hex prototype yet.
+
+1. Download the `natural-earth-polygon-map` artifact from the [latest polygon workflow](https://github.com/first-cyber-yeet/NapoleonicGame/actions/workflows/build-polygon-map.yml).
+2. Create a `build` folder in the repository root and extract `europe-north-africa-near-east.geojson` and `polygon-map-summary.json` into it.
+3. Start a local server from the repository root: `python -m http.server 8000`.
+4. Open `http://localhost:8000/Prototype/polygon-map.html`.
+
+The preview draws Natural Earth Admin-1 polygons with a Lambert azimuthal equal-area display projection. Click a polygon to inspect its source attributes. It is a geometry QA view only: no 1800 ownership, game-region merges, sea adjacency, or combat state is connected.
+
+## Controls for the playable hex prototype
 - Left-click your region to select it.
 - Left-click an adjacent enemy region to prepare an attack.
 - Right-click a region to open its context menu.
@@ -25,14 +30,14 @@ Default:
 - Open **Optionen** to change the left/right click actions.
 
 ## Important scope and accuracy notes
-This is a playable rules/UI slice, not yet the final Godot campaign build.
-The hex board is an original schematic layout. Its territories and adjacency graph are hand-authored gameplay data; it is not a georeferenced map, a polygon import of Natural Earth Admin-1, or a historically verified 1800 border dataset. The 1800 political affiliations are a deliberately simplified scenario. The faction and territory list is not yet complete.
-The AI is intentionally basic. It does not yet model diplomacy, supply, naval operations, strategic planning, or historical events.
-The local save stores the campaign's ownership, garrisons, player faction, and turn. It is not a versioned cross-release save format.
+The Natural Earth import is a modern geometric base, not a historically accurate 1800 map. The current scoped build contains 2,083 polygons from 70 countries and 5,317 shared-border adjacency links. Nineteen polygons have no land neighbor; most are island groups or disconnected territories and need sea-lane rules or documented exceptions.
+
+The playable 43-hex board remains an original schematic rules/UI slice. It is not the final polygon map. Political affiliations on 1 January 1800 remain separate scenario data and require historical review. The Godot application still does not contain a playable polygon campaign.
 
 ## Next production tasks
-1. Replace the schematic hex board with a custom authored regional map derived from appropriately licensed geographic source data.
-2. Expand and validate the region catalogue for Europe, North Africa, and the Near East.
-3. Research and document the 1 January 1800 ownership of each region, especially the Holy Roman Empire and Ottoman regencies.
-4. Port the playable interactions into the Godot .NET application.
-5. Add AI tests, scenario validation, versioned saves, unit sprites and battle presentation.
+1. Curate the 2,083 source polygons into a practical game-region count.
+2. Resolve missing microstates, special territories and edge cases.
+3. Source/author valid child polygons for Altbayern, Franken and Schwaben.
+4. Map historical ownership on 1 January 1800 independently of modern borders.
+5. Port the polygon map and campaign interactions into Godot .NET.
+6. Add sea routes, AI tests, versioned saves, selectable units and animated battles.
