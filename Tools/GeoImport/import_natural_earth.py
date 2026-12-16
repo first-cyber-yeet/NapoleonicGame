@@ -97,12 +97,12 @@ def main() -> None:
     collection = {
         "type":"FeatureCollection",
         "name":"Napoleonic Conquest — Europe, North Africa and Near East",
-        "metadata":{"source":"Natural Earth 1:10m Admin-1 States/Provinces","source_version":VERSION,"source_sha256":SHA256,"license":"Public domain","crs":"OGC:CRS84 / WGS84 longitude-latitude","extent":{"west":EXTENT[0],"south":EXTENT[1],"east":EXTENT[2],"north":EXTENT[3]},"note":"Modern administrative polygons are a geometric base only; they do not represent 1800 borders or ownership."},
+        "metadata":{"source":"Natural Earth 1:10m Admin-1 States/Provinces","source_version":VERSION,"source_sha256":SHA256,"license":"Public domain","crs":"OGC:CRS84 / WGS84 longitude-latitude","extent":{"west":EXTENT[0],"south":EXTENT[1],"east":EXTENT[2],"north":EXTENT[3]},"geographic_scope":scope["description"],"included_admin0_a3":sorted(allowed_countries),"note":"Modern administrative polygons are a geometric base only; they do not represent 1800 borders or ownership."},
         "features":features
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(collection, ensure_ascii=False, separators=(",",":")), encoding="utf-8")
-    summary = {"source_version":VERSION,"source_sha256":SHA256,"source_record_count":len(reader),"output_region_count":len(features),"adjacency_edge_count":sum(map(len,adjacency.values()))//2,"isolated_regions":[{"id":ids[i],"name":features[i]["properties"].get("name_en") or features[i]["properties"].get("name"),"country":features[i]["properties"].get("admin")} for i,k in enumerate(ids) if not adjacency[k]],"skipped":skipped,"adjacency":adjacency,"extent":EXTENT}
+    summary = {"source_version":VERSION,"source_sha256":SHA256,"source_record_count":len(reader),"included_country_count":len(set(f["properties"]["adm0_a3"] for f in features)),"output_region_count":len(features),"adjacency_edge_count":sum(map(len,adjacency.values()))//2,"isolated_regions":[{"id":ids[i],"name":features[i]["properties"].get("name_en") or features[i]["properties"].get("name"),"country":features[i]["properties"].get("admin")} for i,k in enumerate(ids) if not adjacency[k]],"skipped":skipped,"adjacency":adjacency,"extent":EXTENT}
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding="utf-8")
     print(f"Imported {len(features)} polygons; {summary['adjacency_edge_count']} shared-border links; {len(summary['isolated_regions'])} isolated regions.")
