@@ -33,6 +33,20 @@
 
 Active implementation instructions: [Kimi Code — Next Active Assignment](KIMI-NEXT.md). General agent rules: [AGENTS.md](../AGENTS.md).
 
+## Visual design and battle presentation — Claude work area
+
+- [ ] ART-001: Establish production art direction, palette tokens, resolution, pixel grid and asset conventions.
+- [ ] ART-002: Create a sourced 1800 faction visual identity sheet for all 20 scenario factions.
+- [ ] ART-003: Build detailed infantry/officer/weapon/bayonet/flag assets for the first two opposing factions.
+- [ ] ART-004: Create cavalry, artillery, command, equipment and army representation assets.
+- [ ] ART-005: Create modular battlefield terrain, props, smoke, dust and impact effects.
+- [ ] ART-006: Implement event-driven Godot battle presentation and the infantry volley/reload vertical slice.
+- [ ] ART-007: Add artillery and cavalry presentation sequences.
+- [ ] ART-008: Create reusable campaign/battle UI kit and style the main menu without removing the map QA screen.
+- [ ] ART-009: Add asset manifest validation, contact sheets, scene checks and visual QA report.
+
+Active implementation instructions: [Claude — Visual Design & Battle Animations](CLAUDE-NEXT.md). Art direction: [Art Direction — Battle Visuals](../Documentation/ArtDirection-BattleVisuals.md).
+
 ## Existing foundation
 
 - [x] TASK-001A: Configure Godot 4.8 .NET / .NET 10 and compile in GitHub Actions.
