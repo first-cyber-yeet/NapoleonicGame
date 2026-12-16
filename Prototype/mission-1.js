@@ -1,124 +1,75 @@
-
+(() => {
+'use strict';
 const factions=window.NCScenario1800.factions;
-const regions=window.NCMapData.map(r=>({...r,owner:window.NCScenario1800.owners[r.id],troops:window.NCScenario1800.garrisons[r.id]}));
+const initialRegions=window.NCMapData.map(r=>({...r,owner:window.NCScenario1800.owners[r.id],troops:window.NCScenario1800.garrisons[r.id]}));
 const key=(q,r)=>q+','+r;
-const byCoord=new Map(regions.map(x=>[key(x.q,x.r),x]));
-const neighbours=new Map(regions.map(x=>[x.id,[]]));
-// Pointy-top axial hex grid; explicit coordinate adjacency creates the initial land graph.
-for(const x of regions)for(const [dq,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]]){
- const n=byCoord.get(key(x.q+dq,x.r+dr));if(n)neighbours.get(x.id).push(n.id);
-}
-// Add a small number of historically plausible sea connections to make the board playable.
+const initialByCoord=new Map(initialRegions.map(x=>[key(x.q,x.r),x]));
+const neighbours=new Map(initialRegions.map(x=>[x.id,[]]));
+for(const x of initialRegions)for(const [dq,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]]){const n=initialByCoord.get(key(x.q+dq,x.r+dr));if(n)neighbours.get(x.id).push(n.id)}
 [['scot','england'],['ireland','england'],['norway','sweden'],['norway','denmark'],['england','normandy'],['england','holland'],['england','brittany'],['sweden','denmark'],['holland','hanover'],['brandenburg','poland'],['bohemia','austria'],['provence','swiss'],['provence','piedmont'],['swiss','tyrol'],['swiss','schwaben'],['swiss','tuscany'],['piedmont','tuscany'],['tuscany','naples'],['schwaben','tyrol'],['austria','serbia'],['ukraine','rumelia'],['ukraine','moscow'],['naples','tripoli'],['anatolia','egypt'],['egypt','levant'],['tripoli','egypt'],['morocco','algiers'],['algiers','tunis'],['tunis','tripoli'],['morocco','portugal']].forEach(([a,b])=>{if(!neighbours.get(a).includes(b))neighbours.get(a).push(b);if(!neighbours.get(b).includes(a))neighbours.get(b).push(a)});
-const regionIdSet=new Set(regions.map(r=>r.id));
-if(regionIdSet.size!==regions.length)throw new Error('Region IDs must be unique.');
-if(new Set(regions.map(r=>key(r.q,r.r))).size!==regions.length)throw new Error('Map coordinates must be unique.');
-for(const r of regions){
- if(!factions.some(f=>f.id===r.owner))throw new Error('Unknown initial owner for '+r.id);
- for(const n of neighbours.get(r.id)){
-  if(!regionIdSet.has(n)||!neighbours.get(n).includes(r.id))throw new Error('Invalid or asymmetric adjacency: '+r.id+' / '+n);
- }
-}
-const state={player:'fr',turn:1,active:'fr',selected:null,target:null,reinforcements:0,log:[],options:{left:'select',right:'context',confirm:true},gameOver:false};
-const fallbackStore={};
-function storageGet(key){try{return localStorage.getItem(key)}catch{return fallbackStore[key]??null}}
-function storageSet(key,value){try{localStorage.setItem(key,value)}catch{fallbackStore[key]=value}}
-try{const saved=JSON.parse(storageGet('nc-options'));if(saved)state.options={...state.options,...saved}}catch{}
-const svg=document.getElementById('map'),ns='http://www.w3.org/2000/svg';
-const mapView={x:0,y:0,w:1250,h:610};
-let panDrag=null;
+const ids=new Set(initialRegions.map(r=>r.id));
+if(ids.size!==initialRegions.length)throw Error('Region IDs must be unique.');
+for(const r of initialRegions){if(!factions.some(f=>f.id===r.owner))throw Error('Unknown owner '+r.id);for(const n of neighbours.get(r.id))if(!ids.has(n)||!neighbours.get(n).includes(r.id))throw Error('Asymmetric adjacency '+r.id+'/'+n)}
+const defaults={masterVolume:50,graphicsQuality:'medium',showLabels:true,showTroops:true,confirm:true,left:'select',right:'context',keys:{select:'s',attack:'a',deploy:'d',fortify:'f',endTurn:'Enter',menu:'Escape'}};
+const state={player:'fr',turn:1,active:'fr',selected:null,target:null,reinforcements:0,log:[],opponents:factions.filter(f=>f.id!=='fr').map(f=>f.id),options:structuredClone(defaults),gameOver:false};
+let regions=initialRegions.map(r=>({...r}));let pendingKey=null;const fallbackStore={};
+function storageGet(k){try{return localStorage.getItem(k)}catch{return fallbackStore[k]??null}}
+function storageSet(k,v){try{localStorage.setItem(k,v)}catch{fallbackStore[k]=v}}
+try{const saved=JSON.parse(storageGet('nc-options'));if(saved)state.options={...defaults,...saved,keys:{...defaults.keys,...(saved.keys||{})}}}catch{}
+const $=id=>document.getElementById(id),svg=$('map'),ns='http://www.w3.org/2000/svg';
+const mapView={x:0,y:0,w:1250,h:610};let panDrag=null;
 function applyMapView(){svg.setAttribute('viewBox',`${mapView.x} ${mapView.y} ${mapView.w} ${mapView.h}`)}
-svg.addEventListener('wheel',e=>{e.preventDefault();const rect=svg.getBoundingClientRect();const px=(e.clientX-rect.left)/rect.width*mapView.w+mapView.x;const py=(e.clientY-rect.top)/rect.height*mapView.h+mapView.y;const factor=e.deltaY<0?.9:1.1;const nextW=Math.max(520,Math.min(2200,mapView.w*factor));const ratio=nextW/mapView.w;mapView.x=px-(px-mapView.x)*ratio;mapView.y=py-(py-mapView.y)*ratio;mapView.w=nextW;mapView.h=610*nextW/1250;applyMapView()},{passive:false});
+svg.addEventListener('wheel',e=>{e.preventDefault();const rect=svg.getBoundingClientRect();const px=(e.clientX-rect.left)/rect.width*mapView.w+mapView.x,py=(e.clientY-rect.top)/rect.height*mapView.h+mapView.y,f=e.deltaY<0?.9:1.1,nw=Math.max(520,Math.min(2200,mapView.w*f)),ratio=nw/mapView.w;mapView.x=px-(px-mapView.x)*ratio;mapView.y=py-(py-mapView.y)*ratio;mapView.w=nw;mapView.h=610*nw/1250;applyMapView()},{passive:false});
 svg.addEventListener('pointerdown',e=>{if(e.button===1){e.preventDefault();panDrag={x:e.clientX,y:e.clientY,vx:mapView.x,vy:mapView.y};svg.setPointerCapture(e.pointerId)}});
-svg.addEventListener('pointermove',e=>{if(!panDrag)return;mapView.x=panDrag.vx-(e.clientX-panDrag.x)/svg.clientWidth*mapView.w;mapView.y=panDrag.vy-(e.clientY-panDrag.y)/svg.clientHeight*mapView.h;applyMapView()});
-svg.addEventListener('pointerup',()=>panDrag=null);
-svg.addEventListener('pointercancel',()=>panDrag=null);
-function faction(id){return factions.find(f=>f.id===id)}
-function region(id){return regions.find(r=>r.id===id)}
+svg.addEventListener('pointermove',e=>{if(!panDrag)return;mapView.x=panDrag.vx-(e.clientX-panDrag.x)/svg.clientWidth*mapView.w;mapView.y=panDrag.vy-(e.clientY-panDrag.y)/svg.clientHeight*mapView.h;applyMapView()});svg.addEventListener('pointerup',()=>panDrag=null);svg.addEventListener('pointercancel',()=>panDrag=null);
+function faction(id){return factions.find(f=>f.id===id)}function region(id){return regions.find(r=>r.id===id)}
+function sound(freq=520){if(state.options.masterVolume<=0)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;g.gain.value=state.options.masterVolume/100*.025;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.045);o.onended=()=>c.close()}catch{}}
 function addSvg(tag,attrs,parent=svg){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.appendChild(el);return el}
-function hexPoints(cx,cy){return Array.from({length:6},(_,i)=>{const a=Math.PI/3*i-Math.PI/6;return (cx+38*Math.cos(a))+','+(cy+38*Math.sin(a))}).join(' ')}
-function renderMap(){
- svg.innerHTML='';
- addSvg('rect',{x:0,y:0,width:1200,height:610,fill:'#182a36'});
- for(let i=0;i<30;i++){const x=20+(i%6)*175,y=18+Math.floor(i/6)*115;addSvg('path',{d:`M ${x} ${y+48} q 35 -24 72 0 t 72 0`,stroke:'#263f4c','stroke-width':1,fill:'none',opacity:.45})}
- regions.forEach(r=>{
-  const cx=65+r.q*66+r.r*33,cy=65+r.r*57;
-  const g=addSvg('g',{});
-  const f=faction(r.owner);
-  const p=addSvg('polygon',{points:hexPoints(cx,cy),fill:f.color,class:'hex'+(state.selected===r.id?' selected':'')+(state.target===r.id?' target':'')},g);
-  p.dataset.id=r.id;p.addEventListener('click',e=>{if(state.options.left==='select'){const picked=region(state.selected);if(picked&&picked.owner===state.player&&r.owner!==state.player&&neighbours.get(picked.id).includes(r.id))prepareAttack(r.id);else selectRegion(r.id)}else if(state.options.left==='attack')prepareAttack(r.id);else openContext(r.id)});
-  p.addEventListener('contextmenu',e=>{e.preventDefault();if(state.options.right==='select')selectRegion(r.id);else if(state.options.right==='attack')prepareAttack(r.id);else openContext(r.id)});
-  addSvg('text',{x:cx,y:cy-3,class:'region-label'},g).textContent=r.name;
-  addSvg('text',{x:cx,y:cy+15,class:'troops'},g).textContent='⚔ '+r.troops;
- });
-}
-function log(msg){state.log.unshift(msg);state.log=state.log.slice(0,20);document.getElementById('log').innerHTML=state.log.map(x=>'<div>• '+x+'</div>').join('')}
-function selectRegion(id){state.selected=id;state.target=null;render();updatePanels()}
+function hexPoints(cx,cy){return Array.from({length:6},(_,i)=>{const a=Math.PI/3*i-Math.PI/6;return `${cx+38*Math.cos(a)},${cy+38*Math.sin(a)}`}).join(' ')}
+function renderMap(){svg.innerHTML='';addSvg('rect',{x:0,y:0,width:1250,height:610,fill:'#182a36'});for(let i=0;i<30;i++){const x=20+(i%6)*175,y=18+Math.floor(i/6)*115;addSvg('path',{d:`M ${x} ${y+48} q 35 -24 72 0 t 72 0`,stroke:'#263f4c','stroke-width':1,fill:'none',opacity:.45})}
+ regions.forEach(r=>{const cx=65+r.q*66+r.r*33,cy=65+r.r*57,g=addSvg('g',{}),f=faction(r.owner);const p=addSvg('polygon',{points:hexPoints(cx,cy),fill:f.color,class:'hex'+(state.selected===r.id?' selected':'')+(state.target===r.id?' target':'')},g);p.dataset.id=r.id;p.addEventListener('click',()=>{sound();if(state.options.left==='context')openContext(r.id);else handleMapPick(r.id)});p.addEventListener('contextmenu',e=>{e.preventDefault();if(state.options.right==='select')selectRegion(r.id);else openContext(r.id)});if(state.options.showLabels)addSvg('text',{x:cx,y:cy-3,class:'region-label'},g).textContent=r.name;if(state.options.showTroops)addSvg('text',{x:cx,y:cy+15,class:'troops'},g).textContent='⚔ '+r.troops})}
+function handleMapPick(id){const picked=region(state.selected),target=region(id);if(state.options.left==='select'&&picked&&picked.owner===state.player&&target.owner!==state.player&&neighbours.get(picked.id).includes(id)){prepareAttack(id);return}selectRegion(id)}
+function log(msg){state.log.unshift(msg);state.log=state.log.slice(0,30);$('log').innerHTML=state.log.map(x=>'<div>• '+escapeHtml(x)+'</div>').join('')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function selectRegion(id){state.selected=id;state.target=null;render()}
 function render(){renderMap();updatePanels()}
-function updatePanels(){
- const mine=regions.filter(r=>r.owner===state.player),troops=mine.reduce((s,r)=>s+r.troops,0);
- document.getElementById('myRegions').textContent=mine.length;document.getElementById('myTroops').textContent=troops;
- document.getElementById('myPercent').textContent=Math.round(mine.length/regions.length*100)+'%';
- document.getElementById('reinforceHint').textContent='Verstärkungen: '+state.reinforcements;
- document.getElementById('turnLabel').textContent='Runde '+state.turn+' · '+faction(state.player).name;
- document.getElementById('phase').textContent=state.active===state.player?'Dein Zug':'KI-Zug';
- document.getElementById('endTurnBtn').disabled=state.active!==state.player||state.gameOver;
- document.getElementById('factions').innerHTML=factions.map(f=>{const rs=regions.filter(r=>r.owner===f.id);return '<div class="faction"><span><i class="dot" style="background:'+f.color+'"></i>'+f.name+'</span><b>'+rs.length+' Regionen · '+rs.reduce((s,r)=>s+r.troops,0)+' Bt.</b></div>'}).join('');
- const r=region(state.selected);
- document.getElementById('regionInfo').innerHTML=r?'<div class="row"><b>'+r.name+'</b><span>'+faction(r.owner).name+'</span></div><div class="row"><span>Garnison</span><b>'+r.troops+' Bataillone</b></div><div class="row"><span>Gelände</span><b>'+r.terrain+'</b></div><div class="row"><span>Nachbarn</span><b>'+neighbours.get(r.id).length+'</b></div><p class="muted">'+(r.owner===state.player?'Eigene Region.':'Feindliche Region.')+'</p>':'Wähle eine Region auf der Karte.';
- const own=r&&r.owner===state.player;
- document.getElementById('deployBtn').disabled=!own||state.reinforcements<1||state.active!==state.player;
- document.getElementById('attackBtn').disabled=!own||r.troops<2||state.active!==state.player;
- document.getElementById('fortifyBtn').disabled=!own||r.troops<2||state.active!==state.player;
+function updatePanels(){const mine=regions.filter(r=>r.owner===state.player),troops=mine.reduce((s,r)=>s+r.troops,0),selected=region(state.selected),own=!!selected&&selected.owner===state.player;
+ $('myRegions').textContent=mine.length;$('myTroops').textContent=troops;$('myPercent').textContent=Math.round(mine.length/regions.length*100)+'%';$('reinforceHint').textContent='Verstärkungen: '+state.reinforcements;$('headerPool').textContent='Pool: '+state.reinforcements;$('poolCount').textContent=state.reinforcements;$('turnLabel').textContent='Runde '+state.turn+' · '+faction(state.player).name;$('phase').textContent=state.active===state.player?'Dein Zug':'KI-Zug';$('endTurnBtn').disabled=state.active!==state.player||state.gameOver;$('endTurnSideBtn').disabled=state.active!==state.player||state.gameOver;
+ $('factions').innerHTML=factions.filter(f=>f.id===state.player||state.opponents.includes(f.id)||regions.some(r=>r.owner===f.id)).map(f=>{const rs=regions.filter(r=>r.owner===f.id);return `<div class="faction"><span><i class="dot" style="background:${f.color}"></i>${escapeHtml(f.name)}</span><b>${rs.length} Reg. · ${rs.reduce((s,r)=>s+r.troops,0)} Bt.</b></div>`}).join('');
+ $('regionInfo').innerHTML=selected?`<div class="row"><b>${escapeHtml(selected.name)}</b><span>${escapeHtml(faction(selected.owner).name)}</span></div><div class="row"><span>Garnison</span><b>${selected.troops} Bataillone</b></div><div class="row"><span>Gelände</span><b>${escapeHtml(selected.terrain)}</b></div><div class="row"><span>Nachbarn</span><b>${neighbours.get(selected.id).length}</b></div><p class="muted">${own?'Eigenes Gebiet.':'Feindliches Gebiet.'}</p>`:'Wähle eine Region auf der Karte.';
+ $('deployBtn').disabled=!own||state.reinforcements<1||state.active!==state.player;$('attackBtn').disabled=!own||selected.troops<2||state.active!==state.player;$('fortifyBtn').disabled=!own||selected.troops<2||state.active!==state.player;$('deployAmount').max=state.reinforcements;$('deployAmount').value=Math.min(Math.max(1,Number($('deployAmount').value)||1),Math.max(1,state.reinforcements));$('deployAmount').disabled=!own||state.reinforcements<1||state.active!==state.player;
 }
-function startCampaign(){state.reinforcements=reinforceCount(state.player);log('Kampagne beginnt am 1. Januar 1800. Deine Fraktion: '+faction(state.player).name+'.');render()}
-function saveGame(){const data={player:state.player,turn:state.turn,regions:regions.map(r=>({id:r.id,owner:r.owner,troops:r.troops}))};storageSet('nc-save',JSON.stringify(data));log('Spielstand lokal gespeichert.')}
-function loadGame(){try{const data=JSON.parse(storageGet('nc-save'));if(!data)throw new Error('Kein Spielstand gefunden.');state.player=data.player;state.active=data.player;state.turn=data.turn;data.regions.forEach(x=>{const r=region(x.id);if(r){r.owner=x.owner;r.troops=x.troops}});state.reinforcements=reinforceCount(state.player);state.gameOver=false;log('Spielstand geladen.');render()}catch(e){log(e.message)}}
+function showScreen(which){$('mainMenu').hidden=which!=='menu';$('setupScreen').hidden=which!=='setup';$('gameScreen').hidden=which!=='game';$('gameHeader').hidden=which!=='game';$('footer').hidden=which==='game'}
+function buildOpponentList(){const picker=$('playerFaction'),selected=picker.value||state.player;$('opponentList').innerHTML=factions.filter(f=>f.id!==selected).map(f=>`<label class="faction-choice"><input type="checkbox" data-opponent="${f.id}" ${state.opponents.includes(f.id)?'checked':''}><i class="dot" style="background:${f.color}"></i>${escapeHtml(f.name)}</label>`).join('')}
+function openSetup(){const picker=$('playerFaction');picker.innerHTML=factions.map(f=>`<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('');picker.value=state.player;state.opponents=factions.filter(f=>f.id!==state.player).map(f=>f.id);buildOpponentList();showScreen('setup')}
+function startCampaign(){const chosen=$('playerFaction').value;state.player=chosen;state.active=chosen;state.turn=1;state.selected=null;state.target=null;state.gameOver=false;state.log=[];state.opponents=[...document.querySelectorAll('[data-opponent]:checked')].map(x=>x.dataset.opponent);regions=initialRegions.map(r=>({...r}));state.reinforcements=reinforceCount(chosen);showScreen('game');log('Kampagne beginnt am 1. Januar 1800. Deine Fraktion: '+faction(chosen).name+'.');log(state.reinforcements+' Verstärkungen stehen im Truppenpool bereit.');render()}
 function reinforceCount(id){return Math.max(3,Math.floor(regions.filter(r=>r.owner===id).length/3))}
-function deploy(id){const r=region(id);if(!r||r.owner!==state.player||state.reinforcements<1)return;r.troops++;state.reinforcements--;log('Verstärkung nach '+r.name+' verlegt.');render()}
-function prepareAttack(targetId){
- const source=region(state.selected),target=region(targetId);
- if(!source||source.owner!==state.player||!target||target.owner===state.player||!neighbours.get(source.id).includes(target.id)||source.troops<2){log('Ungültiger Angriff: Wähle eine eigene Region und ein angrenzendes Feindgebiet.');return}
- state.target=targetId;renderMap();
- const terrainBonus=['mountain','highlands'].includes(target.terrain)?1:0;document.getElementById('attackDetails').innerHTML='<p><b>'+source.name+'</b> greift <b>'+target.name+'</b> an.</p><p>Angriff: bis zu '+Math.min(3,source.troops-1)+' Würfel · Verteidigung: bis zu '+Math.min(2,target.troops)+' Würfel.</p><p>Gelände: '+target.terrain+' · Verteidigungsbonus: +'+terrainBonus+'. Verteidiger gewinnen bei Gleichstand. Jeder Würfelvergleich verursacht einen Verlust.</p>';
- if(state.options.confirm)document.getElementById('attackDialog').showModal();else resolveAttack();
-}
+function deploy(id,amount){const r=region(id);amount=Math.floor(Number(amount));if(!r||r.owner!==state.player||state.active!==state.player||!Number.isInteger(amount)||amount<1||amount>state.reinforcements){log('Verstärkung nicht möglich: Wähle ein eigenes Gebiet und eine gültige Truppenanzahl aus deinem Pool.');return}r.troops+=amount;state.reinforcements-=amount;log(amount+' Bataillon(e) nach '+r.name+' verlegt. Noch im Pool: '+state.reinforcements+'.');sound(660);render()}
+function prepareAttack(targetId){const source=region(state.selected),target=region(targetId);if(state.active!==state.player||!source||source.owner!==state.player||!target||target.owner===state.player||!neighbours.get(source.id).includes(target.id)||source.troops<2){log('Ungültiger Angriff: Wähle eine eigene Region und ein angrenzendes Feindgebiet.');return}state.target=targetId;renderMap();const bonus=['mountain','highlands'].includes(target.terrain)?1:0;$('attackDetails').innerHTML=`<p><b>${escapeHtml(source.name)}</b> greift <b>${escapeHtml(target.name)}</b> an.</p><p>Angriff: bis zu ${Math.min(3,source.troops-1)} Würfel · Verteidigung: bis zu ${Math.min(2,target.troops)} Würfel.</p><p>Gelände: ${target.terrain} · Verteidigungsbonus: +${bonus}. Verteidiger gewinnen bei Gleichstand. Jeder Würfelvergleich verursacht einen Verlust.</p>`;if(state.options.confirm)$('attackDialog').showModal();else resolveAttack()}
 function roll(n){return Array.from({length:n},()=>1+Math.floor(Math.random()*6)).sort((a,b)=>b-a)}
-function resolveAttack(){
- const a=region(state.selected),d=region(state.target);if(!a||!d)return;
- const ad=roll(Math.min(3,a.troops-1)),dd=roll(Math.min(2,d.troops));let al=0,dl=0;const bonus=['mountain','highlands'].includes(d.terrain)?1:0;
- for(let i=0;i<Math.min(ad.length,dd.length);i++){if(ad[i]>dd[i]+bonus)dl++;else al++}
- a.troops-=al;d.troops-=dl;
- log(a.name+' → '+d.name+' | Angriff ['+ad+'] / Verteidigung ['+dd+'] | Verluste: '+al+' / '+dl);
- if(d.troops<=0){d.owner=a.owner;d.troops=Math.max(1,a.troops-1);a.troops=1;log('Eroberung! '+faction(a.owner).name+' übernimmt '+d.name+'.')}
- state.target=null;document.getElementById('attackDialog').close();render();checkVictory()
-}
-function fortify(){const a=region(state.selected);if(!a||a.owner!==state.player||a.troops<2)return;const target=neighbours.get(a.id).map(region).find(r=>r.owner===state.player);if(!target){log('Keine eigene Nachbarregion für Truppenverlegung.');return}const moved=Math.floor((a.troops-1)/2);if(moved<1){log('Nicht genügend Truppen zum Verlegen.');return}a.troops-=moved;target.troops+=moved;log(moved+' Bataillone von '+a.name+' nach '+target.name+' verlegt.');render()}
-function endTurn(){
- if(state.active!==state.player||state.gameOver)return;
- for(const f of factions.filter(x=>x.id!==state.player)){
-  const owned=regions.filter(r=>r.owner===f.id);if(!owned.length)continue;
-  const rein=reinforceCount(f.id);owned.sort((a,b)=>a.troops-b.troops);owned[0].troops+=rein;
-  // Simple, deterministic-in-structure opportunistic AI; dice remain random.
-  const candidates=owned.flatMap(src=>neighbours.get(src.id).map(region).filter(t=>t&&t.owner!==f.id&&src.troops>=3).map(t=>({src,t}))).sort((a,b)=>(b.src.troops-b.t.troops)-(a.src.troops-a.t.troops));
-  const choice=candidates[0];if(choice){const {src,t}=choice;const ad=roll(Math.min(3,src.troops-1)),dd=roll(Math.min(2,t.troops));let al=0,dl=0;const bonus=['mountain','highlands'].includes(t.terrain)?1:0;for(let i=0;i<Math.min(ad.length,dd.length);i++){if(ad[i]>dd[i]+bonus)dl++;else al++}src.troops-=al;t.troops-=dl;if(t.troops<=0){t.owner=f.id;t.troops=Math.max(1,src.troops-1);src.troops=1;log(f.name+' erobert '+t.name+'.')}}
- }
- state.turn++;state.active=state.player;state.reinforcements=reinforceCount(state.player);log('Dein Zug beginnt. '+state.reinforcements+' Verstärkungen verfügbar.');render();checkVictory()
-}
-function checkVictory(){const count=regions.filter(r=>r.owner===state.player).length;if(count>=Math.ceil(regions.length*.75)){state.gameOver=true;log('SIEG! Du kontrollierst mindestens 75 % der Regionen.')}if(count===0){state.gameOver=true;log('NIEDERLAGE! Du kontrollierst keine Regionen mehr.')}if(state.gameOver){document.getElementById('phase').textContent='Kampagne beendet';document.getElementById('endTurnBtn').disabled=true}}
-function openContext(id){selectRegion(id);document.getElementById('contextDetails').textContent=region(id).name+' — '+faction(region(id).owner).name+' — '+region(id).troops+' Bataillone';document.getElementById('contextDialog').showModal()}
-document.getElementById('deployBtn').onclick=()=>deploy(state.selected);
-document.getElementById('attackBtn').onclick=()=>{const r=region(state.selected);const t=neighbours.get(r.id).map(region).find(x=>x.owner!==state.player);if(t)prepareAttack(t.id);else log('Kein angrenzendes Feindgebiet gefunden. Wähle das Ziel direkt auf der Karte.')};
-document.getElementById('fortifyBtn').onclick=fortify;document.getElementById('clearBtn').onclick=()=>{state.selected=null;render()};
-document.getElementById('endTurnBtn').onclick=endTurn;
-document.getElementById('resolveAttack').onclick=resolveAttack;document.getElementById('cancelAttack').onclick=()=>{state.target=null;document.getElementById('attackDialog').close();renderMap()};
-document.getElementById('contextClose').onclick=()=>document.getElementById('contextDialog').close();
-document.getElementById('contextDeploy').onclick=()=>{deploy(state.selected);document.getElementById('contextDialog').close()};
-document.getElementById('contextFortify').onclick=()=>{fortify();document.getElementById('contextDialog').close()};
-const playerPicker=document.getElementById('playerFaction');playerPicker.innerHTML=factions.map(f=>'<option value="'+f.id+'">'+f.name+'</option>').join('');playerPicker.value=state.player;playerPicker.onchange=()=>{if(state.turn===1){state.player=playerPicker.value;state.active=state.player;state.reinforcements=reinforceCount(state.player);log('Spielerfraktion: '+faction(state.player).name+'.');render()}else{playerPicker.value=state.player;log('Die Fraktion kann nach Kampagnenbeginn nicht mehr gewechselt werden.')}};
-document.getElementById('saveBtn').onclick=saveGame;document.getElementById('loadBtn').onclick=loadGame;
-document.getElementById('optionsBtn').onclick=()=>{document.getElementById('leftAction').value=state.options.left;document.getElementById('rightAction').value=state.options.right;document.getElementById('confirmAttack').checked=state.options.confirm;document.getElementById('optionsDialog').showModal()};
-document.getElementById('saveOptions').onclick=()=>{state.options={left:document.getElementById('leftAction').value,right:document.getElementById('rightAction').value,confirm:document.getElementById('confirmAttack').checked};storageSet('nc-options',JSON.stringify(state.options));document.getElementById('optionsDialog').close();log('Steuerung aktualisiert und gespeichert.');};
-document.getElementById('resetOptions').onclick=()=>{state.options={left:'select',right:'context',confirm:true};document.getElementById('leftAction').value='select';document.getElementById('rightAction').value='context';document.getElementById('confirmAttack').checked=true};
-document.addEventListener('contextmenu',e=>{if(e.target.closest('#map'))e.preventDefault()});
-startCampaign();
+function resolveAttack(){const a=region(state.selected),d=region(state.target);if(!a||!d||!state.target)return;const ad=roll(Math.min(3,a.troops-1)),dd=roll(Math.min(2,d.troops));let al=0,dl=0;const bonus=['mountain','highlands'].includes(d.terrain)?1:0;for(let i=0;i<Math.min(ad.length,dd.length);i++){if(ad[i]>dd[i]+bonus)dl++;else al++}a.troops-=al;d.troops-=dl;log(a.name+' → '+d.name+' | Angriff ['+ad+'] / Verteidigung ['+dd+'] | Verluste: '+al+' / '+dl);if(d.troops<=0){d.owner=a.owner;d.troops=Math.max(1,a.troops-1);a.troops=1;log('Eroberung! '+faction(a.owner).name+' übernimmt '+d.name+'.')}state.target=null;if($('attackDialog').open)$('attackDialog').close();sound(320);render();checkVictory()}
+function fortify(){const a=region(state.selected);if(!a||a.owner!==state.player||a.troops<2||state.active!==state.player)return;const candidates=neighbours.get(a.id).map(region).filter(r=>r.owner===state.player);if(!candidates.length){log('Keine eigene Nachbarregion für Truppenverlegung.');return}const target=candidates.sort((x,y)=>x.troops-y.troops)[0],moved=Math.floor((a.troops-1)/2);if(moved<1){log('Nicht genügend Truppen zum Verlegen.');return}a.troops-=moved;target.troops+=moved;log(moved+' Bataillon(e) von '+a.name+' nach '+target.name+' verlegt.');render()}
+function aiAttack(f){const owned=regions.filter(r=>r.owner===f.id);const candidates=owned.flatMap(src=>neighbours.get(src.id).map(region).filter(t=>t&&t.owner!==f.id&&src.troops>=3).map(t=>({src,t}))).sort((a,b)=>(b.src.troops-b.t.troops)-(a.src.troops-a.t.troops));const choice=candidates[0];if(!choice)return;const {src,t}=choice,ad=roll(Math.min(3,src.troops-1)),dd=roll(Math.min(2,t.troops));let al=0,dl=0;const bonus=['mountain','highlands'].includes(t.terrain)?1:0;for(let i=0;i<Math.min(ad.length,dd.length);i++){if(ad[i]>dd[i]+bonus)dl++;else al++}src.troops-=al;t.troops-=dl;if(t.troops<=0){t.owner=f.id;t.troops=Math.max(1,src.troops-1);src.troops=1;log(f.name+' erobert '+t.name+'.')}}
+function endTurn(){if(state.active!==state.player||state.gameOver)return;for(const f of factions.filter(x=>state.opponents.includes(x.id))){const owned=regions.filter(r=>r.owner===f.id);if(!owned.length)continue;const rein=reinforceCount(f.id);owned.sort((a,b)=>a.troops-b.troops);owned[0].troops+=rein;aiAttack(f)}state.turn++;state.active=state.player;state.reinforcements=reinforceCount(state.player);log('Dein Zug beginnt. '+state.reinforcements+' Verstärkungen verfügbar.');render();checkVictory()}
+function checkVictory(){const count=regions.filter(r=>r.owner===state.player).length;if(count>=Math.ceil(regions.length*.75)){state.gameOver=true;log('SIEG! Du kontrollierst mindestens 75 % der Regionen.')}if(count===0){state.gameOver=true;log('NIEDERLAGE! Du kontrollierst keine Regionen mehr.')}if(state.gameOver){$('phase').textContent='Kampagne beendet';$('endTurnBtn').disabled=true;$('endTurnSideBtn').disabled=true}}
+function openContext(id){selectRegion(id);const r=region(id);$('contextDetails').textContent=r.name+' — '+faction(r.owner).name+' — '+r.troops+' Bataillone';$('contextDeploy').disabled=r.owner!==state.player||state.reinforcements<1;$('contextFortify').disabled=r.owner!==state.player||r.troops<2;$('contextDialog').showModal()}
+function saveGame(){const data={version:2,player:state.player,opponents:state.opponents,turn:state.turn,reinforcements:state.reinforcements,regions:regions.map(r=>({id:r.id,owner:r.owner,troops:r.troops}))};storageSet('nc-save',JSON.stringify(data));log('Spielstand lokal gespeichert.')}
+function loadGame(){try{const d=JSON.parse(storageGet('nc-save'));if(!d||!Array.isArray(d.regions)||!faction(d.player))throw Error('Kein gültiger Spielstand gefunden.');const next=initialRegions.map(r=>({...r}));for(const item of d.regions){const r=next.find(x=>x.id===item.id);if(r&&faction(item.owner)&&Number.isInteger(item.troops)&&item.troops>=1){r.owner=item.owner;r.troops=item.troops}}regions=next;state.player=d.player;state.active=d.player;state.opponents=Array.isArray(d.opponents)?d.opponents.filter(id=>faction(id)&&id!==d.player):factions.filter(f=>f.id!==d.player).map(f=>f.id);state.turn=Math.max(1,Number(d.turn)||1);state.reinforcements=Math.max(0,Number(d.reinforcements)||0);state.selected=null;state.target=null;state.gameOver=false;state.log=[];showScreen('game');log('Spielstand geladen. Verbleibender Truppenpool: '+state.reinforcements+'.');render()}catch(e){log(e.message);showScreen('menu')}}
+function openOptions(){const o=state.options;$('masterVolume').value=o.masterVolume;$('volumeValue').textContent=o.masterVolume+'%';$('graphicsQuality').value=o.graphicsQuality;$('showLabels').checked=o.showLabels;$('showTroops').checked=o.showTroops;$('confirmAttack').checked=o.confirm;$('leftAction').value=o.left;$('rightAction').value=o.right;renderKeyBindings();$('optionsDialog').showModal()}
+const keyNames={select:'Region auswählen',attack:'Angriff vorbereiten',deploy:'Truppen einsetzen',fortify:'Truppen verlegen',endTurn:'Zug beenden',menu:'Hauptmenü'};
+function renderKeyBindings(){$('keyBindings').innerHTML=Object.entries(keyNames).map(([id,label])=>`<div class="setting"><label>${label}</label><b>${escapeHtml(state.options.keys[id])}</b><button data-rebind="${id}">Ändern</button></div>`).join('');$('helpKeyList').textContent='Tasten: '+Object.entries(keyNames).map(([k,v])=>v+' = '+state.options.keys[k]).join(' · ')}
+function saveOptions(){state.options={masterVolume:Number($('masterVolume').value),graphicsQuality:$('graphicsQuality').value,showLabels:$('showLabels').checked,showTroops:$('showTroops').checked,confirm:$('confirmAttack').checked,left:$('leftAction').value,right:$('rightAction').value,keys:{...state.options.keys}};storageSet('nc-options',JSON.stringify(state.options));applyGraphics();$('optionsDialog').close();if(!$('gameScreen').hidden)render();logIfGame('Optionen gespeichert.')}
+function logIfGame(s){if(!$('gameScreen').hidden)log(s)}
+function applyGraphics(){document.body.dataset.quality=state.options.graphicsQuality;document.documentElement.style.setProperty('--accent',state.options.graphicsQuality==='high'?'#e1bd7b':'#c7a46a')}
+function resetOptions(){state.options=structuredClone(defaults);$('masterVolume').value=defaults.masterVolume;$('volumeValue').textContent=defaults.masterVolume+'%';$('graphicsQuality').value=defaults.graphicsQuality;$('showLabels').checked=defaults.showLabels;$('showTroops').checked=defaults.showTroops;$('confirmAttack').checked=defaults.confirm;$('leftAction').value=defaults.left;$('rightAction').value=defaults.right;renderKeyBindings();}
+function openHelp(){$('helpKeyList').textContent='Tasten: '+Object.entries(keyNames).map(([k,v])=>v+' = '+state.options.keys[k]).join(' · ');$('helpDialog').showModal()}
+function keyAction(action){if($('optionsDialog').open||$('attackDialog').open||$('contextDialog').open||$('helpDialog').open)return;switch(action){case'select':{const owned=regions.filter(r=>r.owner===state.player);if(!owned.length)break;const index=owned.findIndex(r=>r.id===state.selected);selectRegion(owned[(index+1)%owned.length].id);break;}case'attack':$('attackBtn').click();break;case'deploy':$('deployBtn').click();break;case'fortify':$('fortifyBtn').click();break;case'endTurn':$('endTurnBtn').click();break;case'menu':if(!$('gameScreen').hidden){saveGame();showScreen('menu')}break}}
+document.addEventListener('keydown',e=>{if(pendingKey){e.preventDefault();if(e.key==='Escape'){pendingKey=null;renderKeyBindings();return}state.options.keys[pendingKey]=e.key===' '?'Space':e.key;pendingKey=null;renderKeyBindings();return}if(e.repeat)return;const action=Object.keys(state.options.keys).find(k=>state.options.keys[k].toLowerCase()===e.key.toLowerCase()||(state.options.keys[k]==='Space'&&e.code==='Space'));if(action){e.preventDefault();keyAction(action)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rebind]');if(b){pendingKey=b.dataset.rebind;b.textContent='Taste drücken…'}});
+$('newGameBtn').onclick=openSetup;$('setupBackBtn').onclick=()=>showScreen('menu');$('beginCampaignBtn').onclick=startCampaign;$('playerFaction').onchange=()=>{state.player=$('playerFaction').value;state.opponents=factions.filter(f=>f.id!==state.player).map(f=>f.id);buildOpponentList()};$('allOpponentsBtn').onclick=()=>{document.querySelectorAll('[data-opponent]').forEach(x=>x.checked=true)};$('noOpponentsBtn').onclick=()=>{document.querySelectorAll('[data-opponent]').forEach(x=>x.checked=false)};
+$('deployBtn').onclick=()=>deploy(state.selected,$('deployAmount').value);$('attackBtn').onclick=()=>{const r=region(state.selected);const t=r&&neighbours.get(r.id).map(region).filter(x=>x.owner!==state.player).sort((a,b)=>a.troops-b.troops)[0];if(t)prepareAttack(t.id);else log('Kein angrenzendes Feindgebiet. Wähle ein Feindgebiet direkt auf der Karte.')};$('fortifyBtn').onclick=fortify;$('clearBtn').onclick=()=>{state.selected=null;render()};$('endTurnBtn').onclick=endTurn;$('endTurnSideBtn').onclick=endTurn;
+$('resolveAttack').onclick=resolveAttack;$('cancelAttack').onclick=()=>{state.target=null;$('attackDialog').close();renderMap()};$('contextClose').onclick=()=>$('contextDialog').close();$('contextDeploy').onclick=()=>{deploy(state.selected,1);$('contextDialog').close()};$('contextFortify').onclick=()=>{fortify();$('contextDialog').close()};
+$('saveBtn').onclick=saveGame;$('loadBtn').onclick=loadGame;$('continueBtn').onclick=loadGame;$('optionsBtn').onclick=openOptions;$('menuOptionsBtn').onclick=openOptions;$('saveOptions').onclick=saveOptions;$('resetOptions').onclick=resetOptions;$('masterVolume').oninput=()=>$('volumeValue').textContent=$('masterVolume').value+'%';$('helpBtn').onclick=openHelp;$('menuHelpBtn').onclick=openHelp;$('helpClose').onclick=()=>$('helpDialog').close();$('menuBtn').onclick=()=>{saveGame();showScreen('menu')};
+$('allOpponentsBtn').onclick=()=>document.querySelectorAll('[data-opponent]').forEach(x=>x.checked=true);$('noOpponentsBtn').onclick=()=>document.querySelectorAll('[data-opponent]').forEach(x=>x.checked=false);
+applyGraphics();buildOpponentList();showScreen('menu');
+})();
