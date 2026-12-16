@@ -9,8 +9,8 @@ public sealed class BattlePresentationBuilderTests
         new("a", "d",
             new CombatResult([6, 4], [5, 3], attackerLosses, defenderLosses),
             captured, captured ? "attacker" : "defender",
-            SourceBattalions: captured ? 1 : 4,
-            TargetBattalions: captured ? 3 : 2);
+            sourceBattalions: captured ? 1 : 4,
+            targetBattalions: captured ? 3 : 2);
 
     [Fact]
     public void ZeroLossCaptureProducesDecisiveAttackerVictoryAndCheers()
