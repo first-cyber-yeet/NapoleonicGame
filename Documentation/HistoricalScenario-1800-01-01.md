@@ -17,7 +17,7 @@ The opening scenario is fixed at **1800-01-01**. The map covers Europe, North Af
 ## Prototype faction roster
 France; Great Britain; Austria; Prussia; Bavaria; Russia; Ottoman Empire; Spain; Sweden; Denmark-Norway; Portugal; Morocco; Regency of Algiers; Regency of Tunis; Egypt (Mamluk-led); Batavian Republic; Grand Duchy of Tuscany; Kingdom of Naples; Tripolitania.
 
-The prototype currently contains only 42 hand-authored territories. This roster and its ownership assignments are a first playable approximation, not a fully researched historical GIS dataset. The exact political control of borderlands and military occupations requires a dedicated source review before a historically labelled release.
+The prototype currently contains only 43 hand-authored territories. This roster and its ownership assignments are a first playable approximation, not a fully researched historical GIS dataset. The exact political control of borderlands and military occupations requires a dedicated source review before a historically labelled release.
 
 ## Modern regions as the playable layer
 The map uses present-day or familiar regional labels where practical:
