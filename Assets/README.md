@@ -1,17 +1,17 @@
-# Unit assets
+# Unit and army assets
 
-The first asset-library milestone establishes a data-driven structure rather than embedding unit identity in UI code.
+The asset library uses data-driven manifests rather than embedding unit identity in UI code.
 
 - `Units/catalog.json` defines sprite IDs, frame rectangles, selection metadata, scale ratios and initial uniform palettes.
-- `Units/sprite-atlas.svg` is a compact, crisp-edge placeholder atlas for infantry, cavalry, artillery and officers.
+- `Units/sprite-atlas.svg` is the current compact placeholder atlas for infantry, cavalry, artillery and officers.
 
-The intended scale is:
+The intended game scale is:
 - 1 infantry battalion = 1 officer + 10 soldiers.
 - 1 cavalry detachment = 1 officer + 3 riders.
 - 1 artillery section = 1 officer + 1 cannon.
 
-These first icons are generic prototypes. Historical regiment-specific uniforms, multi-frame animations, sprite selection in Godot and battle-scene integration remain open tasks. The game state must store unit counts and identities; the renderer only visualises them.
+These first icons are generic prototypes. Kimi owns the complete visual-production workstream: art direction, historically researched faction identities, uniforms, soldiers, officers, cavalry, artillery, weapons, flags, battlefield terrain, effects, animation frames, Godot integration and asset validation.
 
-## Visual production workstream
+The production art direction is documented in [Art Direction — Battle Visuals](../Documentation/ArtDirection-BattleVisuals.md). The full project assignment and priorities are in [Kimi Project Manager](../Tasks/KIMI-PROJECT-MANAGER.md).
 
-The production art direction, faction identity, unit/weapon/flag assets, battlefield environment and animation requirements are defined in [Art Direction — Battle Visuals](../Documentation/ArtDirection-BattleVisuals.md). Claude's active implementation instructions are in [Tasks/CLAUDE-NEXT.md](../Tasks/CLAUDE-NEXT.md). The existing SVG sprites are placeholders until replaced by reviewed, sourced visual assets.
+The game state stores unit counts and identities; the renderer only visualises them. All third-party assets must have documented source and licence.

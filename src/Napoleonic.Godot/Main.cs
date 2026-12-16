@@ -61,6 +61,10 @@ public partial class Main : Control
         browserButton.Pressed += () => OS.ShellOpen("https://github.com/first-cyber-yeet/NapoleonicGame/actions/workflows/build-alpha.yml");
         layout.AddChild(browserButton);
 
+        var battleButton = CreateMenuButton("BATTLE AFTERMATH TEST");
+        battleButton.Pressed += () => GetTree().ChangeSceneToFile("res://src/Napoleonic.Godot/Scenes/BattleScene.tscn");
+        layout.AddChild(battleButton);
+
         var optionsButton = CreateMenuButton("OPTIONS");
         optionsButton.Pressed += () => SetStatus("Input configuration is planned for the next Godot milestone.");
         layout.AddChild(optionsButton);

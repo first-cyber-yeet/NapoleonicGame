@@ -2,7 +2,7 @@
 
 **Version:** 1.0  
 **Campaign baseline:** 1 January 1800  
-**Visual owner:** Art / Battle Presentation agent (Claude)  
+**Visual owner:** Kimi Code — sole project manager and visual implementation owner  
 **Status:** Production direction for the first visual vertical slice; faction references remain subject to historical review.
 
 ## 1. Visual identity

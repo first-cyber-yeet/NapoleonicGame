@@ -14,3 +14,7 @@ obj/
 # IDE
 .idea/
 .vscode/
+
+# Generated GIS/export and installer outputs
+/build/
+/Data/Maps/godot-regions.geojson
