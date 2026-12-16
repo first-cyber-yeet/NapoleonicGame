@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "catalogue_version": "0.2.0",
+  "catalogue_version": "0.3.0",
   "as_of_date": "1800-01-01",
   "status": "draft-historical-framework; not a production geometry catalogue",
-  "scope": "Researched concept framework: Central Europe, Habsburg and Prussian lands, Batavian Republic, Italian peninsula and selected eastern Adriatic/Ionian theatres.",
+  "scope": "Researched concept framework: Central Europe, Habsburg and Prussian lands, Batavian Republic, Italy and eastern Adriatic/Ionian theatres, Metropolitan France, annexed Belgian departments and the left-bank Rhineland.",
   "target_playable_region_count": {
     "minimum": 350,
     "maximum": 600,
@@ -593,6 +593,209 @@
       "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
       "source_refs": [
         "septinsular-oxford"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "french-annexed-deux-nethes",
+      "name": "Département des Deux-Nèthes (Antwerp)",
+      "zone": "French annexed Low Countries",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-department-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Preserve Antwerp as an important fortress/port node; department includes historic territory not identical to present Antwerp province.",
+      "historical_basis": "One of the nine departments formed in 1795, with its capital at Antwerp; it comprised the northern Brabant and former Marquisate of Antwerp.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "belgian-nine-departments",
+        "belgium-annexation-1795"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "french-annexed-dyle",
+      "name": "Département de la Dyle (Brussels)",
+      "zone": "French annexed Low Countries",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-department-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Retain the French department boundary of 1795, not the later Belgian province of Brabant or modern Brussels-Capital Region.",
+      "historical_basis": "Created in the 1795 division of the Austrian Netherlands and former Liège lands. Its capital was Brussels; it comprised the southern Brabant core.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "belgian-nine-departments",
+        "belgium-annexation-1795"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "french-annexed-escaut",
+      "name": "Département de l'Escaut (Ghent)",
+      "zone": "French annexed Low Countries",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-department-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the 1795 department border; modern East Flanders is not an exact substitute.",
+      "historical_basis": "One of the nine departments formed in 1795, with its capital at Ghent; created mainly from the County of Flanders and adjoining ceded areas along the Scheldt.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "belgian-nine-departments"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "french-annexed-forets",
+      "name": "Département des Forêts (Luxembourg)",
+      "zone": "French annexed Low Countries",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-department-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "BEL",
+        "LUX"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Do not use the present Grand Duchy outline as the whole department; include the historical 1795 Forêts border.",
+      "historical_basis": "Created in 1795 from the former Duchy of Luxembourg and adjoining Liège territories. The present Grand Duchy of Luxembourg was largely within this department, but the department's full boundaries extend beyond the modern state.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "belgian-nine-departments",
+        "luxembourg-public-history"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "french-annexed-jemappes",
+      "name": "Département de Jemappes (Mons)",
+      "zone": "French annexed Low Countries",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-department-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the 1795 department outline, not the present Hainaut province.",
+      "historical_basis": "Created in 1795 from most of Hainaut, Tournai and interwoven former Liège territories; capital Mons.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "belgian-nine-departments"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "french-annexed-lys",
+      "name": "Département de la Lys (Bruges)",
+      "zone": "French annexed Low Countries",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-department-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Keep the coastal ports and channel coast separate from the Escaut region where gameplay permits.",
+      "historical_basis": "One of the nine departments formed in 1795, with its capital at Bruges; created mainly from the County of Flanders.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "belgian-nine-departments"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "french-annexed-meuse-inferieure",
+      "name": "Département de la Meuse-Inférieure (Maastricht)",
+      "zone": "French annexed Low Countries",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-department-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "BEL",
+        "NLD"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Treat Maastricht and Meuse crossings as strategic nodes; avoid using modern Belgian/Dutch provincial boundaries.",
+      "historical_basis": "Created from portions of the Duchy of Limburg and the Dutch Limburg/Maastricht lands. Its territory crossed modern national boundaries.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "belgian-nine-departments"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "french-annexed-ourthe",
+      "name": "Département de l'Ourthe (Liège)",
+      "zone": "French annexed Low Countries",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-department-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Include former ecclesiastical territories in the actual department geometry; Liège should be a fortress/city node.",
+      "historical_basis": "Created in 1795 from portions of the Duchy of Limburg, the Principality of Liège and Stavelot-Malmedy; capital Liège.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "belgian-nine-departments"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "french-annexed-sambre-et-meuse",
+      "name": "Département de Sambre-et-Meuse (Namur)",
+      "zone": "French annexed Low Countries",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-department-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Keep the Meuse and Sambre corridors and Namur fortress legible.",
+      "historical_basis": "A composite department formed from territories of Namur, Liège, Brabant and Luxembourg; capital Namur.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "belgian-nine-departments"
       ],
       "flags": [
         "historical-control-research-required"
@@ -1348,6 +1551,369 @@
       ]
     },
     {
+      "id": "rhine-mont-tonnerre",
+      "name": "Département du Mont-Tonnerre (Mainz)",
+      "zone": "Left-bank Rhineland — occupied and administered by France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-department-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "DEU"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Preserve Mainz as a major fortress and bridgehead; do not infer 1800 de jure French ownership from administrative control alone.",
+      "historical_basis": "Established in 1798; capital Mainz. The department extended beyond a narrow modern Palatinate conception and needs its 1798 boundaries.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "rhine-left-bank-cambridge",
+        "rhine-left-bank-lvr",
+        "rhine-departments-persee"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "rhine-rhin-et-moselle",
+      "name": "Département de Rhin-et-Moselle (Koblenz)",
+      "zone": "Left-bank Rhineland — occupied and administered by France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-department-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "DEU"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use 1798 departmental geometry and preserve the Rhine/Moselle corridor and Koblenz crossing.",
+      "historical_basis": "Established in 1798; capital Koblenz. It formed part of the central French-administered left-bank Rhineland before the legal annexation confirmed by Lunéville in 1801.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "rhine-left-bank-cambridge",
+        "rhine-left-bank-lvr",
+        "rhine-departments-persee"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "rhine-roer",
+      "name": "Département de la Roër (Aachen)",
+      "zone": "Left-bank Rhineland — occupied and administered by France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-department-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "DEU",
+        "NLD"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the 1798 Roer department border, not the later Prussian Rhine Province or modern North Rhine-Westphalia.",
+      "historical_basis": "Established in the 1798 French administrative reorganisation; capital Aachen. On 1 January 1800 French occupation and French-style administration were established, but the internationally recognised de jure annexation followed Lunéville in 1801.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "rhine-left-bank-cambridge",
+        "rhine-left-bank-lvr",
+        "rhine-departments-persee"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "rhine-sarre",
+      "name": "Département de la Sarre (Trier)",
+      "zone": "Left-bank Rhineland — occupied and administered by France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-department-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "DEU"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Reconstruct the 1798 Sarre department and its border against Mont-Tonnerre and Forêts.",
+      "historical_basis": "Established in 1798; capital Trier. The start-date model must distinguish French administration/occupation from the formal legal annexation of 1801.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "rhine-left-bank-cambridge",
+        "rhine-left-bank-lvr",
+        "rhine-departments-persee"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "france-alsace-lorraine",
+      "name": "Alsace and Lorraine frontier",
+      "zone": "Metropolitan France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "strategic-grouping-from-1800-departments",
+      "geometry_reference_admin0_a3": [
+        "FRA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use Bas-Rhin, Haut-Rhin, Moselle, Meurthe, Meuse and Vosges as 1800 reference departments; decide whether Alsace and Lorraine need separate game regions.",
+      "historical_basis": "The eastern frontier facing the Upper Rhine and German lands. It is a key strategic military corridor; its 1800 departmental boundaries must be respected rather than later provincial/state borders.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "france-departments-1800-map",
+        "service-historique-france-1800"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "france-aquitaine-guyenne",
+      "name": "Aquitaine, Guyenne and Gascony",
+      "zone": "Metropolitan France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "strategic-grouping-from-1800-departments",
+      "geometry_reference_admin0_a3": [
+        "FRA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use Gironde, Landes, Gers, Lot-et-Garonne, Dordogne and Haute-Garonne 1800 department references; group by terrain/strategic corridor after review.",
+      "historical_basis": "The southwest Atlantic approaches and routes toward the Pyrenees; a large historic-geographic region, not a single 1800 department.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "france-departments-1800-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "france-brittany",
+      "name": "Brittany",
+      "zone": "Metropolitan France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "strategic-grouping-from-1800-departments",
+      "geometry_reference_admin0_a3": [
+        "FRA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the 1800 Côtes-du-Nord, Finistère, Morbihan and Ille-et-Vilaine department outlines as source references.",
+      "historical_basis": "A historically recognisable peninsula with a distinctive coast and strategic ports; the game region should retain the peninsula's coastline and maritime approach.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "france-departments-1800-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "france-burgundy-franche-comte",
+      "name": "Burgundy and Franche-Comté",
+      "zone": "Metropolitan France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "strategic-grouping-from-1800-departments",
+      "geometry_reference_admin0_a3": [
+        "FRA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Group Côte-d'Or, Saône-et-Loire, Yonne, Doubs, Jura and Haute-Saône department footprints only after gameplay boundary review.",
+      "historical_basis": "A central-eastern route corridor between the Paris basin, the Alps, Switzerland and the Rhine; geographic label, not a single 1800 department.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "france-departments-1800-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "france-ile-de-france",
+      "name": "Île-de-France / Paris basin",
+      "zone": "Metropolitan France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "strategic-grouping-from-1800-departments",
+      "geometry_reference_admin0_a3": [
+        "FRA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Group Paris/Seine and the immediate Île-de-France approaches; preserve Paris as a separate city/fortress node if the campaign uses urban nodes.",
+      "historical_basis": "The capital region and national political centre; the 1800 French departmental map places the Seine department and its surrounding departments within the metropolitan administrative structure.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "france-departments-1800-map",
+        "service-historique-france-1800"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "france-languedoc",
+      "name": "Languedoc and lower Rhône / Gulf of Lion",
+      "zone": "Metropolitan France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "strategic-grouping-from-1800-departments",
+      "geometry_reference_admin0_a3": [
+        "FRA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use Hérault, Gard, Aude, Lozère and adjoining 1800 department shapes; preserve port/coastal access.",
+      "historical_basis": "A Mediterranean coastal and interior corridor between Provence, the Pyrenees and the Massif Central. This is a broad historical-geographic label for game use.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "france-departments-1800-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "france-loire-west",
+      "name": "Loire valley and western interior",
+      "zone": "Metropolitan France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "strategic-grouping-from-1800-departments",
+      "geometry_reference_admin0_a3": [
+        "FRA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Group selected 1800 departments around Loire-Inférieure, Maine-et-Loire, Indre-et-Loire, Loiret and adjoining areas only after map review.",
+      "historical_basis": "A strategic central-western corridor between Atlantic approaches, Paris and the southern interior. This is a gameplay grouping, not a single 1800 French department.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "france-departments-1800-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "france-normandy",
+      "name": "Normandy",
+      "zone": "Metropolitan France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "strategic-grouping-from-1800-departments",
+      "geometry_reference_admin0_a3": [
+        "FRA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the 1800 departments around Seine-Inférieure, Eure, Calvados, Orne and Manche as geometry anchors.",
+      "historical_basis": "A historically recognisable western Channel region and landing/port corridor; by 1800 it was represented by several French departments rather than one old provincial administrative unit.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "france-departments-1800-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "france-north-frontier",
+      "name": "Northern frontier: Picardy, Artois and Flanders",
+      "zone": "Metropolitan France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "strategic-grouping-from-1800-departments",
+      "geometry_reference_admin0_a3": [
+        "FRA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Build from the 1800 Nord, Pas-de-Calais, Somme, Aisne and adjoining department geography, not from modern regional borders.",
+      "historical_basis": "A strategic northern approach linking the Channel/North Sea coast, lowland frontier and major road corridors. Historic provinces were reorganised into departments by the Revolution; this name is a game-geography umbrella.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "france-departments-1800-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "france-provence",
+      "name": "Provence and Mediterranean coast",
+      "zone": "Metropolitan France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "strategic-grouping-from-1800-departments",
+      "geometry_reference_admin0_a3": [
+        "FRA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use Bouches-du-Rhône, Var, Basses-Alpes and Vaucluse footprints from the 1800 administrative map.",
+      "historical_basis": "The Mediterranean coast and Alpine/Mediterranean approaches form a distinct campaign theatre with key naval ports.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "france-departments-1800-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "france-pyrenees",
+      "name": "Pyrenean frontier",
+      "zone": "Metropolitan France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "strategic-grouping-from-1800-departments",
+      "geometry_reference_admin0_a3": [
+        "FRA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use Basses-Pyrénées, Hautes-Pyrénées, Ariège and Pyrénées-Orientales as date-specific anchors.",
+      "historical_basis": "A mountainous frontier and passes corridor adjoining Spain; preserve the distinction between Atlantic and Mediterranean passes where scale permits.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "france-departments-1800-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "france-rhone-alps",
+      "name": "Rhône valley and Dauphiné approaches",
+      "zone": "Metropolitan France",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "strategic-grouping-from-1800-departments",
+      "geometry_reference_admin0_a3": [
+        "FRA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use Rhône, Isère, Drôme, Ain, Loire and adjacent 1800 departmental references; keep mountain passes and river crossings explicit.",
+      "historical_basis": "The Rhône-Saône corridor and Alpine approaches are strategically important for movement between northern France, Provence, Switzerland and Italy.",
+      "design_note": "Draft identity only. Confirm exact department boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "france-departments-1800-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
       "id": "italy-venetian-mainland",
       "name": "Venetian mainland / Terraferma",
       "zone": "Northern Adriatic",
@@ -1915,6 +2481,60 @@
       "publisher": "Contemporary periodical transcription, Internet Archive",
       "url": "https://archive.org/details/europeanmagazine35lond",
       "use": "Contemporary printed account records the French occupation of Turin in December 1798 and the Sardinian monarch's departure to the island; to be cross-checked against formal treaty/archival records before final controller coding."
+    },
+    "france-departments-1800-map": {
+      "title": "France in 1800 — departmental divisions and prefectures",
+      "publisher": "Richard A. Musal / University of Toronto, historical map appendix",
+      "url": "https://www.economics.utoronto.ca/munro5/FrenchMaps.pdf",
+      "use": "Map explicitly depicts France's departmental divisions and prefecture locations in 1800, including Corsica. Use as a date-specific administrative geometry orientation layer; strategic game regions may regroup departments."
+    },
+    "service-historique-france-1800": {
+      "title": "France. Circonscriptions administratives. 1800 — Carte itinéraire de la République française divisée en départements",
+      "publisher": "Service historique de la Défense, France",
+      "url": "https://www.servicehistorique.sga.defense.gouv.fr/sites/default/files/2019-10/1%20-%20Cartes%20g%C3%A9n%C3%A9rales.pdf",
+      "use": "French military historical map catalogue entry for an 1800 departmental map showing prefectures, subprefectures and departmental divisions."
+    },
+    "belgian-nine-departments": {
+      "title": "Histoire de Belgique, Tome VI — division en neuf départements (1795)",
+      "publisher": "Henri Pirenne, Wikisource historical text",
+      "url": "https://fr.wikisource.org/wiki/Histoire_de_Belgique/Tome_6/Livre_1/Chapitre_3/2",
+      "use": "Explains the 1795 division of the annexed Belgian and Liège territories into nine departments and describes the historic territories used to form Dyle, Deux-Nèthes, Escaut, Lys, Jemappes, Meuse-Inférieure, Ourthe, Forêts and Sambre-et-Meuse."
+    },
+    "belgium-annexation-1795": {
+      "title": "Belgique — annexion et neuf départements",
+      "publisher": "Académie royale de Belgique / historical synthesis",
+      "url": "https://www.academiebelgium.be/wp-content/uploads/2019/03/Belgique.pdf",
+      "use": "States that the Austrian Netherlands and Principality of Liège were officially annexed to France in 1795 and lists the nine departments."
+    },
+    "luxembourg-public-history": {
+      "title": "400 years of foreign sovereigns — Luxembourg",
+      "publisher": "Luxembourg.public.lu / Government of Luxembourg",
+      "url": "https://luxembourg.public.lu/en/society-and-culture/history/400-ans-occupation.html",
+      "use": "Records the 1795 French annexation of Luxembourg as the Département des Forêts and the 1798 Klëppelkrich revolt against conscription."
+    },
+    "rhine-left-bank-cambridge": {
+      "title": "France, Prussia, or Germany? The Napoleonic Wars and Shifting Allegiances in the Rhineland",
+      "publisher": "Michael Rowe, Central European History / Cambridge University Press",
+      "url": "https://www.cambridge.org/core/journals/central-european-history/article/abs/france-prussia-or-germany-the-napoleonic-wars-and-shifting-allegiances-in-the-rhineland/DCD13BD5495A83AE9AF7A8ABD77CD65F",
+      "use": "Explains the left-bank Rhineland occupation by Revolutionary France after 1792, the four French-style departments, and that de jure annexation followed the Treaty of Lunéville in 1801."
+    },
+    "rhine-left-bank-lvr": {
+      "title": "1794 bis 1815 — Aufbruch in die Moderne: Annexion des linken Rheinufers",
+      "publisher": "Landschaftsverband Rheinland — Portal Rheinische Geschichte",
+      "url": "https://rheinische-geschichte.lvr.de/Epochen-und-Themen/Epochen/1794-bis-1815---aufbruch-in-die-moderne.--die-%22franzosenzeit%22/DE-2086/lido/57ab23d29508f8.06009224",
+      "use": "Regional-history portal records the 1798 French administrative reorganisation into four departments Roer, Sarre, Rhin-Mosel and Donnersberg, with Aachen, Trier, Koblenz and Mainz as capitals."
+    },
+    "rhine-departments-persee": {
+      "title": "La politique sociale de l'État français sur la rive gauche du Rhin occupée puis annexée, 1794–1814",
+      "publisher": "Calixte Hudemann-Simon, Persée",
+      "url": "https://www.persee.fr/doc/hes_0752-5702_1996_num_15_4_1889",
+      "use": "Scholarly article: the left bank was occupied 1792–1798, organised under French-style laws and four departments from 1798, with the Treaty of Lunéville in 1801 and full administrative assimilation in 1802."
+    },
+    "rhine-lunéville-oxford": {
+      "title": "War and Dissolution: The Reich, 1792–1806",
+      "publisher": "Joachim Whaley, Oxford Academic",
+      "url": "https://academic.oup.com/book/5448/chapter-abstract/148368052",
+      "use": "Scholarly account of the Peace of Lunéville (1801), after which the German territories west of the Rhine were annexed by France; helps keep formal legal annexation distinct from earlier occupation."
     }
   },
   "open_decisions": [
@@ -1945,11 +2565,12 @@
     }
   ],
   "catalogue_summary": {
-    "candidate_region_count": 75,
-    "documented_source_count": 34,
+    "candidate_region_count": 100,
+    "documented_source_count": 43,
     "researched_tranches": [
       "Central Europe, Habsburg composite lands, Prussian partition lands, Batavian Republic",
-      "Italian peninsula, selected eastern Adriatic and Ionian theatres"
+      "Italian peninsula, selected eastern Adriatic and Ionian theatres",
+      "Metropolitan France strategic groupings, the nine French annexed Low Countries departments and four left-bank Rhineland departments"
     ],
     "geometry_catalogue_approved": false,
     "political_control_assignments_approved": false
