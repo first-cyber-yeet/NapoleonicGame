@@ -8,7 +8,7 @@
 
 ## 1. Purpose and status
 
-This is the Game Director's first four researched regional tranches for the 1800 campaign. It contains **125 candidate region concepts**. It is not yet a production geometry layer and it does not assign final faction ownership.
+This is the Game Director's first five researched regional tranches for the 1800 campaign. It contains **140 candidate region concepts**. It is not yet a production geometry layer and it does not assign final faction ownership.
 
 It answers three questions separately:
 
@@ -212,3 +212,30 @@ The catalogue retains the six historic groupings and separately identifies the A
 - **Gibraltar:** Article X of the Treaty of Utrecht (1713) ceded the city, castle, port, defences and fortresses to the British Crown. Represent it as a British-held fortress/port node, not a large ordinary province. The extent of the ceded territory and the neighbouring isthmus should not be conflated. [UK Parliament — Gibraltar historical summary](https://publications.parliament.uk/pa/cm199899/cmselect/cmfaff/366/36604.htm)
 
 All 25 Iberian entries remain candidate identities. The current political ownership table is not modified here; the Spanish Bourbon monarchy, Portuguese Crown, British Gibraltar and local institutions must be encoded in a separate, date-valid authority/controller layer with supporting citations.
+
+
+## 14. Scandinavia and the Baltic: composite crowns and former Swedish provinces
+
+The fifth tranche adds 15 candidate identities covering Denmark and Norway, the Swedish realm, its eastern lands, Swedish Pomerania, and the Russian Baltic provinces.
+
+### Denmark-Norway and the northern dependencies
+
+The Danish monarchy was a composite state, not a single homogeneous Danish province. Norway remained a separate kingdom under the Danish Crown and retained separate laws and institutions; Iceland and the Faroe Islands belonged to the wider North Atlantic realm and should be represented as separate maritime regions. [Aarhus University — Denmark, Norway, Iceland and the Faroe Islands](https://cas.au.dk/en/danish-history/modules/module-4-reformation-and-power-state-1523-1660/translate-to-english-1-fra-middelalder-over-reformation-til-tidlig-moderne-tid)
+
+Schleswig and Holstein must be distinguished. Both were under the Danish Crown by the late eighteenth century, but Holstein remained a fief of the Holy Roman Empire until 1806, while Schleswig retained a different Danish-fief status. The existing HRE Holstein candidate should therefore be kept separate from the new Schleswig region and both must carry Danish dynastic control metadata in the later political-control layer. [Library of Congress — Schleswig-Holstein, early history](https://tile.loc.gov/storage-services/service/gdc/gdclccn/a2/20/00/89/4/a22000894/a22000894.pdf)
+
+### Sweden and the eastern lands
+
+In 1800, Finland was not an independent state and was not the Russian Grand Duchy of Finland. It formed the eastern part of the Swedish realm, with no autonomous popular representation and broadly the same administrative system as other Swedish possessions. The post-1809 border and later Russian Grand Duchy organisation must not be used for the start date. [U.S. Department of State — Finland under Swedish rule](https://history.state.gov/historicaldocuments/frus1919Parisv07/d28) · [Sveriges Riksbank — Swedish territory](https://www.riksbank.se/globalassets/media/forskning/monetar-statistik/volym2/chapter5_-volume2_140613.pdf)
+
+Swedish Pomerania was a distinct Swedish possession on the southern Baltic and within the Holy Roman Empire. It included the mainland strip and Rügen; Wismar belonged to the Swedish possessions only until 1803. It should not be absorbed into Prussian Pomerania. [Magnus Ressel — Swedish Pomeranian Shipping in the Revolutionary Age](https://sjohistoriskasamfundet.se/wp-content/uploads/2017/08/fn68-lag.pdf)
+
+### Russian Baltic provinces
+
+- **Estonia and Livonia:** ceded by Sweden to Russia in the Treaty of Nystad in 1721. Their imperial provincial boundaries and estate privileges do not correspond exactly to the modern states of Estonia and Latvia.
+- **Courland and Semigallia:** a former vassal duchy of the Polish-Lithuanian Commonwealth; entered the Russian Empire in 1795 after the duke's abdication and the submission of its estates.
+- **Riga and Reval:** port/fortress nodes with strategic importance on the Gulf of Riga and Gulf of Finland.
+
+The catalogue deliberately keeps these three territories separate and leaves their final polygon boundaries unassigned until the 1721/1795 source lines can be georeferenced. [Historical note on Courland, Livonia and Estonia](https://latvians.com/en/CFBH/CourLivEsth/cle-100-section5.ssi)
+
+These are draft region concepts only. No political ownership or control has been copied into the 1800 scenario from the modern country codes.
