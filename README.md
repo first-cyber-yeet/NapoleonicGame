@@ -49,5 +49,7 @@ Open `project.godot` with the Godot .NET editor. The Godot application project i
 - [Architecture](Documentation/Architecture.md)
 - [Agent Rules](Documentation/AgentRules.md)
 - [Map & Campaign Specification](Documentation/MapAndCampaignSpecification.md)
+- [Historical Scenario Notes — 1 January 1800](Documentation/HistoricalScenario-1800-01-01.md)
+- [Unit Asset Library](Assets/README.md)
 - [Backlog](Tasks/Backlog.md)
 - [Section 1 QA Report](Documentation/QAReports/SECTION-1-DOMAIN.md)
