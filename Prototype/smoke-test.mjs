@@ -29,6 +29,7 @@ class El {
 const els=new Map();
 const get=id=>{if(!els.has(id))els.set(id,new El(id));return els.get(id);};
 const document={
+ body:new El('body'), documentElement:Object.assign(new El('html'),{style:{setProperty(k,v){this[k]=v;}}}),
  getElementById:get,
  createElementNS:(_ns,tag)=>{const e=new El();e.tagName=tag;return e;},
  addEventListener(){},
