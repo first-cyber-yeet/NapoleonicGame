@@ -87,7 +87,7 @@ The expanded audit pipeline is implemented. Its numerical outputs are generated 
 
 ## Historical region catalogue — Game Director workstream
 
-The first five researched region tranches is available in [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md) and its structured counterpart [historical-region-catalogue.json](historical-region-catalogue.json). It currently contains 140 candidate concepts spanning the HRE framework, Bavarian geographic groupings, Prussian partition lands, Habsburg composite lands and the Batavian Republic's 1798 departments. These are candidate identities, not approved polygons or ownership assignments.
+The first six researched region tranches is available in [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md) and its structured counterpart [historical-region-catalogue.json](historical-region-catalogue.json). It currently contains 153 candidate concepts spanning the HRE framework, Bavarian geographic groupings, Prussian partition lands, Habsburg composite lands and the Batavian Republic's 1798 departments. These are candidate identities, not approved polygons or ownership assignments.
 
 The most important correction is that **Franken and Schwaben are not single Bavarian political possessions on 1 January 1800**. Both broad geographic labels cover multiple imperial estates. The Bavarian BKG split may be retained as a map-geography abstraction, but a historically accurate scenario needs internal ownership regions or an explicitly declared simplification. Max IV Joseph succeeded Karl Theodor in 1799; Innviertel had been ceded to Austria in 1779; the major Franconian/Swabian mediatizations occurred after the start date, chiefly 1803–1806. Political control must remain separate from modern geometry.
 
@@ -105,3 +105,6 @@ The fourth tranche adds 25 Iberian candidates: late-eighteenth-century Spanish p
 
 
 The fifth tranche adds 15 Scandinavian and Baltic candidates. A key correction is that Finland was part of the Swedish realm in 1800, not an independent state or a Russian Grand Duchy. Estonia and Livonia had been ceded to Russia in 1721; Courland entered the Russian Empire in 1795. Schleswig is distinguished from Holstein, which remained a fief of the Holy Roman Empire until 1806. See [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md).
+
+
+The sixth tranche adds 13 North African and Egyptian candidates. It distinguishes Morocco's Alaouite sultanate, the Regency of Algiers and its three beyliks, Hammuda Pasha's Regency of Tunis, the semi-autonomous Karamanli domains in Tripolitania/Cyrenaica, contested Fezzan and the French-occupied Egyptian theatre. Ottoman de jure claims, local dynastic authority and de facto military occupation remain separate. See [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md).
