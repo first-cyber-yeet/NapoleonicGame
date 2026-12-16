@@ -7,8 +7,8 @@ public sealed class CampaignStateTests
 {
     private static CampaignState CreateCampaign() => CampaignState.Create(
         [
-            new Faction("a", "France", "#315A91"),
-            new Faction("b", "Austria", "#D7D1C4")
+            new Faction("a", "France"),
+            new Faction("b", "Austria")
         ],
         [
             new CampaignRegion("west", "West", "a", 5, "plains", ["east"]),
@@ -49,7 +49,7 @@ public sealed class CampaignStateTests
     public void NonAdjacentAttackIsRejected()
     {
         var campaign = CampaignState.Create(
-            [new Faction("a", "A", "#112233"), new Faction("b", "B", "#445566")],
+            [new Faction("a", "A"), new Faction("b", "B")],
             [
                 new CampaignRegion("one", "One", "a", 3, "plains", []),
                 new CampaignRegion("two", "Two", "b", 2, "plains", [])
@@ -62,7 +62,7 @@ public sealed class CampaignStateTests
     public void AdjacencyMustBeSymmetric()
     {
         Assert.Throws<ArgumentException>(() => CampaignState.Create(
-            [new Faction("a", "A", "#112233"), new Faction("b", "B", "#445566")],
+            [new Faction("a", "A"), new Faction("b", "B")],
             [
                 new CampaignRegion("one", "One", "a", 3, "plains", ["two"]),
                 new CampaignRegion("two", "Two", "b", 2, "plains", [])
