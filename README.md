@@ -2,27 +2,48 @@
 
 A turn-based grand-strategy game set in the Napoleonic era, built with Godot 4.8 .NET and C#.
 
+## Locked campaign direction
+
+- Start date: **1 January 1800**
+- Map extent: **Europe, North Africa, and the Near East**
+- Political factions represent the historical start date.
+- Playable regions are based on modern or recognisable regional geography, with custom game groupings where useful (for example Altbayern, Franken, and Schwaben).
+- Historical politics and modern region geometry are separate datasets.
+
 ## Current foundation
 
-The repository now contains a native Godot .NET project, a first main-menu scene, an engine-independent domain library, and automated combat-rule tests.
+The repository contains:
+- A native Godot .NET project and first main-menu scene.
+- An engine-independent domain library.
+- Deterministic Risk-style dice combat.
+- A campaign state model for ownership, garrisons, reinforcements, faction turns, adjacency validation, attacks and captures.
+- Unit tests for combat and campaign rules.
 
-The main-menu buttons are currently scaffolding: campaign setup, save/load, and options are not implemented yet.
+The campaign state model is now implemented, but the Godot map UI, historical scenario data, AI, save/load, and full playable campaign are still in development. Non-player turns currently rotate as empty placeholders.
+
+## Geographic data and licensing
+
+The planned base geometry source is Natural Earth 1:10m vector data. Natural Earth states that its vector and raster data are public domain and may be modified and used commercially. The project will create its own game-specific regional layer, political ownership scenario, names, adjacency graph, balancing and visual style.
+
+We do not claim exclusive ownership of the underlying Natural Earth public-domain geometry. See [Map & Campaign Specification](Documentation/MapAndCampaignSpecification.md) for the data model and provenance policy.
 
 ## Requirements
 
 - Godot 4.8 .NET edition
-- .NET 10 SDK (64-bit when using the 64-bit Godot editor)
+- .NET 10 SDK
 
 Open `project.godot` with the Godot .NET editor. The Godot application project is `NapoleonicConquest.csproj`; the full solution is `NapoleonicConquest.sln`.
 
 ## Architecture
 
-- `src/Napoleonic.Domain`: engine-independent game rules and domain model
+- `src/Napoleonic.Domain`: engine-independent campaign state and rules
 - `src/Napoleonic.Godot`: Godot application scripts and scenes
-- `Tests/Napoleonic.Domain.Tests`: domain tests
+- `Tests/Napoleonic.Domain.Tests`: automated domain tests
 
-## Next milestone
+## Project documentation
 
-Build the first playable campaign slice: a curated regional map, selectable territories, faction ownership, garrisons, turn progression, and dice-based attacks with terrain modifiers.
-
-See [Architecture](Documentation/Architecture.md), [Agent Rules](Documentation/AgentRules.md), and [Backlog](Tasks/Backlog.md).
+- [Architecture](Documentation/Architecture.md)
+- [Agent Rules](Documentation/AgentRules.md)
+- [Map & Campaign Specification](Documentation/MapAndCampaignSpecification.md)
+- [Backlog](Tasks/Backlog.md)
+- [Section 1 QA Report](Documentation/QAReports/SECTION-1-DOMAIN.md)
