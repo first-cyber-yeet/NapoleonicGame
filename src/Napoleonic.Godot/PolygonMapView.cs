@@ -42,7 +42,7 @@ public partial class PolygonMapView : Control
 
     private void LoadMap(string path)
     {
-        if (!FileAccess.FileExists(path))
+        if (!Godot.FileAccess.FileExists(path))
         {
             _loadError = "Map data missing. Extract godot-regions.geojson from the Natural Earth polygon-map artifact into Data/Maps/.";
             QueueRedraw();
@@ -51,7 +51,7 @@ public partial class PolygonMapView : Control
 
         try
         {
-            using var document = JsonDocument.Parse(FileAccess.GetFileAsString(path));
+            using var document = JsonDocument.Parse(Godot.FileAccess.GetFileAsString(path));
             foreach (var feature in document.RootElement.GetProperty("features").EnumerateArray())
             {
                 var properties = feature.GetProperty("properties");
