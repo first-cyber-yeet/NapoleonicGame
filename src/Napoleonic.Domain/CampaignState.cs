@@ -129,13 +129,64 @@ public sealed class CampaignState
             GetOwner(targetRegionId), _garrisons[sourceRegionId], _garrisons[targetRegionId]);
     }
 
-    public void EndTurn()
+    /// <summary>Runs all AI factions until control returns to the player.</summary>
+    public void EndTurn(Random? random = null, AiDifficulty difficulty = AiDifficulty.Normal)
     {
-        ActiveFactionIndex = (ActiveFactionIndex + 1) % _turnOrder.Count;
-        if (ActiveFactionIndex == 0)
-            TurnNumber++;
-        // AI decision-making is not implemented yet; non-player turns are empty placeholders.
-        ReinforcementsRemaining = CalculateReinforcements(ActiveFactionId);
+        random ??= Random.Shared;
+        while (true)
+        {
+            ActiveFactionIndex = (ActiveFactionIndex + 1) % _turnOrder.Count;
+            var factionId = ActiveFactionId;
+            if (factionId == PlayerFactionId)
+            {
+                TurnNumber++;
+                ReinforcementsRemaining = CalculateReinforcements(PlayerFactionId);
+                return;
+            }
+
+            RunAiTurn(factionId, random, difficulty);
+        }
+    }
+
+    private void RunAiTurn(string factionId, Random random, AiDifficulty difficulty)
+    {
+        if (GetTerritoryCount(factionId) == 0)
+            return;
+
+        ReinforcementsRemaining = CalculateReinforcements(factionId);
+        var ai = new CampaignAi(difficulty);
+        var deploymentRegion = ai.ChooseReinforcementRegion(this, factionId);
+        if (deploymentRegion is not null)
+        {
+            _garrisons[deploymentRegion] = checked(_garrisons[deploymentRegion] + ReinforcementsRemaining);
+            ReinforcementsRemaining = 0;
+        }
+
+        // Limit each faction to three attack actions per turn for readable, bounded turns.
+        for (var attack = 0; attack < 3; attack++)
+        {
+            var choice = ai.ChooseAttack(this, factionId);
+            if (choice is null)
+                break;
+
+            var sourceId = choice.Value.SourceId;
+            var targetId = choice.Value.TargetId;
+            var attackerCount = Math.Min(3, _garrisons[sourceId] - 1);
+            var defenderCount = Math.Min(2, _garrisons[targetId]);
+            var attackerDice = Enumerable.Range(0, attackerCount).Select(_ => random.Next(1, 7)).ToArray();
+            var defenderDice = Enumerable.Range(0, defenderCount).Select(_ => random.Next(1, 7)).ToArray();
+            var combat = CombatResolver.Resolve(attackerDice, defenderDice, _garrisons[sourceId], _garrisons[targetId]);
+
+            _garrisons[sourceId] -= combat.AttackerLosses;
+            _garrisons[targetId] -= combat.DefenderLosses;
+            if (_garrisons[targetId] == 0)
+            {
+                _owners[targetId] = factionId;
+                var occupationForce = _garrisons[sourceId] - 1;
+                _garrisons[sourceId] = 1;
+                _garrisons[targetId] = occupationForce;
+            }
+        }
     }
 
     private int CalculateReinforcements(string factionId) =>
