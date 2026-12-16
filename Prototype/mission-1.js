@@ -1,15 +1,18 @@
 (() => {
 'use strict';
-const factions=window.NCScenario1800.factions;
-const initialRegions=window.NCMapData.map(r=>({...r,owner:window.NCScenario1800.owners[r.id],troops:window.NCScenario1800.garrisons[r.id]}));
+const geoMap=window.NCCampaignMapData;
+const factions=[...window.NCScenario1800.factions,...(geoMap?.extraFactions||[])];
+const initialRegions=(geoMap?.regions||window.NCMapData.map(r=>({...r,owner:window.NCScenario1800.owners[r.id],troops:window.NCScenario1800.garrisons[r.id]}))).map(r=>({...r}));
 const key=(q,r)=>q+','+r;
-const initialByCoord=new Map(initialRegions.map(x=>[key(x.q,x.r),x]));
-const neighbours=new Map(initialRegions.map(x=>[x.id,[]]));
-for(const x of initialRegions)for(const [dq,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]]){const n=initialByCoord.get(key(x.q+dq,x.r+dr));if(n)neighbours.get(x.id).push(n.id)}
-[['scot','england'],['ireland','england'],['norway','sweden'],['norway','denmark'],['england','normandy'],['england','holland'],['england','brittany'],['sweden','denmark'],['holland','hanover'],['brandenburg','poland'],['bohemia','austria'],['provence','swiss'],['provence','piedmont'],['swiss','tyrol'],['swiss','schwaben'],['swiss','tuscany'],['piedmont','tuscany'],['tuscany','naples'],['schwaben','tyrol'],['austria','serbia'],['ukraine','rumelia'],['ukraine','moscow'],['naples','tripoli'],['anatolia','egypt'],['egypt','levant'],['tripoli','egypt'],['morocco','algiers'],['algiers','tunis'],['tunis','tripoli'],['morocco','portugal']].forEach(([a,b])=>{if(!neighbours.get(a).includes(b))neighbours.get(a).push(b);if(!neighbours.get(b).includes(a))neighbours.get(b).push(a)});
+const neighbours=new Map(initialRegions.map(r=>[r.id,Array.isArray(r.neighbors)?[...r.neighbors]:[]]));
+if(!geoMap){
+ const initialByCoord=new Map(initialRegions.map(x=>[key(x.q,x.r),x]));
+ for(const x of initialRegions)for(const [dq,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]]){const n=initialByCoord.get(key(x.q+dq,x.r+dr));if(n)neighbours.get(x.id).push(n.id)}
+ [['scot','england'],['ireland','england'],['norway','sweden'],['norway','denmark'],['england','normandy'],['england','holland'],['england','brittany'],['sweden','denmark'],['holland','hanover'],['brandenburg','poland'],['bohemia','austria'],['provence','swiss'],['provence','piedmont'],['swiss','tyrol'],['swiss','schwaben'],['swiss','tuscany'],['piedmont','tuscany'],['tuscany','naples'],['schwaben','tyrol'],['austria','serbia'],['ukraine','rumelia'],['ukraine','moscow'],['naples','tripoli'],['anatolia','egypt'],['egypt','levant'],['tripoli','egypt'],['morocco','algiers'],['algiers','tunis'],['tunis','tripoli'],['morocco','portugal']].forEach(([a,b])=>{if(neighbours.has(a)&&!neighbours.get(a).includes(b))neighbours.get(a).push(b);if(neighbours.has(b)&&!neighbours.get(b).includes(a))neighbours.get(b).push(a)});
+}
 const ids=new Set(initialRegions.map(r=>r.id));
 if(ids.size!==initialRegions.length)throw Error('Region IDs must be unique.');
-for(const r of initialRegions){if(!factions.some(f=>f.id===r.owner))throw Error('Unknown owner '+r.id);for(const n of neighbours.get(r.id))if(!ids.has(n)||!neighbours.get(n).includes(r.id))throw Error('Asymmetric adjacency '+r.id+'/'+n)}
+for(const r of initialRegions){if(!factions.some(f=>f.id===r.owner))throw Error('Unknown owner '+r.id+': '+r.owner);for(const n of neighbours.get(r.id)||[])if(!ids.has(n)||!(neighbours.get(n)||[]).includes(r.id))throw Error('Asymmetric adjacency '+r.id+'/'+n)}
 const defaults={masterVolume:50,graphicsQuality:'medium',showLabels:true,showTroops:true,confirm:true,left:'select',right:'context',keys:{select:'s',attack:'a',deploy:'d',fortify:'f',endTurn:'Enter',menu:'Escape'}};
 const state={player:'fr',turn:1,active:'fr',selected:null,target:null,reinforcements:0,log:[],opponents:factions.filter(f=>f.id!=='fr').map(f=>f.id),options:structuredClone(defaults),gameOver:false};
 let regions=initialRegions.map(r=>({...r}));let pendingKey=null;const fallbackStore={};
@@ -17,7 +20,7 @@ function storageGet(k){try{return localStorage.getItem(k)}catch{return fallbackS
 function storageSet(k,v){try{localStorage.setItem(k,v)}catch{fallbackStore[k]=v}}
 try{const saved=JSON.parse(storageGet('nc-options'));if(saved)state.options={...defaults,...saved,keys:{...defaults.keys,...(saved.keys||{})}}}catch{}
 const $=id=>document.getElementById(id),svg=$('map'),ns='http://www.w3.org/2000/svg';
-const mapView={x:0,y:0,w:1250,h:610};let panDrag=null;
+const mapView={x:0,y:0,w:geoMap?.meta.width||1250,h:geoMap?.meta.height||610};let panDrag=null;
 function applyMapView(){svg.setAttribute('viewBox',`${mapView.x} ${mapView.y} ${mapView.w} ${mapView.h}`)}
 svg.addEventListener('wheel',e=>{e.preventDefault();const rect=svg.getBoundingClientRect();const px=(e.clientX-rect.left)/rect.width*mapView.w+mapView.x,py=(e.clientY-rect.top)/rect.height*mapView.h+mapView.y,f=e.deltaY<0?.9:1.1,nw=Math.max(520,Math.min(2200,mapView.w*f)),ratio=nw/mapView.w;mapView.x=px-(px-mapView.x)*ratio;mapView.y=py-(py-mapView.y)*ratio;mapView.w=nw;mapView.h=610*nw/1250;applyMapView()},{passive:false});
 svg.addEventListener('pointerdown',e=>{if(e.button===1){e.preventDefault();panDrag={x:e.clientX,y:e.clientY,vx:mapView.x,vy:mapView.y};svg.setPointerCapture(e.pointerId)}});
@@ -26,8 +29,24 @@ function faction(id){return factions.find(f=>f.id===id)}function region(id){retu
 function sound(freq=520){if(state.options.masterVolume<=0)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;g.gain.value=state.options.masterVolume/100*.025;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.045);o.onended=()=>c.close()}catch{}}
 function addSvg(tag,attrs,parent=svg){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.appendChild(el);return el}
 function hexPoints(cx,cy){return Array.from({length:6},(_,i)=>{const a=Math.PI/3*i-Math.PI/6;return `${cx+38*Math.cos(a)},${cy+38*Math.sin(a)}`}).join(' ')}
-function renderMap(){svg.innerHTML='';addSvg('rect',{x:0,y:0,width:1250,height:610,fill:'#182a36'});for(let i=0;i<30;i++){const x=20+(i%6)*175,y=18+Math.floor(i/6)*115;addSvg('path',{d:`M ${x} ${y+48} q 35 -24 72 0 t 72 0`,stroke:'#263f4c','stroke-width':1,fill:'none',opacity:.45})}
- regions.forEach(r=>{const cx=65+r.q*66+r.r*33,cy=65+r.r*57,g=addSvg('g',{}),f=faction(r.owner);const p=addSvg('polygon',{points:hexPoints(cx,cy),fill:f.color,class:'hex'+(state.selected===r.id?' selected':'')+(state.target===r.id?' target':'')},g);p.dataset.id=r.id;p.addEventListener('click',()=>{sound();if(state.options.left==='context')openContext(r.id);else handleMapPick(r.id)});p.addEventListener('contextmenu',e=>{e.preventDefault();if(state.options.right==='select')selectRegion(r.id);else openContext(r.id)});if(state.options.showLabels)addSvg('text',{x:cx,y:cy-3,class:'region-label'},g).textContent=r.name;if(state.options.showTroops)addSvg('text',{x:cx,y:cy+15,class:'troops'},g).textContent='⚔ '+r.troops})}
+const mapNodes=new Map();let mapBuilt=false;
+function renderMap(){
+ if(!mapBuilt){
+  svg.innerHTML='';
+  addSvg('rect',{x:0,y:0,width:geoMap?.meta.width||1250,height:geoMap?.meta.height||610,fill:'#c8c0aa'});
+  regions.forEach(r=>{
+   const g=addSvg('g',{}),cx=r.cx??(65+r.q*66+r.r*33),cy=r.cy??(65+r.r*57);
+   const p=addSvg(r.path?'path':'polygon',r.path?{d:r.path,fill:faction(r.owner).color,class:'hex','fill-rule':'evenodd','vector-effect':'non-scaling-stroke'}:{points:hexPoints(cx,cy),fill:faction(r.owner).color,class:'hex'},g);
+   p.dataset.id=r.id;p.addEventListener('click',()=>{sound();if(state.options.left==='context')openContext(r.id);else handleMapPick(r.id)});
+   p.addEventListener('contextmenu',e=>{e.preventDefault();if(state.options.right==='select')selectRegion(r.id);else openContext(r.id)});
+   const title=addSvg('title',{},p),label=addSvg('text',{x:cx,y:cy,class:'region-label','text-anchor':'middle','pointer-events':'none','display':'none'},g),troop=addSvg('text',{x:cx,y:cy+13,class:'troops','text-anchor':'middle','pointer-events':'none','display':'none'},g);
+   mapNodes.set(r.id,{path:p,title,label,troop});
+  });mapBuilt=true;
+ }
+ const closeScale=mapView.w<850,veryClose=mapView.w<480;
+ regions.forEach(r=>{const n=mapNodes.get(r.id);n.path.setAttribute('fill',faction(r.owner).color);n.path.setAttribute('class','hex'+(state.selected===r.id?' selected':'')+(state.target===r.id?' target':''));n.title.textContent=r.name+' — '+r.country+' · '+faction(r.owner).name+' · '+r.troops+' Bataillone';const showLabel=state.options.showLabels&&(state.selected===r.id||(closeScale&&(veryClose||(r.area||0)>1400)));n.label.textContent=r.name;n.label.setAttribute('display',showLabel?'':'none');const showTroops=state.options.showTroops&&veryClose;n.troop.textContent=String(r.troops);n.troop.setAttribute('display',showTroops?'':'none')});
+ applyMapView();
+}
 function handleMapPick(id){const picked=region(state.selected),target=region(id);if(state.options.left==='select'&&picked&&picked.owner===state.player&&target.owner!==state.player&&neighbours.get(picked.id).includes(id)){prepareAttack(id);return}selectRegion(id)}
 function log(msg){state.log.unshift(msg);state.log=state.log.slice(0,30);$('log').innerHTML=state.log.map(x=>'<div>• '+escapeHtml(x)+'</div>').join('')}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -36,7 +55,7 @@ function render(){renderMap();updatePanels()}
 function updatePanels(){const mine=regions.filter(r=>r.owner===state.player),troops=mine.reduce((s,r)=>s+r.troops,0),selected=region(state.selected),own=!!selected&&selected.owner===state.player;
  $('myRegions').textContent=mine.length;$('myTroops').textContent=troops;$('myPercent').textContent=Math.round(mine.length/regions.length*100)+'%';$('reinforceHint').textContent='Verstärkungen: '+state.reinforcements;$('headerPool').textContent='Pool: '+state.reinforcements;$('poolCount').textContent=state.reinforcements;$('turnLabel').textContent='Runde '+state.turn+' · '+faction(state.player).name;$('phase').textContent=state.active===state.player?'Dein Zug':'KI-Zug';$('endTurnBtn').disabled=state.active!==state.player||state.gameOver;$('endTurnSideBtn').disabled=state.active!==state.player||state.gameOver;
  $('factions').innerHTML=factions.filter(f=>f.id===state.player||state.opponents.includes(f.id)||regions.some(r=>r.owner===f.id)).map(f=>{const rs=regions.filter(r=>r.owner===f.id);return `<div class="faction"><span><i class="dot" style="background:${f.color}"></i>${escapeHtml(f.name)}</span><b>${rs.length} Reg. · ${rs.reduce((s,r)=>s+r.troops,0)} Bt.</b></div>`}).join('');
- $('regionInfo').innerHTML=selected?`<div class="row"><b>${escapeHtml(selected.name)}</b><span>${escapeHtml(faction(selected.owner).name)}</span></div><div class="row"><span>Garnison</span><b>${selected.troops} Bataillone</b></div><div class="row"><span>Gelände</span><b>${escapeHtml(selected.terrain)}</b></div><div class="row"><span>Nachbarn</span><b>${neighbours.get(selected.id).length}</b></div><p class="muted">${own?'Eigenes Gebiet.':'Feindliches Gebiet.'}</p>`:'Wähle eine Region auf der Karte.';
+ $('regionInfo').innerHTML=selected?`<div class="row"><b>${escapeHtml(selected.name)}</b><span>${escapeHtml(faction(selected.owner).name)}</span></div><div class="row"><span>Land</span><b>${escapeHtml(selected.country||'—')}</b></div><div class="row"><span>Garnison</span><b>${selected.troops} Bataillone</b></div><div class="row"><span>Gelände</span><b>${escapeHtml(selected.terrain)}</b></div><div class="row"><span>Nachbarn</span><b>${neighbours.get(selected.id).length}</b></div><p class="muted">${own?'Eigenes Gebiet.':'Feindliches Gebiet.'}</p>`:'Wähle eine Region auf der Karte.';
  $('deployBtn').disabled=!own||state.reinforcements<1||state.active!==state.player;$('attackBtn').disabled=!own||selected.troops<2||state.active!==state.player;$('fortifyBtn').disabled=!own||selected.troops<2||state.active!==state.player;$('deployAmount').max=state.reinforcements;$('deployAmount').value=Math.min(Math.max(1,Number($('deployAmount').value)||1),Math.max(1,state.reinforcements));$('deployAmount').disabled=!own||state.reinforcements<1||state.active!==state.player;
 }
 function showScreen(which){$('mainMenu').hidden=which!=='menu';$('setupScreen').hidden=which!=='setup';$('gameScreen').hidden=which!=='game';$('gameHeader').hidden=which!=='game';$('footer').hidden=which==='game'}

@@ -22,17 +22,19 @@ jobs:
           node --check Prototype/mission-1.js
           node --check Prototype/map-data.js
           node --check Prototype/scenario-1800.js
+          node --check Prototype/campaign-map-data.js
           node Prototype/validate-data.mjs
+          node Prototype/validate-campaign-map.mjs
           node Prototype/smoke-test.mjs
       - name: Package browser alpha
         run: |
           mkdir -p dist/napoleonic-conquest-alpha
-          cp Prototype/mission-1.html Prototype/mission-1.js Prototype/map-data.js Prototype/scenario-1800.js dist/napoleonic-conquest-alpha/
+          cp Prototype/mission-1.html Prototype/mission-1.js Prototype/map-data.js Prototype/scenario-1800.js Prototype/campaign-map-data.js dist/napoleonic-conquest-alpha/
           cat > dist/napoleonic-conquest-alpha/START_HERE.txt <<'EOF'
           NAPOLEONIC CONQUEST — BROWSER ALPHA
           Start: open mission-1.html in Firefox, Chrome or Edge.
-          Keep all four files in this folder.
-          This is a 43-region schematic rules/UI test, not the final polygon map.
+          Keep all five files in this folder.
+          This is a 2,083-region geographic campaign alpha using Natural Earth Admin-1 geometry; 1800 ownership remains provisional.
           Start date: 1 January 1800. Ownership and borders are simplified.
           Controls: left-click selects/attacks adjacent enemy; right-click opens context menu;
           mouse wheel zooms; middle mouse button pans.
