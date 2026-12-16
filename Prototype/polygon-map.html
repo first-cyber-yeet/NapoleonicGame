@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Napoleonic Conquest — Polygonkarte</title>
+<style>
+:root{color-scheme:dark;font-family:Georgia,serif;background:#17232b;color:#eee7d5}body{margin:0;display:grid;grid-template-rows:auto 1fr;min-height:100vh}
+header{padding:12px 18px;background:#26343a;border-bottom:1px solid #6f6653;display:flex;gap:18px;align-items:center;flex-wrap:wrap}h1{font-size:19px;margin:0;color:#e5c98d}#status{font:13px system-ui;color:#c5c0b3}
+main{display:grid;grid-template-columns:minmax(0,1fr) 280px;min-height:0}#map-wrap{overflow:hidden;background:#d7d0b9;position:relative}svg{width:100%;height:100%;display:block}
+.land{stroke:#3e4140;stroke-width:.55;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}.land:hover{stroke:#fff1b7;stroke-width:1.6;filter:brightness(1.13)}
+#info{padding:16px;background:#202d33;border-left:1px solid #6f6653;font:14px/1.5 system-ui;overflow:auto}#info h2{font:bold 20px Georgia;color:#e5c98d;margin:0 0 12px}.small{color:#bcb6a6;font-size:12px}
+@media(max-width:700px){main{grid-template-columns:1fr;grid-template-rows:minmax(55vh,1fr) auto}#info{border-left:0;border-top:1px solid #6f6653}}
+</style></head><body><header><h1>Napoleonic Conquest · Polygonkarte</h1><span id="status">Lade Natural-Earth-Daten …</span></header>
+<main><div id="map-wrap"><svg id="map" viewBox="0 0 1200 700" role="img" aria-label="Regionale Polygonkarte Europa, Nordafrika und Naher Osten"></svg></div>
+<aside id="info"><h2>Region auswählen</h2><p>Klicke auf ein Polygon, um die Natural-Earth-Attribute anzuzeigen.</p><p class="small">Moderne Admin-1-Geometrie, keine historischen Grenzen oder Besitzstände von 1800.</p></aside></main><script src="polygon-map.js"></script></body></html>
