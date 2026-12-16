@@ -35,6 +35,7 @@ def main() -> None:
     ap.add_argument("--archive", type=Path, default=Path("build/ne_admin1.zip"))
     ap.add_argument("--output", type=Path, default=Path("build/europe-north-africa-near-east.geojson"))
     ap.add_argument("--summary", type=Path, default=Path("build/polygon-map-summary.json"))
+    ap.add_argument("--scope-config", type=Path, default=Path("Data/Maps/geographic-scope.json"))
     args = ap.parse_args()
     download(args.archive)
     extent = box(*EXTENT)
@@ -47,9 +48,14 @@ def main() -> None:
     reader = shapefile.Reader(shp=io.BytesIO(shp), shx=io.BytesIO(shx), dbf=io.BytesIO(dbf), encoding="utf-8")
     fields = [f[0] for f in reader.fields[1:]]
     features = []
-    skipped = {"empty": 0, "outside": 0, "invalid": 0, "no_polygon": 0}
+    scope = json.loads(args.scope_config.read_text(encoding="utf-8"))
+    allowed_countries = set(scope["included_admin0_a3"])
+    skipped = {"empty": 0, "outside": 0, "out_of_scope": 0, "invalid": 0, "no_polygon": 0}
     for sr in reader.iterShapeRecords():
         props = dict(zip(fields, sr.record))
+        if str(props.get("adm0_a3") or "") not in allowed_countries:
+            skipped["out_of_scope"] += 1
+            continue
         if sr.shape.shapeType not in (shapefile.POLYGON, shapefile.POLYGONM, shapefile.POLYGONZ):
             skipped["no_polygon"] += 1; continue
         geom = shape(sr.shape.__geo_interface__)
