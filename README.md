@@ -12,7 +12,7 @@ A turn-based grand-strategy game set in the Napoleonic era, built with Godot 4.8
 
 ## Playable prototype
 
-A standalone browser campaign slice is available in [`Prototype/mission-1.html`](Prototype/mission-1.html). See [`Prototype/README.md`](Prototype/README.md) for controls and limitations. It includes a schematic 43-region board, 14 factions, Risk-style combat, a basic AI round, adjustable mouse actions, and local save/load. This is a prototype, not yet the final geographic map or Godot application UI.
+A standalone browser campaign slice is available in [`Prototype/mission-1.html`](Prototype/mission-1.html). See [`Prototype/README.md`](Prototype/README.md) for controls and limitations. It includes a schematic 43-region board, 19 factions, Risk-style combat, a basic AI round, adjustable mouse actions, and local save/load. This is a prototype, not yet the final geographic map or Godot application UI.
 
 ## Current foundation
 
@@ -23,7 +23,7 @@ The repository contains:
 - A campaign state model for ownership, garrisons, reinforcements, faction turns, adjacency validation, attacks and captures.
 - Unit tests for combat and campaign rules.
 
-The campaign state model is now implemented, but the Godot map UI, historical scenario data, AI, save/load, and full playable campaign are still in development. Non-player turns currently rotate as empty placeholders.
+The native Godot application still contains only its starter menu; the playable rules/UI slice currently runs in the standalone browser prototype. The Godot map UI, production geographic data, fully researched 1800 scenario, advanced AI, and integrated unit/battle presentation remain open.
 
 ## Geographic data and licensing
 
@@ -50,6 +50,7 @@ Open `project.godot` with the Godot .NET editor. The Godot application project i
 - [Agent Rules](Documentation/AgentRules.md)
 - [Map & Campaign Specification](Documentation/MapAndCampaignSpecification.md)
 - [Historical Scenario Notes — 1 January 1800](Documentation/HistoricalScenario-1800-01-01.md)
+- [Portable Map and Scenario Data](Data/README.md)
 - [Unit Asset Library](Assets/README.md)
 - [Backlog](Tasks/Backlog.md)
 - [Section 1 QA Report](Documentation/QAReports/SECTION-1-DOMAIN.md)
