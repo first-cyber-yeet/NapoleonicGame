@@ -14,9 +14,9 @@ python -m pip install -r Tools/GeoImport/requirements.txt
 python Tools/GeoImport/import_natural_earth.py
 ```
 
-Generated files in `build/`: the clipped GeoJSON and a summary containing shared-border adjacency, isolated/no-land-neighbor features and import metadata.
+Generated files in `build/`: the clipped GeoJSON and a summary containing shared-border adjacency, isolated/no-land-neighbor features and import metadata. The `build/region-audit/` directory contains `regions.csv`, `countries.csv`, `review-queue.csv`, `merge-candidates.json`, `overlap-review.json` and `summary.json`.
 
-The importer checks the archive hash, repairs invalid source rings where possible, filters the geographic scope, clips geometry, assigns stable IDs from Natural Earth `adm1_code`, and computes land adjacency from shared polygon boundaries.
+The importer checks the archive hash, repairs invalid source rings where possible, filters the geographic scope, clips geometry, assigns stable IDs from Natural Earth `adm1_code`, and computes land adjacency from shared polygon boundaries. The strategic-region audit then writes a review inventory (CSV), per-country roll-up, flagged review queue, candidate merge pairs, material-overlap checks and a machine-readable summary. These are review outputs only; the audit never edits source geometry.
 
 ## Why the country whitelist matters
 A rectangular bounding box alone also captures West/Central African regions and Indian Ocean islands. The explicit ISO_A3 whitelist keeps the campaign geography focused on Europe, North Africa and the Near East. It is a geographic filter, not a statement about 1800 sovereignty. Review the western Saharan and Nile/Sahel fringe before release.
