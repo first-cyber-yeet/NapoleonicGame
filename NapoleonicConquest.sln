@@ -4,6 +4,10 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Napoleonic.Domain", "src\Napoleonic.Domain\Napoleonic.Domain.csproj", "{D3D7A5A1-7C51-4A2D-A62E-2C9B06DD0011}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NapoleonicGame", "NapoleonicGame.csproj", "{B10F9C2E-3ED1-4D9D-9896-11B219B9D2D1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Napoleonic.Domain.Tests", "Tests\Napoleonic.Domain.Tests\Napoleonic.Domain.Tests.csproj", "{C6B3B420-8B27-4BC6-B71B-EF59B5A5FAE4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -14,5 +18,13 @@ Global
 		{D3D7A5A1-7C51-4A2D-A62E-2C9B06DD0011}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D3D7A5A1-7C51-4A2D-A62E-2C9B06DD0011}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D3D7A5A1-7C51-4A2D-A62E-2C9B06DD0011}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B10F9C2E-3ED1-4D9D-9896-11B219B9D2D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B10F9C2E-3ED1-4D9D-9896-11B219B9D2D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B10F9C2E-3ED1-4D9D-9896-11B219B9D2D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B10F9C2E-3ED1-4D9D-9896-11B219B9D2D1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C6B3B420-8B27-4BC6-B71B-EF59B5A5FAE4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C6B3B420-8B27-4BC6-B71B-EF59B5A5FAE4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C6B3B420-8B27-4BC6-B71B-EF59B5A5FAE4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C6B3B420-8B27-4BC6-B71B-EF59B5A5FAE4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
