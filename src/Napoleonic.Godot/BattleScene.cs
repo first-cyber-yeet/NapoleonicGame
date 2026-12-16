@@ -45,7 +45,7 @@ public partial class BattleScene : Node2D
     {
         public Vector2 Position;
         public float Phase;
-        public bool Retreating;
+        public bool Retreating;\n        public bool Cheering;
         public Soldier(Vector2 position, float phase) { Position = position; Phase = phase; }
     }
 
@@ -97,7 +97,7 @@ public partial class BattleScene : Node2D
         _playing = false;
         _finished = false;
 
-        var count = Math.Max(4, StartingVisualSoldiersPerSide);
+        var count = Math.Max(Math.Max(4, StartingVisualSoldiersPerSide), Math.Max(_attackerLosses, _defenderLosses) + 3);
         for (var i = 0; i < count; i++)
         {
             _attackers.Add(new Soldier(new Vector2(90 + (i % 4) * 25, 245 + (i / 4) * 28), i * .8f));
