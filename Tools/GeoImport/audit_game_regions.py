@@ -83,6 +83,7 @@ def main() -> None:
             "review_flags": ";".join(flag for enabled, flag in flags if enabled),
         }
         rows.append(row)
+        rows_by_feature.append(row)
         by_id[row["id"]] = row
         geometries.append(geometry)
 
