@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "rendering": "pixel-art-svg",
+  "scale": {
+    "infantryBattalion": { "officers": 1, "soldiers": 10 },
+    "cavalryDetachment": { "officers": 1, "riders": 3 },
+    "artillerySection": { "officers": 1, "cannons": 1 }
+  },
+  "spritesheet": "sprite-atlas.svg",
+  "sprites": [
+    { "id": "infantry", "name": "Infanterie-Bataillon", "type": "infantry", "x": 0, "y": 0, "width": 32, "height": 32, "selectable": true },
+    { "id": "cavalry", "name": "Kavallerie-Detachement", "type": "cavalry", "x": 32, "y": 0, "width": 32, "height": 32, "selectable": true },
+    { "id": "artillery", "name": "Artilleriegeschütz", "type": "artillery", "x": 64, "y": 0, "width": 32, "height": 32, "selectable": true },
+    { "id": "officer", "name": "Offizier", "type": "officer", "x": 96, "y": 0, "width": 32, "height": 32, "selectable": true }
+  ],
+  "uniformPalettes": {
+    "france": { "coat": "#315d91", "trousers": "#315d91", "facings": "#c7a46a" },
+    "prussia": { "coat": "#253b58", "trousers": "#253b58", "facings": "#d7dce0" },
+    "austria": { "coat": "#d2c9b8", "trousers": "#d2c9b8", "facings": "#a34d4d" },
+    "greatBritain": { "coat": "#a34d4d", "trousers": "#253b58", "facings": "#c7a46a" },
+    "bavaria": { "coat": "#6e9bc5", "trousers": "#eee6d6", "facings": "#d7dce0" },
+    "russia": { "coat": "#557b55", "trousers": "#eee6d6", "facings": "#c7a46a" },
+    "ottoman": { "coat": "#a58a55", "trousers": "#eee6d6", "facings": "#315d91" }
+  },
+  "notes": [
+    "These are first-pass generic reference sprites, not researched regiment-specific uniforms.",
+    "The atlas is a placeholder visual foundation; unit selection, animation frames and faction palette rendering still need Godot integration.",
+    "Do not scale sprites with smoothing. Use nearest-neighbour filtering / pixelated rendering."
+  ]
+}
