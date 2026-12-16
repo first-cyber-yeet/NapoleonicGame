@@ -1,7 +1,7 @@
 # Polygon map pipeline
 
 ## Source
-Natural Earth 1:10m Admin-1 States/Provinces, version 5.1.1. It contains over 4,500 first-order administrative polygons worldwide. The source dataset is public domain. The imported layer is clipped to the project extent (west -25°, south 8°, east 65°, north 75°).
+Natural Earth 1:10m Admin-1 States/Provinces, version 5.1.1. The worldwide source contains approximately 4,600 records. The project imports only countries explicitly listed in `geographic-scope.json` and clips them to the campaign extent (west -25°, south 8°, east 65°, north 75°).
 
 - Official catalogue: https://www.naturalearthdata.com/downloads/10m-cultural-vectors/
 - Terms: https://www.naturalearthdata.com/about/terms-of-use/
@@ -9,20 +9,19 @@ Natural Earth 1:10m Admin-1 States/Provinces, version 5.1.1. It contains over 4,
 - Pinned SHA-256: `efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05`
 
 ## Rebuild
-From the repository root:
-
 ```bash
 python -m pip install -r Tools/GeoImport/requirements.txt
 python Tools/GeoImport/import_natural_earth.py
 ```
 
-Outputs are generated under `build/`:
-- `europe-north-africa-near-east.geojson`: clipped polygon geometry and selected source attributes.
-- `polygon-map-summary.json`: shared-border adjacency graph, counts, isolated polygons and import metadata.
+Generated files in `build/`: the clipped GeoJSON and a summary containing shared-border adjacency, isolated/no-land-neighbor features and import metadata.
 
-The importer checks the archive hash, repairs invalid source rings where possible, clips geometry to the campaign extent, assigns stable IDs from Natural Earth `adm1_code`, and computes land adjacency from shared polygon boundaries. It does not create maritime links. The 42 land-isolated features in the first import are chiefly islands and archipelagos (e.g. Åland, the Faroes, Balearics, Greek islands and British islands); they need explicit maritime adjacency rules rather than fabricated land borders.
+The importer checks the archive hash, repairs invalid source rings where possible, filters the geographic scope, clips geometry, assigns stable IDs from Natural Earth `adm1_code`, and computes land adjacency from shared polygon boundaries.
+
+## Why the country whitelist matters
+A rectangular bounding box alone also captures West/Central African regions and Indian Ocean islands. The explicit ISO_A3 whitelist keeps the campaign geography focused on Europe, North Africa and the Near East. It is a geographic filter, not a statement about 1800 sovereignty. Review the western Saharan and Nile/Sahel fringe before release.
 
 ## Important design boundary
-Natural Earth Admin-1 is a modern geometric reference, not a map of Europe in 1800. The output must not be used as historical ownership. Scenario ownership stays in `Data/Scenarios/`; manual game-region changes are tracked in `region-overrides.json`. The current rename entries are provisional placeholders and must be checked against the actual source attributes before applying. Some modern countries and microstates have no Admin-1 feature; these require a separate documented fill-in layer.
+Natural Earth Admin-1 is a modern geometric reference, not a map of Europe in 1800. Political ownership remains separate in `Data/Scenarios/`; manual game-region changes are tracked in `region-overrides.json`. The Altbayern/Franken/Schwaben split is a requirement only: no child geometry is invented. Bavaria is one Natural Earth Admin-1 polygon and needs a separately sourced or project-authored subdivision.
 
-The Admin-1 theme is marked beta by Natural Earth. Review disputed boundaries and small-country coverage before release.
+Natural Earth describes the Admin-1 theme as beta. Review disputed boundaries and missing microstates before release. Isolated/no-land-neighbor polygons are often legitimate islands or disconnected territories; they are not automatically import failures. They will need sea-lane adjacency or a documented exception in the game layer.
