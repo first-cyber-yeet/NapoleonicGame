@@ -14,7 +14,7 @@ Alternatively, download the repository ZIP and open mission-1.html from its Prot
 ## What you can test
 
 - 43 hand-authored schematic regions for Europe, North Africa and the Near East.
-- 19 selectable factions, including France, Great Britain, Austria, Prussia, Bavaria, Russia and the Ottoman Empire.
+- 20 selectable factions, including France, Great Britain, Austria, Prussia, Bavaria, Russia and the Ottoman Empire.
 - Reinforcements, deployment, adjacency-based attacks, dice combat, captures and troop movement.
 - Mountain/highland defensive bonus, simple AI turns, fortification and 75% territory victory.
 - Configurable left/right mouse actions, local save/load, battle log and faction overview.
