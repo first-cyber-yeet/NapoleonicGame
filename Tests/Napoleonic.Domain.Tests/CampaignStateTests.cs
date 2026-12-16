@@ -99,7 +99,7 @@ public sealed class CampaignStateTests
         var campaign = CampaignState.Create(
             [new Faction("a", "A"), new Faction("b", "B")],
             [
-                new CampaignRegion("west", "West", "a", 3, "plains", ["east"]),
+                new CampaignRegion("west", "West", "a", 3, "plains", ["east", "rear"]),
                 new CampaignRegion("east", "East", "b", 1, "plains", ["west"]),
                 new CampaignRegion("rear", "Rear", "a", 1, "plains", ["west"])
             ],
