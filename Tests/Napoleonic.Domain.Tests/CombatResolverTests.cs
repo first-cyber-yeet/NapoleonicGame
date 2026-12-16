@@ -37,7 +37,7 @@ public sealed class CombatResolverTests
     [Fact]
     public void BonusCanChangeTheOutcome()
     {
-        var result = CombatResolver.Resolve([4], [5], attackerBattalions: 3, defenderBattalions: 1, attackerBonus: 1);
+        var result = CombatResolver.Resolve([5], [5], attackerBattalions: 3, defenderBattalions: 1, attackerBonus: 1);
 
         Assert.Equal(1, result.DefenderLosses);
     }
