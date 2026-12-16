@@ -36,7 +36,7 @@ dialog::backdrop{background:#000b}.modal-actions{display:flex;justify-content:fl
 @media(max-width:900px){main{grid-template-columns:1fr}#side{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
 </style></head>
 <body>
-<header><div><h1>NAPOLEONIC CONQUEST</h1><small>CAMPAIGN PROTOTYPE · 1 JANUARY 1800 · EUROPE / NORTH AFRICA / NEAR EAST</small></div><div><span id="turnLabel">Runde 1 · Frankreich</span> &nbsp; <button id="optionsBtn">Optionen</button> <button id="endTurnBtn">Zug beenden →</button></div></header>
+<header><div><h1>NAPOLEONIC CONQUEST</h1><small>CAMPAIGN PROTOTYPE · 1 JANUARY 1800 · EUROPE / NORTH AFRICA / NEAR EAST</small></div><div><span id="turnLabel">Runde 1 · Frankreich</span> &nbsp; <label>Fraktion <select id="playerFaction"></select></label> <button id="saveBtn">Speichern</button> <button id="loadBtn">Laden</button> <button id="optionsBtn">Optionen</button> <button id="endTurnBtn">Zug beenden →</button></div></header>
 <main><section class="panel">
 <div class="toolbar"><div><b>Strategische Karte</b> <span class="muted">· Hex-Regionen · schematische Geografie</span></div><div class="muted" id="phase">Dein Zug</div></div>
 <div id="mapWrap"><svg id="map" viewBox="0 0 1200 610" role="img" aria-label="Strategische Karte Europas, Nordafrikas und des Nahen Ostens"></svg></div>
@@ -88,6 +88,7 @@ for(const x of regions)for(const [dq,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-
 // Add a small number of historically plausible sea connections to make the board playable.
 [['england','brittany'],['england','holland'],['sweden','denmark'],['naples','tripoli'],['anatolia','egypt'],['morocco','portugal']].forEach(([a,b])=>{if(!neighbours.get(a).includes(b))neighbours.get(a).push(b);if(!neighbours.get(b).includes(a))neighbours.get(b).push(a)});
 const state={player:'fr',turn:1,active:'fr',selected:null,target:null,reinforcements:0,log:[],options:{left:'select',right:'context',confirm:true},gameOver:false};
+try{const saved=JSON.parse(localStorage.getItem('nc-options'));if(saved)state.options={...state.options,...saved}}catch{}
 const svg=document.getElementById('map'),ns='http://www.w3.org/2000/svg';
 function faction(id){return factions.find(f=>f.id===id)}
 function region(id){return regions.find(r=>r.id===id)}
@@ -95,7 +96,7 @@ function addSvg(tag,attrs,parent=svg){const el=document.createElementNS(ns,tag);
 function hexPoints(cx,cy){return Array.from({length:6},(_,i)=>{const a=Math.PI/3*i-Math.PI/6;return (cx+38*Math.cos(a))+','+(cy+38*Math.sin(a))}).join(' ')}
 function renderMap(){
  svg.innerHTML='';
- addSvg('rect',{x:0,y:0,width:920,height:610,fill:'#182a36'});
+ addSvg('rect',{x:0,y:0,width:1200,height:610,fill:'#182a36'});
  for(let i=0;i<30;i++){const x=20+(i%6)*175,y=18+Math.floor(i/6)*115;addSvg('path',{d:`M ${x} ${y+48} q 35 -24 72 0 t 72 0`,stroke:'#263f4c','stroke-width':1,fill:'none',opacity:.45})}
  regions.forEach(r=>{
   const cx=65+r.q*77+(r.r%2)*0,cy=65+r.r*68;
@@ -128,6 +129,8 @@ function updatePanels(){
  document.getElementById('fortifyBtn').disabled=!own||r.troops<2||state.active!==state.player;
 }
 function startCampaign(){state.reinforcements=reinforceCount(state.player);log('Kampagne beginnt am 1. Januar 1800. Deine Fraktion: '+faction(state.player).name+'.');render()}
+function saveGame(){const data={player:state.player,turn:state.turn,regions:regions.map(r=>({id:r.id,owner:r.owner,troops:r.troops}))};localStorage.setItem('nc-save',JSON.stringify(data));log('Spielstand lokal gespeichert.')}
+function loadGame(){try{const data=JSON.parse(localStorage.getItem('nc-save'));if(!data)throw new Error('Kein Spielstand gefunden.');state.player=data.player;state.active=data.player;state.turn=data.turn;data.regions.forEach(x=>{const r=region(x.id);if(r){r.owner=x.owner;r.troops=x.troops}});state.reinforcements=reinforceCount(state.player);state.gameOver=false;log('Spielstand geladen.');render()}catch(e){log(e.message)}}
 function reinforceCount(id){return Math.max(3,Math.floor(regions.filter(r=>r.owner===id).length/3))}
 function deploy(id){const r=region(id);if(!r||r.owner!==state.player||state.reinforcements<1)return;r.troops++;state.reinforcements--;log('Verstärkung nach '+r.name+' verlegt.');render()}
 function prepareAttack(targetId){
@@ -169,8 +172,10 @@ document.getElementById('resolveAttack').onclick=resolveAttack;document.getEleme
 document.getElementById('contextClose').onclick=()=>document.getElementById('contextDialog').close();
 document.getElementById('contextDeploy').onclick=()=>{deploy(state.selected);document.getElementById('contextDialog').close()};
 document.getElementById('contextFortify').onclick=()=>{fortify();document.getElementById('contextDialog').close()};
+const playerPicker=document.getElementById('playerFaction');playerPicker.innerHTML=factions.map(f=>'<option value="'+f.id+'">'+f.name+'</option>').join('');playerPicker.value=state.player;playerPicker.onchange=()=>{if(state.turn===1){state.player=playerPicker.value;state.active=state.player;state.reinforcements=reinforceCount(state.player);log('Spielerfraktion: '+faction(state.player).name+'.');render()}else{playerPicker.value=state.player;log('Die Fraktion kann nach Kampagnenbeginn nicht mehr gewechselt werden.')}};
+document.getElementById('saveBtn').onclick=saveGame;document.getElementById('loadBtn').onclick=loadGame;
 document.getElementById('optionsBtn').onclick=()=>{document.getElementById('leftAction').value=state.options.left;document.getElementById('rightAction').value=state.options.right;document.getElementById('confirmAttack').checked=state.options.confirm;document.getElementById('optionsDialog').showModal()};
-document.getElementById('saveOptions').onclick=()=>{state.options={left:document.getElementById('leftAction').value,right:document.getElementById('rightAction').value,confirm:document.getElementById('confirmAttack').checked};document.getElementById('optionsDialog').close();log('Steuerung aktualisiert.');};
+document.getElementById('saveOptions').onclick=()=>{state.options={left:document.getElementById('leftAction').value,right:document.getElementById('rightAction').value,confirm:document.getElementById('confirmAttack').checked};localStorage.setItem('nc-options',JSON.stringify(state.options));document.getElementById('optionsDialog').close();log('Steuerung aktualisiert und gespeichert.');};
 document.getElementById('resetOptions').onclick=()=>{state.options={left:'select',right:'context',confirm:true};document.getElementById('leftAction').value='select';document.getElementById('rightAction').value='context';document.getElementById('confirmAttack').checked=true};
 document.addEventListener('contextmenu',e=>{if(e.target.closest('#map'))e.preventDefault()});
 startCampaign();
