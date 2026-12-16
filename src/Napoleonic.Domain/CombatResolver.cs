@@ -1,13 +1,14 @@
 namespace Napoleonic.Domain;
 
+/// <summary>
+/// Describes losses from one dice-comparison round. Territory capture is a campaign-state
+/// decision and must only occur after the defender's remaining battalions reach zero.
+/// </summary>
 public sealed record CombatResult(
     IReadOnlyList<int> AttackerDice,
     IReadOnlyList<int> DefenderDice,
     int AttackerLosses,
-    int DefenderLosses)
-{
-    public bool AttackerCaptured => DefenderLosses > 0;
-}
+    int DefenderLosses);
 
 public static class CombatResolver
 {
