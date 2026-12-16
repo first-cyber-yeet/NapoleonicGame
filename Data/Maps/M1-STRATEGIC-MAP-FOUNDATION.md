@@ -40,6 +40,32 @@ The audit cannot prove historical completeness or identify every missing polity 
 5. **Islands and sea lanes:** review Mediterranean, North Atlantic, Baltic, Aegean and Red Sea islands; distinguish legitimate islands from accidental disconnected fragments.
 6. **Central/Eastern Europe:** check historical strategic units not represented by modern Admin-1 divisions, including partitioned Polish lands and the patchwork of the Holy Roman Empire. Political authority remains scenario metadata, not geometry ownership.
 
+## First generated audit — 16 December 2026
+
+The pinned-source workflow completed successfully and generated this baseline:
+
+- 2,131 source polygons across 71 modern source-country codes.
+- 1,319 polygons have at least one review flag.
+- 960 polygons are below 1,500 km²; 534 are below 250 km².
+- 55 polygons exceed 100,000 km².
+- 203 geometries are multipart; 19 have no land neighbor.
+- 13 geometries touch the campaign extent edge and need clipping review.
+- No polygon pair has a material overlap of at least 1 km².
+- 2,344 same-country adjacent pairs meet the purely geometric 5,000 km² combined-area triage threshold. No merges or splits were applied.
+
+The per-country roll-up exposes substantial modern administrative over-segmentation. Examples include the United Kingdom (232 source polygons, 181 below 1,500 km²), Slovenia (193, all 193 below 1,500 km²), Latvia (119, 110 below 1,500 km²), Malta (68, all 68 below 1,500 km²) and North Macedonia (84, all 84 below 1,500 km²). These figures are not a ranking of historical provinces; they identify where the modern source's administrative granularity is unsuitable as a one-polygon/one-game-region rule.
+
+### Curation order derived from the audit
+
+1. **Source-granularity reduction:** review Malta, Slovenia, North Macedonia, Latvia, the United Kingdom and Liechtenstein first. Their modern source units are too numerous or too small to carry directly into the strategic map. Build historically meaningful game regions rather than simply merging the smallest neighboring polygons.
+2. **Microstate policy:** Andorra, Liechtenstein, Monaco, San Marino and Vatican City need explicit treatment. Natural Earth does contain some of these as multiple tiny Admin-1 records; that does not make those records sensible playable provinces.
+3. **Island and sea-lane pass:** inspect all 19 no-land-neighbor features and the multipart geometries. Separate geometry connectivity from movement connectivity.
+4. **Large-region pass:** inspect the 55 large polygons for strategically justified splits, with sourced boundaries only.
+5. **Extent-edge pass:** inspect the 13 clipped features before finalizing the campaign frame.
+6. **Historical coverage pass:** resolve Bavaria's three requested game regions, Palestine/Levant, partitioned Polish lands and the Holy Roman Empire's patchwork against separate historical reference material.
+
+The first audit artifact initially showed only the 500 smallest merge candidates. The pipeline has since been adjusted to retain the complete candidate set (the current dataset has 2,344) so review is not biased toward Malta and Slovenia merely because their municipal polygons are exceptionally small.
+
 ## Acceptance gates
 
 - Every retained strategic region has a stable ID, source feature IDs, geometry provenance and a curation rationale.
