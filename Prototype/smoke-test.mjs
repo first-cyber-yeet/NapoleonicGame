@@ -12,7 +12,8 @@ class El{
  appendChild(e){this.children.push(e);return e}
  setAttribute(k,v){this.attributes[k]=v}
  setPointerCapture(){}
- getBoundingClientRect(){return{left:0,top:0,width:1000,height:700}}\n getContext(){return{}}
+ getBoundingClientRect(){return{left:0,top:0,width:1000,height:700}}
+ getContext(){return{}}
  showModal(){this.open=true}
  close(){this.open=false}
  click(){if(this.disabled)return;this.onclick?.({target:this});for(const fn of this.handlers.click||[])fn({target:this,preventDefault(){}})}
