@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "catalogue_version": "0.3.0",
+  "catalogue_version": "0.4.0",
   "as_of_date": "1800-01-01",
   "status": "draft-historical-framework; not a production geometry catalogue",
-  "scope": "Researched concept framework: Central Europe, Habsburg and Prussian lands, Batavian Republic, Italy and eastern Adriatic/Ionian theatres, Metropolitan France, annexed Belgian departments and the left-bank Rhineland.",
+  "scope": "Researched concept framework: Central Europe, Habsburg and Prussian lands, Batavian Republic, Italy and eastern Adriatic/Ionian theatres, Metropolitan France, annexed Belgian departments, left-bank Rhineland, Spain and Portugal.",
   "target_playable_region_count": {
     "minimum": 350,
     "maximum": 600,
@@ -347,6 +347,30 @@
       "flags": [
         "multi-polity-1800",
         "modern-boundary-proxy"
+      ]
+    },
+    {
+      "id": "iberia-gibraltar",
+      "name": "Gibraltar",
+      "zone": "British fortress and maritime nodes",
+      "status": "candidate-draft",
+      "concept_type": "fortress-node",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "fortress-node-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "GBR",
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "A compact fortress/port node is more useful than a full province. Preserve its strategic control of the Strait of Gibraltar.",
+      "historical_basis": "Article X of the Treaty of Utrecht (1713) ceded the city, castle, port, defences and fortresses to the British Crown. The Rock must be a distinct British fortress/port node at the campaign start; do not conflate the ceded town with the whole adjacent isthmus.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "gibraltar-uk-parliament",
+        "spain-1790-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
       ]
     },
     {
@@ -2052,6 +2076,191 @@
       ]
     },
     {
+      "id": "iberia-azores",
+      "name": "Azores",
+      "zone": "Portugal — Atlantic island theatres",
+      "status": "candidate-draft",
+      "concept_type": "island-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "island-chain-geometry-review-required",
+      "geometry_reference_admin0_a3": [
+        "PRT"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use a grouped island-chain region with optional island-level nodes only if the campaign extent and naval gameplay warrant them.",
+      "historical_basis": "The Azores form a distinct Portuguese Atlantic island group and naval route theatre.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-1790-map",
+        "portugal-historic-regions"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-madeira",
+      "name": "Madeira",
+      "zone": "Portugal — Atlantic island theatres",
+      "status": "candidate-draft",
+      "concept_type": "island-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "island-region-geometry-review-required",
+      "geometry_reference_admin0_a3": [
+        "PRT"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Preserve island-only movement and sea-lane links; do not attach by land adjacency.",
+      "historical_basis": "Madeira is a distinct Portuguese Atlantic island theatre, separate from the Azores and mainland Algarve/Estremadura.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-1790-map",
+        "portugal-historic-regions"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-portugal-alentejo",
+      "name": "Alentejo",
+      "zone": "Portugal — historic provinces",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "PRT"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Preserve Olivenza as Portuguese at the scenario start; mark the 1801 transfer as a later event, not initial ownership.",
+      "historical_basis": "A historic southern/central province and the main landward approach between Lisbon and the Spanish frontier. Olivenza remained Portuguese on 1 January 1800 and only passed to Spain after the 1801 War of the Oranges and Treaty of Badajoz.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "portugal-provinces-1762",
+        "olivenza-1801",
+        "olivenza-research"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-portugal-algarve",
+      "name": "Kingdom of Algarve",
+      "zone": "Portugal — historic provinces",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "PRT"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Keep the Algarve coast and Faro as a port node; do not treat it as a modern administrative district.",
+      "historical_basis": "The Algarve retained the historic style of a kingdom within the Portuguese monarchy and formed a geographically distinct southern coastal province.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "portugal-provinces-1762",
+        "portugal-historic-regions"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-portugal-beira",
+      "name": "Beira",
+      "zone": "Portugal — historic provinces",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "PRT"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Start with Beira as a macro identity but consider interior/coastal split if gameplay scale demands it; do not use modern Beira subdivisions as historical 1800 units.",
+      "historical_basis": "A large historic central province between northern Portugal, Estremadura and the Alentejo; its size may justify more than one gameplay region.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "portugal-provinces-1762",
+        "portugal-historic-regions"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-portugal-estremadura",
+      "name": "Estremadura / Lisbon and Tagus approaches",
+      "zone": "Portugal — historic provinces",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "PRT"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Retain Lisbon as a separate capital/fortress node. Include Olivenza only if supported by the 1800 Portuguese boundary, not the later Spanish transfer.",
+      "historical_basis": "The historic west-central province containing Lisbon, the kingdom's capital and major port/fortress; separate the Tagus estuary as a strategic naval crossing.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "portugal-provinces-1762",
+        "portugal-historic-regions"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-portugal-minho",
+      "name": "Minho / Entre-Douro-e-Minho",
+      "zone": "Portugal — historic provinces",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "PRT"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the 1762 provincial map and later official cartographic histories; do not rely on modern district boundaries.",
+      "historical_basis": "One of Portugal's long-standing northern provinces/comarcas, with the Atlantic approaches and Minho frontier.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "portugal-provinces-1762",
+        "portugal-historic-regions"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-portugal-tras-os-montes",
+      "name": "Trás-os-Montes",
+      "zone": "Portugal — historic provinces",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "PRT"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use eighteenth-century map geometry; retain the mountain corridor and passes.",
+      "historical_basis": "A historic north-eastern province/comarca separated from the coast by mountainous terrain; a distinct frontier approach to Galicia and León.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "portugal-provinces-1762",
+        "portugal-historic-regions"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
       "id": "prussia-brandenburg",
       "name": "Brandenburg",
       "zone": "Prussian core and partition lands",
@@ -2271,6 +2480,374 @@
       "source_refs": [
         "naples-1799",
         "cambridge-italy-1793-1830"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-andalusia-east",
+      "name": "Eastern Andalusia / Granada and Málaga",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Keep Malaga/Almeria coastal ports and Granada's inland mountain approaches legible.",
+      "historical_basis": "The Granada/Málaga region is a distinct southern Mediterranean corridor; the creation of maritime provinces around 1799 makes date-specific administrative checking important.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-18c-provincial-history",
+        "spain-1790-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-andalusia-west",
+      "name": "Western Andalusia / Seville and Cádiz",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Keep Cádiz and Seville as separate fortress/port nodes where practical; do not use modern Andalusian province boundaries as exact 1800 borders.",
+      "historical_basis": "The lower Guadalquivir, Seville and Cádiz form a strategic Atlantic/Mediterranean gateway. Maritime provinces were being created around 1799, so the exact administrative reference should be checked against the start date.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-18c-provincial-history",
+        "spain-1790-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-aragon",
+      "name": "Aragon",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the late-18th-century Kingdom of Aragon geography, not the modern autonomous-community boundary.",
+      "historical_basis": "The former Crown of Aragon's territorial identity and historical kingdom boundaries remained important geographic references, although the Nueva Planta reforms had abolished much of the old separate constitutional structure.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-bourbon-division-ign",
+        "spain-1790-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-asturias-cantabria",
+      "name": "Asturias and Cantabrian coast",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Check the 1799 Maritime Provinces reforms and do not silently use today's Asturias/Cantabria autonomous-community boundary.",
+      "historical_basis": "Asturias retained a distinct provincial identity in the late eighteenth century; Santander/Cantabria and the northern coast form a separate Bay of Biscay theatre.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-18c-provincial-history",
+        "spain-bourbon-division-ign"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-basque-provinces",
+      "name": "Basque provinces (Álava, Biscay and Gipuzkoa)",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Retain the three provincial territories or a combined region with separate local fueros metadata; verify each province boundary from late-eighteenth-century maps.",
+      "historical_basis": "The Basque provinces retained distinctive fueros and did not function like ordinary Castilian provincial intendancies. Their legal/fiscal distinctions should remain visible in historical metadata.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-bourbon-division-ign",
+        "spain-18c-provincial-history"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-castile-new",
+      "name": "New Castile / Madrid basin",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use late-18th-century maps and the 1804 Provinces/Intendancies map as a comparison; keep Madrid as a separate city/capital node if useful.",
+      "historical_basis": "The Castilian heartland and royal capital. The late eighteenth-century division used provincial intendancies and the 1804 near-date map shows Madrid and the surrounding New Castile/La Mancha system; this is a game-geography region, not a sovereign polity.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-18c-provincial-history",
+        "spain-1790-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-castile-old-leon",
+      "name": "Old Castile and León",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Reconstruct the late-18th-century provincial/intendency outlines; avoid assuming the post-1833 provincial boundaries.",
+      "historical_basis": "Historic Castilian northern plateau territories and the Kingdom of León/Old Castile identities remained useful geographic references. They are not identical to the modern autonomous communities or 1833 provinces.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-18c-provincial-history",
+        "spain-1790-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-catalonia",
+      "name": "Catalonia",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use late-eighteenth-century provincial/territorial maps; retain Barcelona as a major fortress/port node.",
+      "historical_basis": "A historic principality and Mediterranean campaign corridor; its old constitutional status had been transformed by the early-eighteenth-century Nueva Planta settlement, but the geographic identity remained important.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-bourbon-division-ign",
+        "spain-1790-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-extremadura",
+      "name": "Extremadura",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Group the historic province at campaign scale while preserving Badajoz as a major fortress/crossing on the Portuguese frontier.",
+      "historical_basis": "Extremadura remained one broad historic province but had two intendancy centres in Badajoz and Cáceres; avoid assuming one uniform administrative centre.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-18c-provincial-history",
+        "spain-1790-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-galicia",
+      "name": "Galicia",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the 1790 contemporary map and Tomás López provincial maps as geometry sources; retain the ports and Atlantic approaches.",
+      "historical_basis": "A long-standing north-western kingdom/province and Atlantic coastal theatre with a distinctive strategic coastline and mountain approach.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-18c-provincial-history",
+        "spain-1790-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-la-mancha",
+      "name": "La Mancha",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use late-18th-century intendancy boundaries; the 1833 province of Ciudad Real is not an adequate substitute.",
+      "historical_basis": "La Mancha was added as an intendancy in 1749 and is a useful geographic/strategic unit between Madrid, Andalusia and Valencia.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-18c-provincial-history",
+        "spain-1790-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-murcia",
+      "name": "Murcia and Cartagena",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the 1790 political map and late-18th-century intendancy information; preserve Cartagena as a port node.",
+      "historical_basis": "Murcia formed a distinct southern-eastern regional space with the important naval/fortress port of Cartagena.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-1790-map",
+        "spain-18c-provincial-history"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-navarre",
+      "name": "Kingdom of Navarre",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use a date-specific Kingdom of Navarre boundary. Political sovereignty remains with the Spanish Bourbon monarchy while provincial legal identity is distinct.",
+      "historical_basis": "Navarre retained its own historic kingdom and foral institutions within the Spanish monarchy; do not merge it silently into Castile or the Basque provinces.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-bourbon-division-ign",
+        "spain-18c-provincial-history"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-valencia",
+      "name": "Valencia",
+      "zone": "Spain — historic geographic regions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Keep the Valencian coastal plain and port corridor distinct from Aragon and Murcia.",
+      "historical_basis": "The former Kingdom of Valencia remained a major Mediterranean geographic identity, though its separate institutions had been curtailed by the Nueva Planta reforms.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-bourbon-division-ign",
+        "spain-1790-map"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-balearics",
+      "name": "Balearic Islands",
+      "zone": "Spain — island theatres",
+      "status": "candidate-draft",
+      "concept_type": "island-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "island-chain-geometry-and-control-review-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Consider Majorca, Minorca and Ibiza separately if the naval game scale supports it; otherwise group as an island-chain region with island-level control metadata.",
+      "historical_basis": "The Balearics form a distinct naval theatre. Minorca's earlier British occupation and restoration under the Treaty of Amiens occurred later, so confirm the specific island control situation for 1 January 1800 rather than treating the group as homogeneous.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-1790-map",
+        "spain-18c-provincial-history"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "iberia-canaries",
+      "name": "Canary Islands",
+      "zone": "Spain — island theatres",
+      "status": "candidate-draft",
+      "concept_type": "island-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "island-chain-geometry-review-required",
+      "geometry_reference_admin0_a3": [
+        "ESP"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use a separate island-chain region with an Atlantic route link; review whether the game's northern African map extent includes all necessary islands.",
+      "historical_basis": "A distinct Atlantic island group and important maritime approach; it had a provincial identity in the late eighteenth century but no ordinary peninsular intendancy structure.",
+      "design_note": "Draft identity only. Confirm exact late-18th-century boundaries and date-valid authority/controller metadata before production implementation.",
+      "source_refs": [
+        "spain-18c-provincial-history",
+        "spain-1790-map"
       ],
       "flags": [
         "historical-control-research-required"
@@ -2535,6 +3112,54 @@
       "publisher": "Joachim Whaley, Oxford Academic",
       "url": "https://academic.oup.com/book/5448/chapter-abstract/148368052",
       "use": "Scholarly account of the Peace of Lunéville (1801), after which the German territories west of the Rhine were annexed by France; helps keep formal legal annexation distinct from earlier occupation."
+    },
+    "spain-18c-provincial-history": {
+      "title": "Geovisualization of historical cartography: the provinces of Spain (18th-century territorial organisation)",
+      "publisher": "Journal of Maps / Taylor & Francis",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/19475683.2026.2617189",
+      "use": "Research on late eighteenth-century Spain's traditional province/intendency structure: 29 provinces or intendencies, with additional distinctions for Asturias, La Mancha, the Basque provinces and Navarre; notes reforms beginning in 1799."
+    },
+    "spain-1790-map": {
+      "title": "A new map of the kingdoms of Spain and Portugal with their principal divisions (1790)",
+      "publisher": "William Faden, David Rumsey Historical Map Collection",
+      "url": "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~346003~90113493",
+      "use": "Contemporary 1790 map of Spain and Portugal showing political boundaries, cities, roads, topography, rivers, coastlines and islands; a close date-specific reference for the Iberian game-geography framework."
+    },
+    "spain-bourbon-division-ign": {
+      "title": "The administration of the territory in Spain and America — Bourbon administrative and territorial organisation",
+      "publisher": "Instituto Geográfico Nacional (IGN), Spain",
+      "url": "https://www.ign.es/web/resources/docs/IGNCnig/ANE/Capitulos/06_Historicaloverview_2024.pdf",
+      "use": "IGN describes the Bourbon centralising reforms, 32 peninsular provinces, and the continued separate provincial status of the Crown of Aragon, Navarre and Basque provinces under their distinct fueros."
+    },
+    "portugal-provinces-1762": {
+      "title": "Mappas das provincias de Portugal (1762–1763)",
+      "publisher": "Biblioteca Digital Luso-Brasileira / Biblioteca Nacional do Brasil",
+      "url": "https://bdlb.bn.gov.br/acervo/handle/20.500.12156.3/7148",
+      "use": "Contemporary printed maps of the six historic Portuguese provinces: Entre Douro e Minho, Trás-os-Montes, Beira, Estremadura, Alentejo and Reino do Algarve; useful near-date geographic reference."
+    },
+    "portugal-historic-regions": {
+      "title": "Mapas das regiões de Portugal",
+      "publisher": "Centro de Informação Geoespacial do Exército / Instituto Geográfico do Exército, Portugal",
+      "url": "https://www.igeoe.pt/downloads/Mapas_das_Regioes_Portugal_t.pdf",
+      "use": "Portuguese official mapping history traces the old regional groupings and comarcas, explaining that these were long-standing geographic units before later administrative reforms."
+    },
+    "olivenza-1801": {
+      "title": "Historia de Olivenza — Soberanía española",
+      "publisher": "Diputación de Badajoz",
+      "url": "https://www.dip-badajoz.es/municipios/municipio_dinamico/historia/index_historia.php?archivo=0.html&codigo=108&correo=olivenza",
+      "use": "Records that Olivenza was conquered by Spain on 10 May 1801 and formally annexed by the Treaty of Badajoz on 6 June 1801; it therefore remained Portuguese on 1 January 1800."
+    },
+    "olivenza-research": {
+      "title": "Border disputes in southern Portugal and Spain in the nineteenth and twentieth centuries",
+      "publisher": "Finisterra / SciELO Portugal",
+      "url": "https://scielo.pt/scielo.php?pid=S0430-50272022000200007&script=sci_arttext",
+      "use": "Scholarly treatment of Olivenza's 1801 conquest and the Treaty of Badajoz Article III, confirming the date of transfer from Portugal to Spain."
+    },
+    "gibraltar-uk-parliament": {
+      "title": "Gibraltar: historical summary and Treaty of Utrecht",
+      "publisher": "UK Parliament, House of Commons Foreign Affairs Committee",
+      "url": "https://publications.parliament.uk/pa/cm199899/cmselect/cmfaff/366/36604.htm",
+      "use": "Summarises British acquisition of Gibraltar in 1704 and sovereignty under Article X of the 1713 Treaty of Utrecht."
     }
   },
   "open_decisions": [
@@ -2565,12 +3190,13 @@
     }
   ],
   "catalogue_summary": {
-    "candidate_region_count": 100,
-    "documented_source_count": 43,
+    "candidate_region_count": 125,
+    "documented_source_count": 51,
     "researched_tranches": [
       "Central Europe, Habsburg composite lands, Prussian partition lands, Batavian Republic",
       "Italian peninsula, selected eastern Adriatic and Ionian theatres",
-      "Metropolitan France strategic groupings, the nine French annexed Low Countries departments and four left-bank Rhineland departments"
+      "Metropolitan France strategic groupings, the nine French annexed Low Countries departments and four left-bank Rhineland departments",
+      "Iberian strategic regions: late-18th-century Spanish provinces/intendancies, Portuguese historic provinces, Atlantic/Balearic islands and Gibraltar"
     ],
     "geometry_catalogue_approved": false,
     "political_control_assignments_approved": false
