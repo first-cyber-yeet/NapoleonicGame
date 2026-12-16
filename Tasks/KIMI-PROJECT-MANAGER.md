@@ -120,6 +120,18 @@ Du darfst nicht:
 - Godot-Projekt: `NapoleonicConquest.csproj`, Godot 4.8 .NET, .NET 10.
 - Ein Windows-x64-Exportprofil und Inno-Setup-Skript wurden angelegt. Der Build-Workflow muss vollständig durchlaufen und ein installierbares Artefakt liefern, bevor PACK-002 als fertig markiert wird.
 
+## 5.1 Aktueller Installerstatus — 16. Dezember 2026
+
+Ein erster Windows-Installer ist erfolgreich erzeugt und als GitHub-Actions-Artefakt hochgeladen:
+
+- Erfolgreicher Build: [Workflow-Lauf 49905117993](https://github.com/first-cyber-yeet/NapoleonicGame/actions/runs/49905117993).
+- Artefakt: `NapoleonicConquest-Windows-Installer` (ZIP-Größe rund 54.6 MB).
+- Enthaltene Setup-Datei: `NapoleonicConquest-Setup-0.1.0-alpha.3.exe` (55,105,884 Bytes).
+- Der Lauf hat GIS-Import/Validierung, .NET Build/Tests, Godot Managed-Build, Windows x64 Export, Headless-Starttest, Inno-Setup-Kompilierung und Artifact-Upload erfolgreich abgeschlossen.
+- Ein zusätzlicher Installations-Smoke-Test wurde danach in den Windows-Workflow aufgenommen: stille Installation in einen temporären Pfad, Start der installierten EXE und stille Deinstallation. Der erste Lauf mit diesem zusätzlichen Test ist unter [Workflow-Lauf 49906632226](https://github.com/first-cyber-yeet/NapoleonicGame/actions/runs/49906632226) zu prüfen.
+
+Der vorhandene Installer ist ein früher Entwicklungsbuild mit Hauptmenü und Karten-QA-Ansicht. Er ist noch keine vollständige Kampagne.
+
 ## 6. Priorisierte Arbeitsreihenfolge
 
 ### P0 — Windows-Installer fertigstellen
