@@ -1,8 +1,5 @@
 namespace Napoleonic.Domain;
 
-/// <summary>A political faction as it exists in the campaign's chosen start date.</summary>
-public sealed record Faction(string Id, string Name, string ColorHex);
-
 /// <summary>
 /// A playable modern-inspired region. Geometry is deliberately stored separately so map
 /// data can be replaced without changing campaign rules.
@@ -180,15 +177,6 @@ public sealed class CampaignState
                     throw new ArgumentException($"Adjacency must be symmetric: '{region.Id}' and '{neighbourId}'.");
             }
         }
-        if (_factions.Values.Any(f => string.IsNullOrWhiteSpace(f.ColorHex) ||
-            !GodotColorValidator.IsHexColor(f.ColorHex)))
-            throw new ArgumentException("Faction colours must be #RRGGBB hex values.");
     }
 }
 
-/// <summary>Small engine-independent colour validation helper.</summary>
-internal static class GodotColorValidator
-{
-    public static bool IsHexColor(string value) =>
-        value.Length == 7 && value[0] == '#' && value[1..].All(Uri.IsHexDigit);
-}
