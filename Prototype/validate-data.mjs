@@ -23,4 +23,9 @@ for (const region of regions) {
 }
 assert.equal(Object.keys(scenario.owners).length, regions.length, "every map region must have exactly one initial owner");
 assert.equal(Object.keys(scenario.garrisons).length, regions.length, "every map region must have a starting garrison");
+const portableMap = JSON.parse(readFileSync(new URL("../Data/Maps/europe-north-africa-near-east.json", import.meta.url), "utf8"));
+const portableScenario = JSON.parse(readFileSync(new URL("../Data/Scenarios/1800-01-01.json", import.meta.url), "utf8"));
+assert.equal(portableMap.regions.length, regions.length, "portable map JSON must match browser map data");
+assert.equal(portableScenario.factions.length, scenario.factions.length, "portable scenario JSON must match browser faction data");
+assert.equal(Object.keys(portableScenario.owners).length, portableMap.regions.length);
 console.log(`Validated ${regions.length} regions and ${scenario.factions.length} factions for ${scenario.date}.`);
