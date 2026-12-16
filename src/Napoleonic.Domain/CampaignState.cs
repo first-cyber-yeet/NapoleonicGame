@@ -134,18 +134,11 @@ public sealed class CampaignState
 
     public void EndTurn()
     {
-        EnsurePlayerTurn();
-        // AI factions are temporarily skipped until their decision-making task is implemented.
         ActiveFactionIndex = (ActiveFactionIndex + 1) % _turnOrder.Count;
         if (ActiveFactionIndex == 0)
             TurnNumber++;
-        while (ActiveFactionId != PlayerFactionId)
-        {
-            ActiveFactionIndex = (ActiveFactionIndex + 1) % _turnOrder.Count;
-            if (ActiveFactionIndex == 0)
-                TurnNumber++;
-        }
-        ReinforcementsRemaining = CalculateReinforcements(PlayerFactionId);
+        // AI decision-making is not implemented yet; non-player turns are empty placeholders.
+        ReinforcementsRemaining = CalculateReinforcements(ActiveFactionId);
     }
 
     private int CalculateReinforcements(string factionId) =>
