@@ -1,0 +1,200 @@
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths:
+      - "project.godot"
+      - "export_presets.cfg"
+      - "global.json"
+      - "NapoleonicConquest.csproj"
+      - "NapoleonicConquest.sln"
+      - "src/Napoleonic.Godot/**"
+      - "src/Napoleonic.Domain/**"
+      - "Assets/**"
+      - "Data/Maps/**"
+      - "Tools/GeoImport/**"
+      - "Installer/**"
+      - "Documentation/WindowsBuildAndInstaller.md"
+      - ".github/workflows/build-windows-installer.yml"
+
+permissions:
+  contents: write
+
+env:
+  GODOT_RELEASE_TAG: "4.8-stable"
+  GODOT_EDITOR_ZIP: "Godot_v4.8-stable_mono_win64.zip"
+  GODOT_TEMPLATES: "Godot_v4.8-stable_mono_export_templates.tpz"
+
+jobs:
+  build-installer:
+    name: Export and package Windows x86_64
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install GIS dependencies
+        shell: pwsh
+        run: python -m pip install --disable-pip-version-check -r Tools/GeoImport/requirements.txt
+
+      - name: Rebuild and validate campaign map resources
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          python Tools/GeoImport/import_natural_earth.py
+          if ($LASTEXITCODE -ne 0) { throw "Natural Earth import failed." }
+          python Tools/GeoImport/validate_polygon_map.py
+          if ($LASTEXITCODE -ne 0) { throw "Polygon geometry validation failed." }
+          python Tools/GeoImport/audit_game_regions.py
+          if ($LASTEXITCODE -ne 0) { throw "Strategic region audit failed." }
+          python Tools/GeoImport/simplify_for_godot.py
+          if ($LASTEXITCODE -ne 0) { throw "Godot display-map generation failed." }
+          New-Item -ItemType Directory -Force Data/Maps | Out-Null
+          Copy-Item build/godot-regions.geojson Data/Maps/godot-regions.geojson -Force
+          if (!(Test-Path Data/Maps/godot-regions.geojson)) { throw "Godot map resource was not staged." }
+
+      - name: Cache Godot 4.8 .NET editor and export templates
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/godot-downloads
+          key: godot-${{ env.GODOT_RELEASE_TAG }}-mono-win64-export-templates-v1
+
+      - name: Download official Godot 4.8 .NET editor and templates
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $downloads = Join-Path $env:RUNNER_TEMP "godot-downloads"
+          New-Item -ItemType Directory -Force $downloads | Out-Null
+
+          $editorZip = Join-Path $downloads $env:GODOT_EDITOR_ZIP
+          if (!(Test-Path $editorZip)) {
+            $editorUrl = "https://github.com/godotengine/godot-builds/releases/download/$env:GODOT_RELEASE_TAG/$env:GODOT_EDITOR_ZIP"
+            Invoke-WebRequest -Uri $editorUrl -OutFile $editorZip
+          }
+
+          $templatesArchive = Join-Path $downloads $env:GODOT_TEMPLATES
+          if (!(Test-Path $templatesArchive)) {
+            $templatesUrl = "https://github.com/godotengine/godot-builds/releases/download/$env:GODOT_RELEASE_TAG/$env:GODOT_TEMPLATES"
+            Invoke-WebRequest -Uri $templatesUrl -OutFile $templatesArchive
+          }
+
+          $editorDir = Join-Path $downloads "editor"
+          New-Item -ItemType Directory -Force $editorDir | Out-Null
+          Expand-Archive -Path $editorZip -DestinationPath $editorDir -Force
+          $godotExe = Get-ChildItem -Path $editorDir -Filter "Godot_v4.8-stable_mono_win64.exe" -Recurse | Select-Object -First 1
+          if (!$godotExe) { throw "Godot 4.8 .NET Windows editor executable was not found in the official archive." }
+          "GODOT_EXE=$($godotExe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+          $tpzAsZip = Join-Path $downloads "GodotTemplates.zip"
+          Copy-Item $templatesArchive $tpzAsZip -Force
+          $templatesUnpack = Join-Path $downloads "templates-unpacked"
+          New-Item -ItemType Directory -Force $templatesUnpack | Out-Null
+          Expand-Archive -Path $tpzAsZip -DestinationPath $templatesUnpack -Force
+          $templatesRoot = Join-Path $templatesUnpack "templates"
+          if (!(Test-Path $templatesRoot)) { throw "Godot .NET export template archive has no templates directory." }
+
+          $installTemplates = Join-Path $env:APPDATA "Godot\export_templates\4.8.stable.mono"
+          New-Item -ItemType Directory -Force $installTemplates | Out-Null
+          Copy-Item (Join-Path $templatesRoot "*") $installTemplates -Recurse -Force
+
+          & $godotExe.FullName --version
+          if ($LASTEXITCODE -ne 0) { throw "Godot editor failed its version check." }
+
+      - name: Restore, build and test .NET solution
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          dotnet restore NapoleonicConquest.sln
+          if ($LASTEXITCODE -ne 0) { throw "dotnet restore failed." }
+          dotnet build NapoleonicConquest.sln --configuration Release --no-restore
+          if ($LASTEXITCODE -ne 0) { throw "dotnet build failed." }
+          dotnet test NapoleonicConquest.sln --configuration Release --no-build
+          if ($LASTEXITCODE -ne 0) { throw "dotnet test failed." }
+
+      - name: Import Godot resources and build managed scripts
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          & $env:GODOT_EXE --headless --editor --path $PWD --import --quit
+          if ($LASTEXITCODE -ne 0) { throw "Godot headless resource import failed." }
+          & $env:GODOT_EXE --headless --editor --path $PWD --build-solutions --quit
+          if ($LASTEXITCODE -ne 0) { throw "Godot managed solution build failed." }
+
+      - name: Export Windows x86_64 game
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force build/windows | Out-Null
+          & $env:GODOT_EXE --headless --path $PWD --export-release "Windows Desktop" "build/windows/NapoleonicConquest.exe"
+          if ($LASTEXITCODE -ne 0) { throw "Godot Windows export failed." }
+          if (!(Test-Path "build/windows/NapoleonicConquest.exe")) { throw "Exported Windows executable is missing." }
+          Get-ChildItem build/windows -Force | Format-Table Name,Length
+
+      - name: Add Godot third-party copyright notice
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          Invoke-WebRequest -Uri "https://raw.githubusercontent.com/godotengine/godot/4.8-stable/COPYRIGHT.txt" -OutFile "build/windows/Godot-COPYRIGHT.txt"
+          if (!(Test-Path "build/windows/Godot-COPYRIGHT.txt")) { throw "Godot copyright notice was not downloaded." }
+
+      - name: Smoke-test exported game headlessly
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $gameExe = (Resolve-Path "build/windows/NapoleonicConquest.exe").Path
+          $process = Start-Process -FilePath $gameExe -ArgumentList @("--headless", "--quit-after", "5") -PassThru -Wait -WindowStyle Hidden
+          if ($process.ExitCode -ne 0) { throw "Exported game smoke test failed with exit code $($process.ExitCode)." }
+
+      - name: Install Inno Setup 6
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Build per-user installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          if ($env:GITHUB_REF -like "refs/tags/v*") {
+            $appVersion = $env:GITHUB_REF_NAME.Substring(1)
+          } else {
+            $appVersion = "0.1.0-alpha.$env:GITHUB_RUN_NUMBER"
+          }
+          "APP_VERSION=$appVersion" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+          $programFilesX86 = ${env:ProgramFiles(x86)}
+          $iscc = Join-Path $programFilesX86 "Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { throw "Inno Setup compiler not found: $iscc" }
+          & $iscc "/DAppVersion=$appVersion" "Installer/NapoleonicConquest.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed." }
+          $installer = Get-ChildItem build/installer -Filter "NapoleonicConquest-Setup-*.exe" | Select-Object -First 1
+          if (!$installer) { throw "Installer executable was not created." }
+          Get-FileHash $installer.FullName -Algorithm SHA256 | Format-List
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NapoleonicConquest-Windows-Installer
+          path: build/installer/NapoleonicConquest-Setup-*.exe
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach installer to versioned GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/installer/NapoleonicConquest-Setup-*.exe
+          generate_release_notes: true
