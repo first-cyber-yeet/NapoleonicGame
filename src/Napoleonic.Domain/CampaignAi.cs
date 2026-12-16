@@ -59,7 +59,7 @@ public sealed class CampaignAi
             _ => 0.0
         };
 
-        return state.RegionIds
+        var best = state.RegionIds
             .Where(id => state.GetOwner(id) == factionId && state.GetBattalions(id) >= 3)
             .SelectMany(sourceId => state.GetRegion(sourceId).NeighbourIds
                 .Where(targetId => state.GetOwner(targetId) != factionId)
@@ -84,7 +84,8 @@ public sealed class CampaignAi
             .Where(x => x.Score >= aggression)
             .OrderByDescending(x => x.Score)
             .ThenBy(x => x.TargetId, StringComparer.Ordinal)
-            .Select(x => ((string SourceId, string TargetId)?)(x.SourceId, x.TargetId))
             .FirstOrDefault();
+
+        return best is null ? null : (best.SourceId, best.TargetId);
     }
 }
