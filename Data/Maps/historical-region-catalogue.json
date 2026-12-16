@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "catalogue_version": "0.1.0",
+  "catalogue_version": "0.2.0",
   "as_of_date": "1800-01-01",
   "status": "draft-historical-framework; not a production geometry catalogue",
-  "scope": "First researched tranche: Central Europe, the Habsburg composite monarchy, Prussian partition lands and the Batavian Republic.",
+  "scope": "Researched concept framework: Central Europe, Habsburg and Prussian lands, Batavian Republic, Italian peninsula and selected eastern Adriatic/Ionian theatres.",
   "target_playable_region_count": {
     "minimum": 350,
     "maximum": 600,
@@ -76,6 +76,198 @@
     }
   ],
   "regions": [
+    {
+      "id": "batavian-amstel",
+      "name": "Department of the Amstel",
+      "zone": "Batavian Republic (1798 constitutional departments)",
+      "status": "candidate-draft",
+      "concept_type": "administrative-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "NLD",
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
+      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Amsterdam. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
+      "design_note": "",
+      "source_refs": [
+        "batavian-constitution-1798",
+        "batavian-history"
+      ],
+      "flags": [
+        "departmental-boundary-is-1798-not-old-province"
+      ]
+    },
+    {
+      "id": "batavian-delft",
+      "name": "Department of the Delf",
+      "zone": "Batavian Republic (1798 constitutional departments)",
+      "status": "candidate-draft",
+      "concept_type": "administrative-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "NLD",
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
+      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Delft. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
+      "design_note": "",
+      "source_refs": [
+        "batavian-constitution-1798",
+        "batavian-history"
+      ],
+      "flags": [
+        "departmental-boundary-is-1798-not-old-province"
+      ]
+    },
+    {
+      "id": "batavian-dommel",
+      "name": "Department of the Dommel",
+      "zone": "Batavian Republic (1798 constitutional departments)",
+      "status": "candidate-draft",
+      "concept_type": "administrative-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "NLD",
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
+      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: 's-Hertogenbosch. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
+      "design_note": "",
+      "source_refs": [
+        "batavian-constitution-1798",
+        "batavian-history"
+      ],
+      "flags": [
+        "departmental-boundary-is-1798-not-old-province"
+      ]
+    },
+    {
+      "id": "batavian-eems",
+      "name": "Department of the Eems",
+      "zone": "Batavian Republic (1798 constitutional departments)",
+      "status": "candidate-draft",
+      "concept_type": "administrative-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "NLD",
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
+      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Leeuwarden. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
+      "design_note": "",
+      "source_refs": [
+        "batavian-constitution-1798",
+        "batavian-history"
+      ],
+      "flags": [
+        "departmental-boundary-is-1798-not-old-province"
+      ]
+    },
+    {
+      "id": "batavian-old-ijssel",
+      "name": "Department of the Oude IJssel",
+      "zone": "Batavian Republic (1798 constitutional departments)",
+      "status": "candidate-draft",
+      "concept_type": "administrative-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "NLD",
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
+      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Zwolle. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
+      "design_note": "",
+      "source_refs": [
+        "batavian-constitution-1798",
+        "batavian-history"
+      ],
+      "flags": [
+        "departmental-boundary-is-1798-not-old-province"
+      ]
+    },
+    {
+      "id": "batavian-rhine",
+      "name": "Department of the Rhine",
+      "zone": "Batavian Republic (1798 constitutional departments)",
+      "status": "candidate-draft",
+      "concept_type": "administrative-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "NLD",
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
+      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Arnhem. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
+      "design_note": "",
+      "source_refs": [
+        "batavian-constitution-1798",
+        "batavian-history"
+      ],
+      "flags": [
+        "departmental-boundary-is-1798-not-old-province"
+      ]
+    },
+    {
+      "id": "batavian-scheldt-meuse",
+      "name": "Department of the Schelde en Maas",
+      "zone": "Batavian Republic (1798 constitutional departments)",
+      "status": "candidate-draft",
+      "concept_type": "administrative-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "NLD",
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
+      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Middelburg. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
+      "design_note": "",
+      "source_refs": [
+        "batavian-constitution-1798",
+        "batavian-history"
+      ],
+      "flags": [
+        "departmental-boundary-is-1798-not-old-province"
+      ]
+    },
+    {
+      "id": "batavian-texel",
+      "name": "Department of Texel",
+      "zone": "Batavian Republic (1798 constitutional departments)",
+      "status": "candidate-draft",
+      "concept_type": "administrative-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-map-georeferencing-required",
+      "geometry_reference_admin0_a3": [
+        "NLD",
+        "BEL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
+      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Alkmaar. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
+      "design_note": "",
+      "source_refs": [
+        "batavian-constitution-1798",
+        "batavian-history"
+      ],
+      "flags": [
+        "departmental-boundary-is-1798-not-old-province"
+      ]
+    },
     {
       "id": "bavaria-altbayern",
       "name": "Altbayern",
@@ -158,225 +350,289 @@
       ]
     },
     {
-      "id": "prussia-brandenburg",
-      "name": "Brandenburg",
-      "zone": "Prussian core and partition lands",
+      "id": "italy-lucca",
+      "name": "Republic of Lucca / Austrian regency",
+      "zone": "Central Italy",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
       "geometry_status": "historical-overlay-required",
       "geometry_reference_admin0_a3": [
-        "DEU"
+        "ITA"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-3487"
-      ],
-      "geometry_method": "Use Natural Earth DEU source geography as a coarse anchor only; reconstruct the 1800 Brandenburg boundary and exclaves from dated historical boundaries.",
-      "historical_basis": "The Hohenzollern Margraviate/Electorate of Brandenburg formed the dynastic core. Brandenburg-Prussia was an aggregate of distinct and often disconnected territories; Prussia outside the Empire must be distinguished from Brandenburg inside it.",
-      "design_note": "",
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Keep as a separate small strategic/city-state territory or fortress node. Do not merge automatically into Tuscany.",
+      "historical_basis": "On 1 January 1800 Lucca was under an Austrian regency (18 July 1799–8 July 1800), following the collapse of the French-backed democratic republic. The ancient republican institutions had been restored; this was not yet the 1802 constitutional republic.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
       "source_refs": [
-        "ghdi-prussia-growth",
-        "fenske-germany-18c"
+        "lucca-sias-archives",
+        "lucca-government-period"
+      ],
+      "flags": [
+        "historical-control-research-required"
       ]
     },
     {
-      "id": "prussia-pomerania",
-      "name": "Pomerania (Prussian and Swedish portions)",
-      "zone": "Prussian core and partition lands",
+      "id": "italy-papal-lazio",
+      "name": "Rome and the Papal core",
+      "zone": "Central Italy",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
       "geometry_status": "historical-overlay-required",
       "geometry_reference_admin0_a3": [
-        "DEU",
-        "POL"
+        "ITA"
       ],
       "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Historical border overlay required across modern Mecklenburg-Western Pomerania and Polish West Pomeranian areas; split Swedish-Prussian control if region scale requires.",
-      "historical_basis": "Pomerania was historically divided; parts were held by Prussia and Swedish Pomerania remained a separate possession. Do not merge all Pomeranian geography into Prussia without resolving the western portion and date-specific control.",
-      "design_note": "",
+      "geometry_method": "Rome should be a distinct city/fortress node; do not assign a settled papal owner without date-specific evidence for the 1 January 1800 situation.",
+      "historical_basis": "The Roman Republic had been declared after the French invasion in 1798; papal authority was displaced and the Pope died in captivity in 1799. At the start of 1800 the restoration process and vacant papal throne make this a transitional political area.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
       "source_refs": [
-        "ghdi-prussia-growth"
+        "papal-states-oxford",
+        "italy-1799-atlas"
+      ],
+      "flags": [
+        "historical-control-research-required"
       ]
     },
     {
-      "id": "prussia-silesia",
-      "name": "Silesia",
-      "zone": "Prussian core and partition lands",
+      "id": "italy-papal-marche",
+      "name": "Marche / Papal Adriatic provinces",
+      "zone": "Central Italy",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
       "geometry_status": "historical-overlay-required",
       "geometry_reference_admin0_a3": [
-        "DEU",
-        "POL",
-        "CZE"
+        "ITA"
       ],
       "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Overlay the historic Prussian province and residual Austrian Silesia; do not use current Lower Silesian/Opole/Silesian voivodeships as exact borders.",
-      "historical_basis": "Most of Silesia was annexed by Prussia after the Silesian Wars; small residual Habsburg Silesian territory persisted. The regional border is not identical to present-day Polish voivodeships or German state borders.",
-      "design_note": "",
+      "geometry_method": "Use historic papal provincial geography; preserve Ancona as an Adriatic port/fortress node if gameplay warrants.",
+      "historical_basis": "The Marche formed part of the Papal States, but the Roman Republic and military occupations disrupted the previous territorial arrangement during 1798–1799.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
       "source_refs": [
-        "ghdi-prussia-growth",
-        "ghdi-habsburg-1780"
+        "papal-states-oxford",
+        "italy-1799-atlas"
+      ],
+      "flags": [
+        "historical-control-research-required"
       ]
     },
     {
-      "id": "prussia-east-prussia",
-      "name": "East Prussia",
-      "zone": "Prussian core and partition lands",
+      "id": "italy-papal-romagna",
+      "name": "Papal Legations / Romagna",
+      "zone": "Central Italy",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
       "geometry_status": "historical-overlay-required",
       "geometry_reference_admin0_a3": [
-        "POL",
-        "RUS"
+        "ITA"
       ],
       "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Reconstruct historical East Prussia, including its 1800 frontier and exclaves; modern Kaliningrad and Warmian-Masurian features are anchors only.",
-      "historical_basis": "The Duchy/Kingdom of Prussia lay outside the Holy Roman Empire; keep East Prussia distinct from Brandenburg and West Prussia.",
-      "design_note": "",
+      "geometry_method": "Reconstruct the Legations of Bologna, Ferrara and Romagna as date-appropriate; do not infer owner from modern Emilia-Romagna.",
+      "historical_basis": "Romagna was part of the pre-revolutionary Papal States but its late-1790s occupation and restoration status was complicated by the French and coalition campaigns. It should be a separate strategic corridor along the Po and Adriatic approaches.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
       "source_refs": [
-        "ghdi-prussia-growth",
-        "fenske-germany-18c"
+        "papal-states-oxford",
+        "italy-1799-atlas"
+      ],
+      "flags": [
+        "historical-control-research-required"
       ]
     },
     {
-      "id": "prussia-west-prussia",
-      "name": "West Prussia / Royal Prussia",
-      "zone": "Prussian core and partition lands",
+      "id": "italy-papal-umbria",
+      "name": "Umbria / Papal interior",
+      "zone": "Central Italy",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
       "geometry_status": "historical-overlay-required",
       "geometry_reference_admin0_a3": [
-        "POL"
+        "ITA"
       ],
       "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use the 1772 and 1793 partition lines. Exclude city-node status for Gdańsk and Toruń until their 1793 incorporation is represented.",
-      "historical_basis": "Prussia acquired most of Royal Prussia in the First Partition in 1772, while Gdańsk and Toruń remained outside Prussian possession until the Second Partition.",
-      "design_note": "",
+      "geometry_method": "Do not infer a single control state from the broad Papal States label; keep Rome and the principal inland routes identifiable.",
+      "historical_basis": "The Papal States were invaded and reorganised during the French Revolutionary Wars. Umbria is a geographic umbrella, but the exact 1800 control/status needs a dated post-1799 restoration source.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
       "source_refs": [
-        "ghdi-prussia-growth",
-        "ghdi-polish-partitions"
+        "papal-states-oxford",
+        "italy-1799-atlas"
+      ],
+      "flags": [
+        "historical-control-research-required"
       ]
     },
     {
-      "id": "prussia-south-prussia",
-      "name": "South Prussia",
-      "zone": "Prussian core and partition lands",
+      "id": "italy-piombino",
+      "name": "Principality of Piombino",
+      "zone": "Central Italy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "microstate-coastal-node-review-required",
+      "geometry_reference_admin0_a3": [
+        "ITA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Consider a coastal fortress/port node. Confirm exact 1800 authority/control before assigning ownership.",
+      "historical_basis": "A separate principality on the Tuscan coast identified on the 1798–1799 political map; it is not automatically equivalent to the Grand Duchy of Tuscany. Later Napoleonic arrangements changed its status.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
+      "source_refs": [
+        "italy-1799-atlas",
+        "cambridge-italy-1793-1830"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "italy-san-marino",
+      "name": "Republic of San Marino",
+      "zone": "Central Italy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "microstate-city-node-review-required",
+      "geometry_reference_admin0_a3": [
+        "SMR"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "A city-state node may be preferable to a very small polygon. Verify legal continuity and period-specific borders before production.",
+      "historical_basis": "A small independent republic embedded in the wider Papal/central Italian geographic space; its sovereignty and small physical extent call for a deliberate city-state/fortress treatment.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
+      "source_refs": [
+        "italy-1799-atlas"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "italy-tuscany",
+      "name": "Grand Duchy of Tuscany",
+      "zone": "Central Italy",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
       "geometry_status": "historical-overlay-required",
       "geometry_reference_admin0_a3": [
-        "POL"
+        "ITA"
       ],
       "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Historic partition polygon overlay; modern Greater Poland, Łódź, Kuyavian-Pomeranian and Masovian regions are not exact substitutes.",
-      "historical_basis": "Territory acquired by Prussia in the Second Partition of 1793, including Greater Poland areas and the newly incorporated Gdańsk/Toruń; use a dated partition overlay.",
-      "design_note": "",
+      "geometry_method": "Use historic Grand Duchy boundary; keep Florence, Pisa, Siena and coastal access within an appropriately strategic structure.",
+      "historical_basis": "The House of Habsburg-Lorraine's Grand Duchy survived the revolutionary interlude; Ferdinand III left in 1799 and a provisional government for him was maintained through 15 October 1800. The Kingdom of Etruria was not established until 1801.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
       "source_refs": [
-        "ghdi-polish-partitions",
-        "ghdi-prussia-growth"
+        "tuscany-icar",
+        "cambridge-italy-1793-1830"
+      ],
+      "flags": [
+        "historical-control-research-required"
       ]
     },
     {
-      "id": "prussia-new-east-prussia",
-      "name": "New East Prussia",
-      "zone": "Prussian core and partition lands",
+      "id": "balkans-montenegro",
+      "name": "Montenegro / Cetinje prince-bishopric",
+      "zone": "Eastern Adriatic and Balkans",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
       "geometry_status": "historical-overlay-required",
       "geometry_reference_admin0_a3": [
-        "POL",
-        "LTU"
+        "MNE"
       ],
       "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Trace the 1795 partition boundary from a historical atlas; keep separate from the older East Prussia province.",
-      "historical_basis": "Territory incorporated by Prussia after the Third Partition in 1795. Its historic extent does not equal a single present-day Polish or Belarusian first-order unit.",
-      "design_note": "",
+      "geometry_method": "Keep Old Montenegro/Cetinje and the Brda highlands' integration in 1796 in view; record the local political structure and external recognition separately.",
+      "historical_basis": "Montenegro's prince-bishop institution under the Petrović-Njegoš dynasty exercised substantial de facto internal self-rule while remaining in a complicated relationship with Ottoman claims and external power. It is not an ordinary, uniformly administered Ottoman province.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
       "source_refs": [
-        "ghdi-prussia-growth",
-        "ghdi-polish-partitions"
+        "montenegro-petrovic"
+      ],
+      "flags": [
+        "historical-control-research-required"
       ]
     },
     {
-      "id": "prussia-new-silesia",
-      "name": "New Silesia",
-      "zone": "Prussian core and partition lands",
+      "id": "balkans-ragusa",
+      "name": "Republic of Ragusa / Dubrovnik",
+      "zone": "Eastern Adriatic and Balkans",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-overlay-required",
+      "geometry_status": "historical-overlay-and-status-verification-required",
       "geometry_reference_admin0_a3": [
-        "POL"
+        "HRV"
       ],
       "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Historical overlay required; source geography should use modern southern Poland only as a spatial anchor.",
-      "historical_basis": "A separate Prussian acquisition from the Third Partition in 1795; do not silently fold it into the pre-existing Silesian province.",
-      "design_note": "",
+      "geometry_method": "Keep Dubrovnik as a small port/fortress node; do not merge it into Dalmatia/Austria based on modern geography.",
+      "historical_basis": "Ragusa remained a distinct republic in the late eighteenth century within a complex Ottoman tribute/suzerainty environment. Verify the exact degree of Ottoman suzerainty and neutrality at the chosen date before recording the legal/control type.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
       "source_refs": [
-        "ghdi-prussia-growth",
-        "ghdi-polish-partitions"
+        "italy-1799-atlas"
+      ],
+      "flags": [
+        "historical-control-research-required"
       ]
     },
     {
-      "id": "prussia-danzig",
-      "name": "Gdańsk / Danzig",
-      "zone": "Prussian core and partition lands",
+      "id": "ionian-septinsular",
+      "name": "Septinsular Republic / Ionian Islands",
+      "zone": "Eastern Adriatic and Ionian",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "city-node-geometry-required",
+      "geometry_status": "island-chain-geometry-required",
       "geometry_reference_admin0_a3": [
-        "POL"
+        "GRC"
       ],
       "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use a city/fortress node or a small dedicated urban polygon; do not lose its port and Baltic strategic value in a broad West Prussia merge.",
-      "historical_basis": "A free city until its incorporation into Prussia in the Second Partition (1793). By 1 January 1800 it is within Prussian territory.",
-      "design_note": "",
+      "geometry_method": "Group the major Ionian islands into a maritime strategic theatre unless the chosen game scale supports multiple island regions.",
+      "historical_basis": "The short-lived Septinsular Republic was established in 1800 as a semi-independent polity under Ottoman sovereignty and direct Russian political/military protection. It is not simply a French-owned continuation of the 1797 Campo Formio cession.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
       "source_refs": [
-        "ghdi-polish-partitions"
+        "septinsular-oxford"
+      ],
+      "flags": [
+        "historical-control-research-required"
       ]
     },
     {
-      "id": "prussia-thorn",
-      "name": "Toruń / Thorn",
-      "zone": "Prussian core and partition lands",
-      "status": "candidate-draft",
-      "concept_type": "strategic-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "city-node-geometry-required",
-      "geometry_reference_admin0_a3": [
-        "POL"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use a city/fortress node or a small dedicated urban polygon; retain its Vistula crossing and fortress value.",
-      "historical_basis": "A free city until its incorporation into Prussia in the Second Partition (1793). By 1 January 1800 it is within Prussian territory.",
-      "design_note": "",
-      "source_refs": [
-        "ghdi-polish-partitions"
-      ]
-    },
-    {
-      "id": "habsburg-lower-austria",
-      "name": "Lower Austria / Austria under the Enns",
+      "id": "habsburg-austrian-silesia",
+      "name": "Austrian Silesia",
       "zone": "Habsburg composite monarchy",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "reference-layer-refinement-required",
+      "geometry_status": "historical-overlay-required",
       "geometry_reference_admin0_a3": [
-        "AUT"
+        "CZE",
+        "POL"
       ],
-      "geometry_reference_source_feature_ids": [
-        "aut-2330"
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Historical boundary overlay required; do not assign all modern Silesian territory to either Austria or Prussia based on the modern country.",
+      "historical_basis": "The Habsburg residual Silesian territories after the Silesian Wars must be distinguished from the much larger Prussian Silesia.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-habsburg-1780",
+        "ghdi-prussia-growth"
+      ]
+    },
+    {
+      "id": "habsburg-bohemia",
+      "name": "Bohemia",
+      "zone": "Habsburg composite monarchy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "CZE"
       ],
-      "geometry_method": "Natural Earth Lower Austria is a usable modern anchor; historic provincial extent and boundary still require review.",
-      "historical_basis": "Hereditary Habsburg land centred on Vienna; part of the Habsburg monarchy and the Austrian Circle of the Holy Roman Empire.",
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use Czech source polygons as anchors only; the historic Kingdom of Bohemia does not equal the modern Czech Republic.",
+      "historical_basis": "Kingdom of Bohemia, a land of the Bohemian Crown under the Habsburg ruler; retain its crown-land identity.",
       "design_note": "",
       "source_refs": [
         "ghdi-habsburg-1780",
@@ -384,46 +640,24 @@
       ]
     },
     {
-      "id": "habsburg-upper-austria",
-      "name": "Upper Austria / Austria above the Enns",
+      "id": "habsburg-bukovina",
+      "name": "Bukovina",
       "zone": "Habsburg composite monarchy",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "reference-layer-refinement-required",
+      "geometry_status": "historical-overlay-required",
       "geometry_reference_admin0_a3": [
-        "AUT"
+        "ROU",
+        "UKR"
       ],
-      "geometry_reference_source_feature_ids": [
-        "aut-2326"
-      ],
-      "geometry_method": "Use modern Upper Austria as a first geometry anchor; check historical Innviertel/Inn boundary.",
-      "historical_basis": "Hereditary Habsburg land; preserve its identity separately from Lower Austria and from the Innviertel, which Austria acquired from Bavaria in 1779.",
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Small historical province; requires a dedicated boundary overlay around the northern Carpathian/Bukovina region.",
+      "historical_basis": "A Habsburg territory acquired in 1775; distinct from Galicia and from the Hungarian crown lands.",
       "design_note": "",
       "source_refs": [
-        "hlb-bavaria-space",
-        "ghdi-habsburg-1780"
-      ]
-    },
-    {
-      "id": "habsburg-styria",
-      "name": "Styria",
-      "zone": "Habsburg composite monarchy",
-      "status": "candidate-draft",
-      "concept_type": "strategic-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "reference-layer-refinement-required",
-      "geometry_reference_admin0_a3": [
-        "AUT"
-      ],
-      "geometry_reference_source_feature_ids": [
-        "aut-2323"
-      ],
-      "geometry_method": "Modern Styria is a coarse geometry anchor; inspect historical boundary and frontier districts.",
-      "historical_basis": "Part of Inner Austria and a Habsburg hereditary land.",
-      "design_note": "",
-      "source_refs": [
-        "ghdi-habsburg-1780"
+        "ghdi-habsburg-1780",
+        "cambridge-galicia"
       ]
     },
     {
@@ -468,6 +702,130 @@
       ]
     },
     {
+      "id": "habsburg-dalmatia",
+      "name": "Dalmatia",
+      "zone": "Habsburg composite monarchy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "HRV"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the historical Dalmatian coastal strip and islands, not the full modern Croatian coastal county geometry.",
+      "historical_basis": "Habsburg possession acquired after the 1797 Treaty of Campo Formio; not to be conflated with Croatia-Slavonia.",
+      "design_note": "",
+      "source_refs": [
+        "treaty-campo-formio-1797"
+      ]
+    },
+    {
+      "id": "habsburg-galicia",
+      "name": "Kingdom of Galicia and Lodomeria",
+      "zone": "Habsburg composite monarchy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "POL",
+        "UKR"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Historical Galicia boundary overlay across modern south-eastern Poland and western Ukraine; no single modern province is equivalent.",
+      "historical_basis": "Habsburg crown land acquired in the First Partition of 1772. It must remain distinct from the Prussian and Russian partition acquisitions.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-polish-partitions",
+        "cambridge-galicia"
+      ]
+    },
+    {
+      "id": "habsburg-lower-austria",
+      "name": "Lower Austria / Austria under the Enns",
+      "zone": "Habsburg composite monarchy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "reference-layer-refinement-required",
+      "geometry_reference_admin0_a3": [
+        "AUT"
+      ],
+      "geometry_reference_source_feature_ids": [
+        "aut-2330"
+      ],
+      "geometry_method": "Natural Earth Lower Austria is a usable modern anchor; historic provincial extent and boundary still require review.",
+      "historical_basis": "Hereditary Habsburg land centred on Vienna; part of the Habsburg monarchy and the Austrian Circle of the Holy Roman Empire.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-habsburg-1780",
+        "cambridge-hungary"
+      ]
+    },
+    {
+      "id": "habsburg-military-frontier",
+      "name": "Habsburg Military Frontier",
+      "zone": "Habsburg composite monarchy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "HRV",
+        "SRB",
+        "ROU"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Trace the relevant 1800 frontier zones and separate them from civil Croatia, Slavonia, Hungary and Transylvania.",
+      "historical_basis": "A military borderland institution, not simply a modern country or ordinary province. Its separate military administration has gameplay implications.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-habsburg-1780",
+        "cambridge-habsburg-hungarian-crown"
+      ]
+    },
+    {
+      "id": "habsburg-moravia",
+      "name": "Moravia",
+      "zone": "Habsburg composite monarchy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "CZE"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Overlay historic Moravia separately from Bohemia and Austrian Silesia; modern South Moravian and neighbouring regions are anchors only.",
+      "historical_basis": "Margraviate of Moravia, a land of the Bohemian Crown under the Habsburg ruler.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-habsburg-1780"
+      ]
+    },
+    {
+      "id": "habsburg-styria",
+      "name": "Styria",
+      "zone": "Habsburg composite monarchy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "reference-layer-refinement-required",
+      "geometry_reference_admin0_a3": [
+        "AUT"
+      ],
+      "geometry_reference_source_feature_ids": [
+        "aut-2323"
+      ],
+      "geometry_method": "Modern Styria is a coarse geometry anchor; inspect historical boundary and frontier districts.",
+      "historical_basis": "Part of Inner Austria and a Habsburg hereditary land.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-habsburg-1780"
+      ]
+    },
+    {
       "id": "habsburg-tyrol",
       "name": "Tyrol",
       "zone": "Habsburg composite monarchy",
@@ -487,6 +845,49 @@
       "design_note": "",
       "source_refs": [
         "ghdi-habsburg-1780"
+      ]
+    },
+    {
+      "id": "habsburg-upper-austria",
+      "name": "Upper Austria / Austria above the Enns",
+      "zone": "Habsburg composite monarchy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "reference-layer-refinement-required",
+      "geometry_reference_admin0_a3": [
+        "AUT"
+      ],
+      "geometry_reference_source_feature_ids": [
+        "aut-2326"
+      ],
+      "geometry_method": "Use modern Upper Austria as a first geometry anchor; check historical Innviertel/Inn boundary.",
+      "historical_basis": "Hereditary Habsburg land; preserve its identity separately from Lower Austria and from the Innviertel, which Austria acquired from Bavaria in 1779.",
+      "design_note": "",
+      "source_refs": [
+        "hlb-bavaria-space",
+        "ghdi-habsburg-1780"
+      ]
+    },
+    {
+      "id": "habsburg-venetian-lands",
+      "name": "Venetian lands transferred to Austria (Venice, Istria and adjacent Terraferma)",
+      "zone": "Habsburg composite monarchy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "ITA",
+        "SVN",
+        "HRV"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Apply the Treaty of Campo Formio Article VI boundary line and separate the Austrian Venetian territories from the Cisalpine Republic. Do not equate this with the whole modern Veneto/Friuli or Lombardy.",
+      "historical_basis": "Under Article VI of the Treaty of Campo Formio (17 October 1797), Austria acquired Venice, Istria, Dalmatia, the former Venetian Adriatic islands and the Venetian mainland districts defined by the treaty's Adige/Po frontier. The western/southern territories beyond the treaty boundary were assigned to the Cisalpine Republic.",
+      "design_note": "Keep this as a separate territorial block from Lombardy and from Dalmatia. At 1 January 1800 the treaty settlement was in force; exact military control during the 1799 campaign context should still be documented in the scenario layer.",
+      "source_refs": [
+        "treaty-campo-formio-1797"
       ]
     },
     {
@@ -513,105 +914,24 @@
       ]
     },
     {
-      "id": "habsburg-bohemia",
-      "name": "Bohemia",
+      "id": "hungarian-crown-croatia-slavonia",
+      "name": "Croatia and Slavonia",
       "zone": "Habsburg composite monarchy",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
       "geometry_status": "historical-overlay-required",
       "geometry_reference_admin0_a3": [
-        "CZE"
+        "HRV",
+        "HUN"
       ],
       "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use Czech source polygons as anchors only; the historic Kingdom of Bohemia does not equal the modern Czech Republic.",
-      "historical_basis": "Kingdom of Bohemia, a land of the Bohemian Crown under the Habsburg ruler; retain its crown-land identity.",
+      "geometry_method": "Use historic Croatia-Slavonia; keep Dalmatia distinct and check the Military Frontier.",
+      "historical_basis": "Historic lands connected to the Hungarian Crown but with their own legal and institutional identities.",
       "design_note": "",
       "source_refs": [
-        "ghdi-habsburg-1780",
-        "cambridge-hungary"
-      ]
-    },
-    {
-      "id": "habsburg-moravia",
-      "name": "Moravia",
-      "zone": "Habsburg composite monarchy",
-      "status": "candidate-draft",
-      "concept_type": "strategic-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-overlay-required",
-      "geometry_reference_admin0_a3": [
-        "CZE"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Overlay historic Moravia separately from Bohemia and Austrian Silesia; modern South Moravian and neighbouring regions are anchors only.",
-      "historical_basis": "Margraviate of Moravia, a land of the Bohemian Crown under the Habsburg ruler.",
-      "design_note": "",
-      "source_refs": [
+        "cambridge-habsburg-hungarian-crown",
         "ghdi-habsburg-1780"
-      ]
-    },
-    {
-      "id": "habsburg-austrian-silesia",
-      "name": "Austrian Silesia",
-      "zone": "Habsburg composite monarchy",
-      "status": "candidate-draft",
-      "concept_type": "strategic-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-overlay-required",
-      "geometry_reference_admin0_a3": [
-        "CZE",
-        "POL"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Historical boundary overlay required; do not assign all modern Silesian territory to either Austria or Prussia based on the modern country.",
-      "historical_basis": "The Habsburg residual Silesian territories after the Silesian Wars must be distinguished from the much larger Prussian Silesia.",
-      "design_note": "",
-      "source_refs": [
-        "ghdi-habsburg-1780",
-        "ghdi-prussia-growth"
-      ]
-    },
-    {
-      "id": "habsburg-galicia",
-      "name": "Kingdom of Galicia and Lodomeria",
-      "zone": "Habsburg composite monarchy",
-      "status": "candidate-draft",
-      "concept_type": "strategic-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-overlay-required",
-      "geometry_reference_admin0_a3": [
-        "POL",
-        "UKR"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Historical Galicia boundary overlay across modern south-eastern Poland and western Ukraine; no single modern province is equivalent.",
-      "historical_basis": "Habsburg crown land acquired in the First Partition of 1772. It must remain distinct from the Prussian and Russian partition acquisitions.",
-      "design_note": "",
-      "source_refs": [
-        "ghdi-polish-partitions",
-        "cambridge-galicia"
-      ]
-    },
-    {
-      "id": "habsburg-bukovina",
-      "name": "Bukovina",
-      "zone": "Habsburg composite monarchy",
-      "status": "candidate-draft",
-      "concept_type": "strategic-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-overlay-required",
-      "geometry_reference_admin0_a3": [
-        "ROU",
-        "UKR"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Small historical province; requires a dedicated boundary overlay around the northern Carpathian/Bukovina region.",
-      "historical_basis": "A Habsburg territory acquired in 1775; distinct from Galicia and from the Hungarian crown lands.",
-      "design_note": "",
-      "source_refs": [
-        "ghdi-habsburg-1780",
-        "cambridge-galicia"
       ]
     },
     {
@@ -658,65 +978,25 @@
       ]
     },
     {
-      "id": "hungarian-crown-croatia-slavonia",
-      "name": "Croatia and Slavonia",
-      "zone": "Habsburg composite monarchy",
+      "id": "hre-brunswick-luneburg",
+      "name": "Brunswick-Lüneburg / Brunswick-Wolfenbüttel territories",
+      "zone": "Holy Roman Empire and north German territories",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
       "geometry_status": "historical-overlay-required",
       "geometry_reference_admin0_a3": [
-        "HRV",
-        "HUN"
+        "DEU"
       ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use historic Croatia-Slavonia; keep Dalmatia distinct and check the Military Frontier.",
-      "historical_basis": "Historic lands connected to the Hungarian Crown but with their own legal and institutional identities.",
+      "geometry_reference_source_feature_ids": [
+        "deu-1576"
+      ],
+      "geometry_method": "Split historical Welf principalities where strategically useful; identify boundaries from a dated historical atlas.",
+      "historical_basis": "The Welf lands were divided into multiple principalities and lines; avoid representing all Lower Saxony as one Hanoverian territory.",
       "design_note": "",
       "source_refs": [
-        "cambridge-habsburg-hungarian-crown",
-        "ghdi-habsburg-1780"
-      ]
-    },
-    {
-      "id": "habsburg-military-frontier",
-      "name": "Habsburg Military Frontier",
-      "zone": "Habsburg composite monarchy",
-      "status": "candidate-draft",
-      "concept_type": "strategic-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-overlay-required",
-      "geometry_reference_admin0_a3": [
-        "HRV",
-        "SRB",
-        "ROU"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Trace the relevant 1800 frontier zones and separate them from civil Croatia, Slavonia, Hungary and Transylvania.",
-      "historical_basis": "A military borderland institution, not simply a modern country or ordinary province. Its separate military administration has gameplay implications.",
-      "design_note": "",
-      "source_refs": [
-        "ghdi-habsburg-1780",
-        "cambridge-habsburg-hungarian-crown"
-      ]
-    },
-    {
-      "id": "habsburg-dalmatia",
-      "name": "Dalmatia",
-      "zone": "Habsburg composite monarchy",
-      "status": "candidate-draft",
-      "concept_type": "strategic-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-overlay-required",
-      "geometry_reference_admin0_a3": [
-        "HRV"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use the historical Dalmatian coastal strip and islands, not the full modern Croatian coastal county geometry.",
-      "historical_basis": "Habsburg possession acquired after the 1797 Treaty of Campo Formio; not to be conflated with Croatia-Slavonia.",
-      "design_note": "",
-      "source_refs": [
-        "treaty-campo-formio-1797"
+        "fenske-germany-18c",
+        "contemporary-map-1800"
       ]
     },
     {
@@ -745,8 +1025,8 @@
       ]
     },
     {
-      "id": "hre-brunswick-luneburg",
-      "name": "Brunswick-Lüneburg / Brunswick-Wolfenbüttel territories",
+      "id": "hre-hesse-states",
+      "name": "Hesse-Kassel, Hesse-Darmstadt and associated Hessian territories",
       "zone": "Holy Roman Empire and north German territories",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
@@ -756,10 +1036,33 @@
         "DEU"
       ],
       "geometry_reference_source_feature_ids": [
-        "deu-1576"
+        "deu-1574"
       ],
-      "geometry_method": "Split historical Welf principalities where strategically useful; identify boundaries from a dated historical atlas.",
-      "historical_basis": "The Welf lands were divided into multiple principalities and lines; avoid representing all Lower Saxony as one Hanoverian territory.",
+      "geometry_method": "Split modern Hesse and reconstruct Hesse-Kassel/Hesse-Darmstadt plus enclaves; map independent Waldeck and other small territories if relevant.",
+      "historical_basis": "Hessian territories were divided among distinct lines; the labels Hesse-Kassel and Hesse-Darmstadt must remain distinct if the campaign scale can support it.",
+      "design_note": "",
+      "source_refs": [
+        "fenske-germany-18c",
+        "contemporary-map-1800"
+      ]
+    },
+    {
+      "id": "hre-holstein",
+      "name": "Holstein",
+      "zone": "Holy Roman Empire and north German territories",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "DEU",
+        "DNK"
+      ],
+      "geometry_reference_source_feature_ids": [
+        "deu-1579"
+      ],
+      "geometry_method": "Separate Holstein from Schleswig using historical boundaries; note Danish dynastic control and imperial membership separately.",
+      "historical_basis": "Holstein was a duchy within the Empire, held by the Danish king; Schleswig and Holstein must not be treated as one identical constitutional territory.",
       "design_note": "",
       "source_refs": [
         "fenske-germany-18c",
@@ -785,29 +1088,6 @@
       "design_note": "",
       "source_refs": [
         "fenske-germany-18c"
-      ]
-    },
-    {
-      "id": "hre-holstein",
-      "name": "Holstein",
-      "zone": "Holy Roman Empire and north German territories",
-      "status": "candidate-draft",
-      "concept_type": "strategic-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-overlay-required",
-      "geometry_reference_admin0_a3": [
-        "DEU",
-        "DNK"
-      ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1579"
-      ],
-      "geometry_method": "Separate Holstein from Schleswig using historical boundaries; note Danish dynastic control and imperial membership separately.",
-      "historical_basis": "Holstein was a duchy within the Empire, held by the Danish king; Schleswig and Holstein must not be treated as one identical constitutional territory.",
-      "design_note": "",
-      "source_refs": [
-        "fenske-germany-18c",
-        "contemporary-map-1800"
       ]
     },
     {
@@ -857,50 +1137,6 @@
       ]
     },
     {
-      "id": "hre-hesse-states",
-      "name": "Hesse-Kassel, Hesse-Darmstadt and associated Hessian territories",
-      "zone": "Holy Roman Empire and north German territories",
-      "status": "candidate-draft",
-      "concept_type": "strategic-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-overlay-required",
-      "geometry_reference_admin0_a3": [
-        "DEU"
-      ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1574"
-      ],
-      "geometry_method": "Split modern Hesse and reconstruct Hesse-Kassel/Hesse-Darmstadt plus enclaves; map independent Waldeck and other small territories if relevant.",
-      "historical_basis": "Hessian territories were divided among distinct lines; the labels Hesse-Kassel and Hesse-Darmstadt must remain distinct if the campaign scale can support it.",
-      "design_note": "",
-      "source_refs": [
-        "fenske-germany-18c",
-        "contemporary-map-1800"
-      ]
-    },
-    {
-      "id": "hre-wurttemberg",
-      "name": "Württemberg",
-      "zone": "Holy Roman Empire and south German territories",
-      "status": "candidate-draft",
-      "concept_type": "strategic-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-overlay-required",
-      "geometry_reference_admin0_a3": [
-        "DEU"
-      ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1573"
-      ],
-      "geometry_method": "Reconstruct Württemberg and its exclaves inside the modern Baden-Württemberg source polygon.",
-      "historical_basis": "Duchy of Württemberg was an imperial estate in 1800; do not conflate it with all present-day Baden-Württemberg.",
-      "design_note": "",
-      "source_refs": [
-        "dhm-hre",
-        "fenske-germany-18c"
-      ]
-    },
-    {
       "id": "hre-baden",
       "name": "Baden and adjacent Upper Rhine territories",
       "zone": "Holy Roman Empire and south German territories",
@@ -923,9 +1159,9 @@
       ]
     },
     {
-      "id": "hre-westphalian-patchwork",
-      "name": "Westphalian imperial territories",
-      "zone": "Holy Roman Empire and west German territories",
+      "id": "hre-franconian-patchwork",
+      "name": "Franconian Circle territories",
+      "zone": "Holy Roman Empire and south German territories",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
@@ -934,10 +1170,82 @@
         "DEU"
       ],
       "geometry_reference_source_feature_ids": [
-        "deu-1572"
+        "deu-1591"
       ],
-      "geometry_method": "Identify major territories (for example Münster, Paderborn, Lippe, Mark, Berg and others) and create strategic regions at campaign scale.",
-      "historical_basis": "The Lower Rhenish-Westphalian space contained numerous secular and ecclesiastical territories and free cities; a single modern North Rhine-Westphalia polygon is not a defensible 1800 region.",
+      "geometry_method": "Map Ansbach, Bayreuth, Bamberg, Würzburg, smaller estates and free cities separately or group them by defensible strategic corridors.",
+      "historical_basis": "The Franconian Circle was not identical to Bavarian Franconia; it included multiple imperial estates, including the Prussian Hohenzollern principalities and ecclesiastical territories.",
+      "design_note": "",
+      "source_refs": [
+        "hlb-mediatisation",
+        "hlb-bamberg",
+        "contemporary-map-1800"
+      ]
+    },
+    {
+      "id": "hre-imperial-city-network",
+      "name": "Free and Imperial Cities (strategic city nodes)",
+      "zone": "Holy Roman Empire and south German territories",
+      "status": "candidate-draft",
+      "concept_type": "city-node-network",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "city-node-review-required",
+      "geometry_reference_admin0_a3": [
+        "DEU"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Create city nodes or compact polygons for strategically important cities (e.g. Frankfurt, Nuremberg, Regensburg, Augsburg, Ulm, Lübeck, Bremen, Hamburg); verify legal status at 1800 individually.",
+      "historical_basis": "The late Empire still contained dozens of Free Imperial Cities. A selected group of major cities can be represented as fortress/urban nodes without pretending every municipality is a province.",
+      "design_note": "",
+      "source_refs": [
+        "fenske-germany-18c",
+        "dhm-hre"
+      ],
+      "flags": [
+        "individual-legal-status-check-required"
+      ]
+    },
+    {
+      "id": "hre-swabian-patchwork",
+      "name": "Swabian Circle territories",
+      "zone": "Holy Roman Empire and south German territories",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "DEU",
+        "AUT"
+      ],
+      "geometry_reference_source_feature_ids": [
+        "deu-1573",
+        "deu-1591",
+        "aut-2320"
+      ],
+      "geometry_method": "Identify major territories, free cities, abbeys, Württemberg, Baden and Further Austrian lands; use an imperial-estate historical map.",
+      "historical_basis": "The Swabian Circle was a multi-polity patchwork, not equivalent to the modern Bavarian administrative district of Swabia or the modern state Baden-Württemberg.",
+      "design_note": "",
+      "source_refs": [
+        "dhm-hre",
+        "hlb-mediatisation",
+        "ghdi-habsburg-1780"
+      ]
+    },
+    {
+      "id": "hre-wurttemberg",
+      "name": "Württemberg",
+      "zone": "Holy Roman Empire and south German territories",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "DEU"
+      ],
+      "geometry_reference_source_feature_ids": [
+        "deu-1573"
+      ],
+      "geometry_method": "Reconstruct Württemberg and its exclaves inside the modern Baden-Württemberg source polygon.",
+      "historical_basis": "Duchy of Württemberg was an imperial estate in 1800; do not conflate it with all present-day Baden-Württemberg.",
       "design_note": "",
       "source_refs": [
         "dhm-hre",
@@ -970,9 +1278,9 @@
       ]
     },
     {
-      "id": "hre-franconian-patchwork",
-      "name": "Franconian Circle territories",
-      "zone": "Holy Roman Empire and south German territories",
+      "id": "hre-westphalian-patchwork",
+      "name": "Westphalian imperial territories",
+      "zone": "Holy Roman Empire and west German territories",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
@@ -981,277 +1289,471 @@
         "DEU"
       ],
       "geometry_reference_source_feature_ids": [
-        "deu-1591"
+        "deu-1572"
       ],
-      "geometry_method": "Map Ansbach, Bayreuth, Bamberg, Würzburg, smaller estates and free cities separately or group them by defensible strategic corridors.",
-      "historical_basis": "The Franconian Circle was not identical to Bavarian Franconia; it included multiple imperial estates, including the Prussian Hohenzollern principalities and ecclesiastical territories.",
+      "geometry_method": "Identify major territories (for example Münster, Paderborn, Lippe, Mark, Berg and others) and create strategic regions at campaign scale.",
+      "historical_basis": "The Lower Rhenish-Westphalian space contained numerous secular and ecclesiastical territories and free cities; a single modern North Rhine-Westphalia polygon is not a defensible 1800 region.",
       "design_note": "",
       "source_refs": [
-        "hlb-mediatisation",
-        "hlb-bamberg",
-        "contemporary-map-1800"
+        "dhm-hre",
+        "fenske-germany-18c"
       ]
     },
     {
-      "id": "hre-swabian-patchwork",
-      "name": "Swabian Circle territories",
-      "zone": "Holy Roman Empire and south German territories",
+      "id": "italy-corsica",
+      "name": "Corsica",
+      "zone": "Islands and maritime positions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "island-region-geometry-review-required",
+      "geometry_reference_admin0_a3": [
+        "FRA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use an island-level geometry and naval connection; political status requires a date-specific source check.",
+      "historical_basis": "Corsica is a distinct island theatre with its own local and French Revolutionary history; do not group it with mainland Liguria or Tuscany. Confirm the exact campaign-start administrative status in a dedicated source pass.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
+      "source_refs": [
+        "italy-1799-atlas",
+        "cambridge-italy-1793-1830"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "italy-malta",
+      "name": "Malta and Gozo",
+      "zone": "Islands and maritime positions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "island-region-geometry-review-required",
+      "geometry_reference_admin0_a3": [
+        "MLT"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "A single Malta/Gozo theatre region is likely more appropriate than tiny separate municipalities; show the French garrison and local insurgency/blockade as control/status metadata.",
+      "historical_basis": "French troops held the fortified island from 1798 while Maltese insurgents and a British/Portuguese naval blockade contested them. Gozo surrendered in October 1798. The French garrison remained until September 1800, so the island was still a live siege theatre on 1 January 1800.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
+      "source_refs": [
+        "malta-siege",
+        "malta-history-1798"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "italy-sardinia",
+      "name": "Island of Sardinia / royal refuge",
+      "zone": "Islands and maritime positions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "island-region-geometry-review-required",
+      "geometry_reference_admin0_a3": [
+        "ITA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Dedicated island region, with naval connection to mainland Italy and western Mediterranean routes.",
+      "historical_basis": "The island remained the territorial base of the House of Savoy after the French occupation of the mainland in 1798. It must not be collapsed into the Piedmont mainland territory.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
+      "source_refs": [
+        "piedmont-1798-agreement",
+        "italy-1799-atlas"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "italy-sicily",
+      "name": "Kingdom of Sicily",
+      "zone": "Islands and maritime positions",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "island-region-geometry-review-required",
+      "geometry_reference_admin0_a3": [
+        "ITA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Dedicated island region(s) with naval access; the Strait of Messina is a meaningful strategic crossing.",
+      "historical_basis": "The Bourbon court and dynasty had withdrawn to Sicily during the 1798–1799 crisis. Sicily was a distinct island theatre and should not be merged into the mainland Kingdom of Naples for movement or campaign control.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
+      "source_refs": [
+        "naples-1799",
+        "cambridge-italy-1793-1830"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "italy-venetian-mainland",
+      "name": "Venetian mainland / Terraferma",
+      "zone": "Northern Adriatic",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "ITA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Keep the Veneto/Friuli mainland and Adriatic ports distinct from Lombardy and Dalmatia. Historical map overlays required.",
+      "historical_basis": "Former Venetian mainland territories were transferred to Austria by the 1797 Treaty of Campo Formio, but their administrative and military status in the 1799–1800 restoration is distinct from Lombardy proper. Separate the territory using the treaty line and historic provincial boundaries.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
+      "source_refs": [
+        "treaty-campo-formio-1797",
+        "lombardia-1799-1800"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "italy-liguria",
+      "name": "Ligurian Republic",
+      "zone": "Northern Italy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "ITA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "A date-locked independent republic under strong French influence; do not make it an ordinary French province on the campaign start date.",
+      "historical_basis": "The Ligurian Republic existed from 1797 to 1805. Its government was still operating on 1 January 1800; the Austrian occupation and interruption of government did not occur until June 1800.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
+      "source_refs": [
+        "sias-ligurian-republic",
+        "archontology-liguria"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "italy-lombardy",
+      "name": "Lombardy / former Cisalpine core",
+      "zone": "Northern Italy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "ITA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Split the former Cisalpine / Austrian administrative space along the historic Austrian provincial boundaries. Do not equate Lombardy with the current Region of Lombardy.",
+      "historical_basis": "The Cisalpine Republic collapsed in spring 1799. Lombardy was under Austrian rule from May 1799 to 31 May 1800. The Austrian-administered area in this period included former Venetian territories such as Bergamo, Brescia and Crema and historic Mantuan and Valtelline areas. This is a date-specific military/administrative status, not a timeless ownership claim.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
+      "source_refs": [
+        "lombardia-1799-1800",
+        "italy-1799-atlas"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "italy-modena",
+      "name": "Duchy of Modena and Reggio",
+      "zone": "Northern Italy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "ITA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Do not assign modern Emilia-Romagna as a single owner; distinguish Modena/Reggio from Parma and the former Papal Legations.",
+      "historical_basis": "A distinct Este dynastic territory displaced by French invasion and involved in the successive Cisalpine/Austrian restoration arrangements. The 1800 authority and control record needs a specific dated source.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
+      "source_refs": [
+        "cambridge-italy-1793-1830",
+        "italy-1799-atlas"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "italy-parma",
+      "name": "Duchy of Parma and Piacenza",
+      "zone": "Northern Italy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "ITA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Keep Parma/Piacenza separate from Modena and the Po crossing corridor. Verify exact 1800 status and occupation/guarantee metadata separately.",
+      "historical_basis": "Parma remained a distinct ducal territory after the 1796 peace arrangements and was not simply a province of the Cisalpine Republic. Its later fate changed through the 1801 Treaty of Aranjuez and the duke's death in 1802.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
+      "source_refs": [
+        "cambridge-italy-1793-1830",
+        "italy-1799-atlas"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "italy-piedmont",
+      "name": "Piedmont / mainland Savoyard lands",
+      "zone": "Northern Italy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "ITA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Keep the mainland Piedmontese area distinct from the island Kingdom of Sardinia; record French military occupation separately from the House of Savoy's continued dynastic status.",
+      "historical_basis": "The French occupied Turin and the mainland possessions of the House of Savoy in December 1798; the Sardinian monarch withdrew to the island. The exact distinction between formal sovereign claims, military occupation and subsequent annexation must remain explicit at 1 January 1800.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
+      "source_refs": [
+        "piedmont-1798-agreement",
+        "italy-1799-atlas"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "prussia-brandenburg",
+      "name": "Brandenburg",
+      "zone": "Prussian core and partition lands",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "DEU"
+      ],
+      "geometry_reference_source_feature_ids": [
+        "deu-3487"
+      ],
+      "geometry_method": "Use Natural Earth DEU source geography as a coarse anchor only; reconstruct the 1800 Brandenburg boundary and exclaves from dated historical boundaries.",
+      "historical_basis": "The Hohenzollern Margraviate/Electorate of Brandenburg formed the dynastic core. Brandenburg-Prussia was an aggregate of distinct and often disconnected territories; Prussia outside the Empire must be distinguished from Brandenburg inside it.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-prussia-growth",
+        "fenske-germany-18c"
+      ]
+    },
+    {
+      "id": "prussia-danzig",
+      "name": "Gdańsk / Danzig",
+      "zone": "Prussian core and partition lands",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "city-node-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "POL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use a city/fortress node or a small dedicated urban polygon; do not lose its port and Baltic strategic value in a broad West Prussia merge.",
+      "historical_basis": "A free city until its incorporation into Prussia in the Second Partition (1793). By 1 January 1800 it is within Prussian territory.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-polish-partitions"
+      ]
+    },
+    {
+      "id": "prussia-east-prussia",
+      "name": "East Prussia",
+      "zone": "Prussian core and partition lands",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "POL",
+        "RUS"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Reconstruct historical East Prussia, including its 1800 frontier and exclaves; modern Kaliningrad and Warmian-Masurian features are anchors only.",
+      "historical_basis": "The Duchy/Kingdom of Prussia lay outside the Holy Roman Empire; keep East Prussia distinct from Brandenburg and West Prussia.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-prussia-growth",
+        "fenske-germany-18c"
+      ]
+    },
+    {
+      "id": "prussia-new-east-prussia",
+      "name": "New East Prussia",
+      "zone": "Prussian core and partition lands",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "POL",
+        "LTU"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Trace the 1795 partition boundary from a historical atlas; keep separate from the older East Prussia province.",
+      "historical_basis": "Territory incorporated by Prussia after the Third Partition in 1795. Its historic extent does not equal a single present-day Polish or Belarusian first-order unit.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-prussia-growth",
+        "ghdi-polish-partitions"
+      ]
+    },
+    {
+      "id": "prussia-new-silesia",
+      "name": "New Silesia",
+      "zone": "Prussian core and partition lands",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "POL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Historical overlay required; source geography should use modern southern Poland only as a spatial anchor.",
+      "historical_basis": "A separate Prussian acquisition from the Third Partition in 1795; do not silently fold it into the pre-existing Silesian province.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-prussia-growth",
+        "ghdi-polish-partitions"
+      ]
+    },
+    {
+      "id": "prussia-pomerania",
+      "name": "Pomerania (Prussian and Swedish portions)",
+      "zone": "Prussian core and partition lands",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
       "geometry_status": "historical-overlay-required",
       "geometry_reference_admin0_a3": [
         "DEU",
-        "AUT"
-      ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1573",
-        "deu-1591",
-        "aut-2320"
-      ],
-      "geometry_method": "Identify major territories, free cities, abbeys, Württemberg, Baden and Further Austrian lands; use an imperial-estate historical map.",
-      "historical_basis": "The Swabian Circle was a multi-polity patchwork, not equivalent to the modern Bavarian administrative district of Swabia or the modern state Baden-Württemberg.",
-      "design_note": "",
-      "source_refs": [
-        "dhm-hre",
-        "hlb-mediatisation",
-        "ghdi-habsburg-1780"
-      ]
-    },
-    {
-      "id": "hre-imperial-city-network",
-      "name": "Free and Imperial Cities (strategic city nodes)",
-      "zone": "Holy Roman Empire and south German territories",
-      "status": "candidate-draft",
-      "concept_type": "city-node-network",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "city-node-review-required",
-      "geometry_reference_admin0_a3": [
-        "DEU"
+        "POL"
       ],
       "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Create city nodes or compact polygons for strategically important cities (e.g. Frankfurt, Nuremberg, Regensburg, Augsburg, Ulm, Lübeck, Bremen, Hamburg); verify legal status at 1800 individually.",
-      "historical_basis": "The late Empire still contained dozens of Free Imperial Cities. A selected group of major cities can be represented as fortress/urban nodes without pretending every municipality is a province.",
+      "geometry_method": "Historical border overlay required across modern Mecklenburg-Western Pomerania and Polish West Pomeranian areas; split Swedish-Prussian control if region scale requires.",
+      "historical_basis": "Pomerania was historically divided; parts were held by Prussia and Swedish Pomerania remained a separate possession. Do not merge all Pomeranian geography into Prussia without resolving the western portion and date-specific control.",
       "design_note": "",
       "source_refs": [
-        "fenske-germany-18c",
-        "dhm-hre"
-      ],
-      "flags": [
-        "individual-legal-status-check-required"
+        "ghdi-prussia-growth"
       ]
     },
     {
-      "id": "batavian-eems",
-      "name": "Department of the Eems",
-      "zone": "Batavian Republic (1798 constitutional departments)",
-      "status": "candidate-draft",
-      "concept_type": "administrative-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-map-georeferencing-required",
-      "geometry_reference_admin0_a3": [
-        "NLD",
-        "BEL"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
-      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Leeuwarden. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
-      "design_note": "",
-      "source_refs": [
-        "batavian-constitution-1798",
-        "batavian-history"
-      ],
-      "flags": [
-        "departmental-boundary-is-1798-not-old-province"
-      ]
-    },
-    {
-      "id": "batavian-old-ijssel",
-      "name": "Department of the Oude IJssel",
-      "zone": "Batavian Republic (1798 constitutional departments)",
-      "status": "candidate-draft",
-      "concept_type": "administrative-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-map-georeferencing-required",
-      "geometry_reference_admin0_a3": [
-        "NLD",
-        "BEL"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
-      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Zwolle. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
-      "design_note": "",
-      "source_refs": [
-        "batavian-constitution-1798",
-        "batavian-history"
-      ],
-      "flags": [
-        "departmental-boundary-is-1798-not-old-province"
-      ]
-    },
-    {
-      "id": "batavian-rhine",
-      "name": "Department of the Rhine",
-      "zone": "Batavian Republic (1798 constitutional departments)",
-      "status": "candidate-draft",
-      "concept_type": "administrative-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-map-georeferencing-required",
-      "geometry_reference_admin0_a3": [
-        "NLD",
-        "BEL"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
-      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Arnhem. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
-      "design_note": "",
-      "source_refs": [
-        "batavian-constitution-1798",
-        "batavian-history"
-      ],
-      "flags": [
-        "departmental-boundary-is-1798-not-old-province"
-      ]
-    },
-    {
-      "id": "batavian-amstel",
-      "name": "Department of the Amstel",
-      "zone": "Batavian Republic (1798 constitutional departments)",
-      "status": "candidate-draft",
-      "concept_type": "administrative-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-map-georeferencing-required",
-      "geometry_reference_admin0_a3": [
-        "NLD",
-        "BEL"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
-      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Amsterdam. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
-      "design_note": "",
-      "source_refs": [
-        "batavian-constitution-1798",
-        "batavian-history"
-      ],
-      "flags": [
-        "departmental-boundary-is-1798-not-old-province"
-      ]
-    },
-    {
-      "id": "batavian-texel",
-      "name": "Department of Texel",
-      "zone": "Batavian Republic (1798 constitutional departments)",
-      "status": "candidate-draft",
-      "concept_type": "administrative-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-map-georeferencing-required",
-      "geometry_reference_admin0_a3": [
-        "NLD",
-        "BEL"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
-      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Alkmaar. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
-      "design_note": "",
-      "source_refs": [
-        "batavian-constitution-1798",
-        "batavian-history"
-      ],
-      "flags": [
-        "departmental-boundary-is-1798-not-old-province"
-      ]
-    },
-    {
-      "id": "batavian-delft",
-      "name": "Department of the Delf",
-      "zone": "Batavian Republic (1798 constitutional departments)",
-      "status": "candidate-draft",
-      "concept_type": "administrative-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-map-georeferencing-required",
-      "geometry_reference_admin0_a3": [
-        "NLD",
-        "BEL"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
-      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Delft. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
-      "design_note": "",
-      "source_refs": [
-        "batavian-constitution-1798",
-        "batavian-history"
-      ],
-      "flags": [
-        "departmental-boundary-is-1798-not-old-province"
-      ]
-    },
-    {
-      "id": "batavian-dommel",
-      "name": "Department of the Dommel",
-      "zone": "Batavian Republic (1798 constitutional departments)",
-      "status": "candidate-draft",
-      "concept_type": "administrative-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-map-georeferencing-required",
-      "geometry_reference_admin0_a3": [
-        "NLD",
-        "BEL"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
-      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: 's-Hertogenbosch. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
-      "design_note": "",
-      "source_refs": [
-        "batavian-constitution-1798",
-        "batavian-history"
-      ],
-      "flags": [
-        "departmental-boundary-is-1798-not-old-province"
-      ]
-    },
-    {
-      "id": "batavian-scheldt-meuse",
-      "name": "Department of the Schelde en Maas",
-      "zone": "Batavian Republic (1798 constitutional departments)",
-      "status": "candidate-draft",
-      "concept_type": "administrative-game-region",
-      "political_control_status": "not-assigned-in-this-catalogue",
-      "geometry_status": "historical-map-georeferencing-required",
-      "geometry_reference_admin0_a3": [
-        "NLD",
-        "BEL"
-      ],
-      "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Use the historical departmental map/description; do not substitute the twelve modern Dutch provinces or infer these department borders from modern admin-1 boundaries.",
-      "historical_basis": "An administrative division specified by Title I Articles III–IV of the Staatsregeling of 1798; capital: Middelburg. These eight departments replaced the older provincial boundaries for the period of the 1798 constitutional arrangement.",
-      "design_note": "",
-      "source_refs": [
-        "batavian-constitution-1798",
-        "batavian-history"
-      ],
-      "flags": [
-        "departmental-boundary-is-1798-not-old-province"
-      ]
-    },
-    {
-      "id": "habsburg-venetian-lands",
-      "name": "Venetian lands transferred to Austria (Venice, Istria and adjacent Terraferma)",
-      "zone": "Habsburg composite monarchy",
+      "id": "prussia-silesia",
+      "name": "Silesia",
+      "zone": "Prussian core and partition lands",
       "status": "candidate-draft",
       "concept_type": "strategic-game-region",
       "political_control_status": "not-assigned-in-this-catalogue",
       "geometry_status": "historical-overlay-required",
       "geometry_reference_admin0_a3": [
-        "ITA",
-        "SVN",
-        "HRV"
+        "DEU",
+        "POL",
+        "CZE"
       ],
       "geometry_reference_source_feature_ids": [],
-      "geometry_method": "Apply the Treaty of Campo Formio Article VI boundary line and separate the Austrian Venetian territories from the Cisalpine Republic. Do not equate this with the whole modern Veneto/Friuli or Lombardy.",
-      "historical_basis": "Under Article VI of the Treaty of Campo Formio (17 October 1797), Austria acquired Venice, Istria, Dalmatia, the former Venetian Adriatic islands and the Venetian mainland districts defined by the treaty's Adige/Po frontier. The western/southern territories beyond the treaty boundary were assigned to the Cisalpine Republic.",
-      "design_note": "Keep this as a separate territorial block from Lombardy and from Dalmatia. At 1 January 1800 the treaty settlement was in force; exact military control during the 1799 campaign context should still be documented in the scenario layer.",
+      "geometry_method": "Overlay the historic Prussian province and residual Austrian Silesia; do not use current Lower Silesian/Opole/Silesian voivodeships as exact borders.",
+      "historical_basis": "Most of Silesia was annexed by Prussia after the Silesian Wars; small residual Habsburg Silesian territory persisted. The regional border is not identical to present-day Polish voivodeships or German state borders.",
+      "design_note": "",
       "source_refs": [
-        "treaty-campo-formio-1797"
+        "ghdi-prussia-growth",
+        "ghdi-habsburg-1780"
+      ]
+    },
+    {
+      "id": "prussia-south-prussia",
+      "name": "South Prussia",
+      "zone": "Prussian core and partition lands",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "POL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Historic partition polygon overlay; modern Greater Poland, Łódź, Kuyavian-Pomeranian and Masovian regions are not exact substitutes.",
+      "historical_basis": "Territory acquired by Prussia in the Second Partition of 1793, including Greater Poland areas and the newly incorporated Gdańsk/Toruń; use a dated partition overlay.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-polish-partitions",
+        "ghdi-prussia-growth"
+      ]
+    },
+    {
+      "id": "prussia-thorn",
+      "name": "Toruń / Thorn",
+      "zone": "Prussian core and partition lands",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "city-node-geometry-required",
+      "geometry_reference_admin0_a3": [
+        "POL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use a city/fortress node or a small dedicated urban polygon; retain its Vistula crossing and fortress value.",
+      "historical_basis": "A free city until its incorporation into Prussia in the Second Partition (1793). By 1 January 1800 it is within Prussian territory.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-polish-partitions"
+      ]
+    },
+    {
+      "id": "prussia-west-prussia",
+      "name": "West Prussia / Royal Prussia",
+      "zone": "Prussian core and partition lands",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "POL"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the 1772 and 1793 partition lines. Exclude city-node status for Gdańsk and Toruń until their 1793 incorporation is represented.",
+      "historical_basis": "Prussia acquired most of Royal Prussia in the First Partition in 1772, while Gdańsk and Toruń remained outside Prussian possession until the Second Partition.",
+      "design_note": "",
+      "source_refs": [
+        "ghdi-prussia-growth",
+        "ghdi-polish-partitions"
+      ]
+    },
+    {
+      "id": "italy-naples",
+      "name": "Kingdom of Naples / mainland south",
+      "zone": "Southern Italy",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "ITA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the Kingdom of Naples as the broad mainland identity, but consider Campania, Abruzzo, Apulia, Calabria and the southern ports as separate gameplay regions.",
+      "historical_basis": "The Parthenopean Republic declared in January 1799 fell in June 1799; the Bourbon Restoration followed. The 1800 campaign should not retain a generic 1799 republican owner for the mainland.",
+      "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
+      "source_refs": [
+        "naples-1799",
+        "cambridge-italy-1793-1830"
+      ],
+      "flags": [
+        "historical-control-research-required"
       ]
     }
   ],
@@ -1369,6 +1871,96 @@
       "publisher": "Contemporary treaty transcription, Documents de droit international",
       "url": "https://documentsdedroitinternational.fr/ressources/TdP/1797-10-17-TraitedeCampo-Formio.pdf",
       "use": "Article VI transfers Istria, Dalmatia, former Venetian Adriatic islands, the Bocche di Cattaro and Venice to the Austrian Emperor; this confirms Dalmatian Habsburg control before 1 January 1800."
+    },
+    "sias-ligurian-republic": {
+      "title": "Governo della Repubblica democratica ligure (1797–1805)",
+      "publisher": "Sistema informativo degli Archivi di Stato (SIAS), Italy",
+      "url": "https://sias-archivi.cultura.gov.it/cgi-bin/pagina.pl?Chiave=72508&TipoPag=prodente",
+      "use": "Official Italian State Archives record: the Ligurian Republic government existed from 1797 to 1805; the archive dates the brief Austrian regency of Genoa to 4–25 June 1800, after the campaign start date."
+    },
+    "archontology-liguria": {
+      "title": "Ligurian Republic: Polity Style, 1797–1805",
+      "publisher": "Archontology",
+      "url": "https://www.archontology.org/nations/italy/ligurian_republic/01_polity.php",
+      "use": "Provides a dated institutional chronology, including the end of the Ligurian government after Austrian occupation on 5 June 1800 and its re-establishment following French occupation on 24 June 1800."
+    },
+    "lombardia-1799-1800": {
+      "title": "Provincia di Pavia — amministrazione provinciale e comunale (1799–1800)",
+      "publisher": "Lombardia Beni Culturali / Regione Lombardia",
+      "url": "https://www.lombardiabeniculturali.it/docs/istituzioni/Pavia-s.pdf",
+      "use": "Official cultural heritage institutional profile: the Cisalpine Republic collapsed in spring 1799; Lombardy remained under Austrian rule from May 1799 to 31 May 1800, including the former Venetian territories of Bergamo, Brescia and Crema, Mantua and Valtellina."
+    },
+    "lucca-sias-archives": {
+      "title": "Repubblica lucchese, Reggenza austriaca and provisional governments (1799–1801)",
+      "publisher": "Sistema informativo degli Archivi di Stato (SIAS), Archivio di Stato di Lucca",
+      "url": "https://sias-archivi.cultura.gov.it/cgi-bin/pagina.pl?Chiave=61&RicProgetto=as-lucca&RicSez=contesti&RicTipoScheda=cps&RicVM=indice&TipoPag=contesto",
+      "use": "Official State Archives chronology: Austrian regency in Lucca from 18 July 1799 to 8 July 1800; this is the institutional situation at the campaign start."
+    },
+    "tuscany-icar": {
+      "title": "Notizie e guida di Firenze e de' contorni — Government chronology",
+      "publisher": "ICAR / Italian State Archives cultural heritage portal",
+      "url": "https://icar.cultura.gov.it/fileadmin/risorse/allegati/Notizie_e_guida_di_Firenze_e_de_contorni_.pdf",
+      "use": "Historical guide records Ferdinand III's departure in March 1799, a provisional government for Ferdinand III after the French occupation, and the provisional government through 15 October 1800."
+    },
+    "italy-1799-atlas": {
+      "title": "Italy during the War with Naples, 1798–1799",
+      "publisher": "Cambridge Modern History Atlas, reproduced by University of South Florida",
+      "url": "https://etc.usf.edu/maps/pages/7500/7506/7506.htm",
+      "use": "Period-focused atlas map of the 1798–1799 Italian political patchwork, identifying the separate territories and republics including Sardinia, Sicily, Malta, Piedmont, Cisalpine Republic, Ligurian Republic, Lucca, Tuscany, San Marino, Papal/Roman territory and Parma."
+    },
+    "cambridge-italy-1793-1830": {
+      "title": "Italy, 1793–1830",
+      "publisher": "J. M. Roberts, The New Cambridge Modern History",
+      "url": "https://www.cambridge.org/core/books/abs/new-cambridge-modern-history/italy-17931830/1949A81711B7BFE893E8E8D11E1E4CEA",
+      "use": "Scholarly overview stresses that Italy was not politically unified and lists the Kingdoms of Sardinia and Naples, Grand Duchy of Tuscany and several duchies among the pre-Napoleonic state patchwork; the revolutionary republics and restorations of 1799–1800 were a volatile interlude."
+    },
+    "naples-1799": {
+      "title": "1799: The Rise and Fall of the Republic",
+      "publisher": "John A. Davis, Oxford Academic",
+      "url": "https://academic.oup.com/book/27274/chapter-abstract/196900416",
+      "use": "Scholarly chapter: Neapolitan Republic declared January 1799, fell in June, and was followed by the Bourbon Restoration."
+    },
+    "papal-states-oxford": {
+      "title": "International Legal Status of the Vatican/Holy See Complex — The Papal States from Charlemagne to 1870",
+      "publisher": "European Journal of International Law / Oxford Academic",
+      "url": "https://academic.oup.com/ejil/article/26/4/927/2599610",
+      "use": "Scholarly legal-historical overview of the Papal States and their Napoleonic-era ruptures; identifies territorial occupation by Austrian and Neapolitan troops and the Roman Republic."
+    },
+    "malta-siege": {
+      "title": "The Taking and the Siege of Malta",
+      "publisher": "Fondation Napoléon",
+      "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/the-taking-and-the-siege-of-malta/",
+      "use": "Institutional history of the 1798–1800 siege: French garrison in Malta, blockade by British and Portuguese naval forces, and Gozo's surrender in October 1798; Malta remained under French garrison until September 1800."
+    },
+    "malta-history-1798": {
+      "title": "A history of Malta during the period of the French and British occupations, 1798–1815",
+      "publisher": "National Library of Scotland / Internet Archive digitisation",
+      "url": "https://archive.org/details/historyofmaltadu00hard",
+      "use": "Historical monograph with contemporary correspondence and Admiralty orders on the British blockade of Malta from October 1798."
+    },
+    "septinsular-oxford": {
+      "title": "The Russian Adriatic",
+      "publisher": "Konstantina Zanou, Oxford Scholarship Online",
+      "url": "https://academic.oup.com/book/7720/chapter-abstract/152814690",
+      "use": "Describes the Septinsular Republic (1800–1807) as semi-independent, under Ottoman sovereignty and direct Russian political/military protection."
+    },
+    "montenegro-petrovic": {
+      "title": "Self-Ruled and Self-Consecrated Ecclesiastic Schism as a Nation-Building Instrument in the Orthodox Countries of South Eastern Europe",
+      "publisher": "Religions (MDPI)",
+      "url": "https://www.mdpi.com/2313-5778/4/2/52",
+      "use": "Provides evidence for Montenegro's de facto self-rule and Petrović-Njegoš prince-bishop institution after Ottoman recognition of a breakaway ecclesiastical territory in the late 18th century."
+    },
+    "lucca-government-period": {
+      "title": "Periodo napoleonico — Lucca",
+      "publisher": "Archivio di Stato di Lucca / Italian State Archives",
+      "url": "https://archiviodistatoinlucca.cultura.gov.it/fileadmin/risorse/allegati/Carta_servizi_etc/Guidagenerale_Lucca.pdf",
+      "use": "Archive guide details alternating French democratic governments and Austrian regencies from 1799 to 1800, including the 18 July 1799–8 July 1800 Austrian regency."
+    },
+    "piedmont-1798-agreement": {
+      "title": "European Magazine and London Review, Volume 35 (January–June 1799), Treaty/Convention of Turin, December 1798",
+      "publisher": "Contemporary periodical transcription, Internet Archive",
+      "url": "https://archive.org/details/europeanmagazine35lond",
+      "use": "Contemporary printed account records the French occupation of Turin in December 1798 and the Sardinian monarch's departure to the island; to be cross-checked against formal treaty/archival records before final controller coding."
     }
   },
   "open_decisions": [
