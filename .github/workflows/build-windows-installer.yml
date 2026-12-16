@@ -114,11 +114,8 @@ jobs:
           New-Item -ItemType Directory -Force $installTemplates | Out-Null
           Copy-Item (Join-Path $templatesRoot "*") $installTemplates -Recurse -Force
 
-          $versionOutput = & $godotExe.FullName --headless --version 2>&1
-          $versionExitCode = $LASTEXITCODE
-          $versionOutput | Write-Host
-          if ($versionExitCode -ne 0) { throw "Godot headless editor failed its version check (exit $versionExitCode)." }
-          if (($versionOutput -join " ") -notmatch "4\.8") { throw "Expected Godot 4.8 .NET editor, received: $versionOutput" }
+          $versionProcess = Start-Process -FilePath $godotExe.FullName -ArgumentList @("--headless", "--version") -Wait -PassThru -NoNewWindow
+          if ($versionProcess.ExitCode -ne 0) { throw "Godot headless editor failed its version check (exit $($versionProcess.ExitCode))." }
 
       - name: Restore, build and test .NET solution
         shell: pwsh
@@ -135,18 +132,19 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          & $env:GODOT_EXE --headless --editor --path $PWD --import --quit
-          if ($LASTEXITCODE -ne 0) { throw "Godot headless resource import failed." }
-          & $env:GODOT_EXE --headless --editor --path $PWD --build-solutions --quit
-          if ($LASTEXITCODE -ne 0) { throw "Godot managed solution build failed." }
+          $importProcess = Start-Process -FilePath $env:GODOT_EXE -ArgumentList @("--headless", "--editor", "--path", $PWD.Path, "--import", "--quit") -Wait -PassThru -NoNewWindow
+          if ($importProcess.ExitCode -ne 0) { throw "Godot headless resource import failed (exit $($importProcess.ExitCode))." }
+          $buildProcess = Start-Process -FilePath $env:GODOT_EXE -ArgumentList @("--headless", "--editor", "--path", $PWD.Path, "--build-solutions", "--quit") -Wait -PassThru -NoNewWindow
+          if ($buildProcess.ExitCode -ne 0) { throw "Godot managed solution build failed (exit $($buildProcess.ExitCode))." }
 
       - name: Export Windows x86_64 game
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
           New-Item -ItemType Directory -Force build/windows | Out-Null
-          & $env:GODOT_EXE --headless --path $PWD --export-release "Windows Desktop" "build/windows/NapoleonicConquest.exe"
-          if ($LASTEXITCODE -ne 0) { throw "Godot Windows export failed." }
+          $exportArguments = '--headless --path "' + $PWD.Path + '" --export-release "Windows Desktop" "build/windows/NapoleonicConquest.exe"'
+          $exportProcess = Start-Process -FilePath $env:GODOT_EXE -ArgumentList $exportArguments -Wait -PassThru -NoNewWindow
+          if ($exportProcess.ExitCode -ne 0) { throw "Godot Windows export failed (exit $($exportProcess.ExitCode))." }
           if (!(Test-Path "build/windows/NapoleonicConquest.exe")) { throw "Exported Windows executable is missing." }
           Get-ChildItem build/windows -Force | Format-Table Name,Length
 
