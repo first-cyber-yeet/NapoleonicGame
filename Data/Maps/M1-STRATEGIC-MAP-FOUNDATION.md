@@ -64,6 +64,10 @@ The per-country roll-up exposes substantial modern administrative over-segmentat
 5. **Extent-edge pass:** inspect the 13 clipped features before finalizing the campaign frame.
 6. **Historical coverage pass:** resolve Bavaria's three requested game regions, Palestine/Levant, partitioned Polish lands and the Holy Roman Empire's patchwork against separate historical reference material.
 
+### Bavaria geometry source identified
+
+A suitable open source candidate has been identified: the BKG VG250 Web Feature Service, which provides the administrative hierarchy down to Regierungsbezirke. It is published under the German attribution license dl-de/by-2.0 and requires a visible BKG attribution. The proposed aggregation is Oberbayern + Niederbayern + Oberpfalz = Altbayern; Oberfranken + Mittelfranken + Unterfranken = Franken; Schwaben = Schwaben. This is a practical geographic/game-region division, not a reconstruction of 1800 borders. The override records the source, grouping and caveats, but remains unimported until the WFS layer schema, feature identifiers, CRS and geometry validation are checked. <https://gdz.bkg.bund.de/index.php/default/wfs-verwaltungsgebiete-1-250-000-stand-01-01-wfs-vg250.html>
+
 The first audit artifact initially showed only the 500 smallest merge candidates. The pipeline has since been adjusted to retain the complete candidate set (the current dataset has 2,344) so review is not biased toward Malta and Slovenia merely because their municipal polygons are exceptionally small.
 
 ## Acceptance gates
