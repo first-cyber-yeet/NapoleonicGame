@@ -87,7 +87,7 @@ The expanded audit pipeline is implemented. Its numerical outputs are generated 
 
 ## Historical region catalogue — Game Director workstream
 
-The first two researched region tranches is available in [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md) and its structured counterpart [historical-region-catalogue.json](historical-region-catalogue.json). It currently contains 75 candidate concepts spanning the HRE framework, Bavarian geographic groupings, Prussian partition lands, Habsburg composite lands and the Batavian Republic's 1798 departments. These are candidate identities, not approved polygons or ownership assignments.
+The first three researched region tranches is available in [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md) and its structured counterpart [historical-region-catalogue.json](historical-region-catalogue.json). It currently contains 100 candidate concepts spanning the HRE framework, Bavarian geographic groupings, Prussian partition lands, Habsburg composite lands and the Batavian Republic's 1798 departments. These are candidate identities, not approved polygons or ownership assignments.
 
 The most important correction is that **Franken and Schwaben are not single Bavarian political possessions on 1 January 1800**. Both broad geographic labels cover multiple imperial estates. The Bavarian BKG split may be retained as a map-geography abstraction, but a historically accurate scenario needs internal ownership regions or an explicitly declared simplification. Max IV Joseph succeeded Karl Theodor in 1799; Innviertel had been ceded to Austria in 1779; the major Franconian/Swabian mediatizations occurred after the start date, chiefly 1803–1806. Political control must remain separate from modern geometry.
 
@@ -96,3 +96,6 @@ The first tranche also distinguishes the Habsburg Dalmatian coast from the Austr
 
 
 The second researched tranche adds 22 Italian and eastern Adriatic/Ionian candidates. It documents several date-sensitive control states: Austrian administration in Lombardy (May 1799–31 May 1800), continued Ligurian Republic institutions until June 1800, Lucca's Austrian regency until 8 July 1800, Tuscany's provisional government for Ferdinand III through 15 October 1800, and the French garrison/blockade of Malta until September 1800. These are separate from geometry ownership and require valid-date controller records. See [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md).
+
+
+The third tranche adds 25 candidates: strategic groupings of Metropolitan France's 1800 departments, all nine French departments in the annexed Low Countries, and the four departments of the left-bank Rhineland. The key distinction is that the Austrian Netherlands and Liège territories had been annexed in 1795, while the left-bank Rhineland was under French occupation and French-style administration in 1800 but its formal de jure annexation followed the Treaty of Lunéville in 1801. See [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md).
