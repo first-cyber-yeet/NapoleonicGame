@@ -15,7 +15,7 @@
 - [ ] TASK-015: Build production Godot region inspector, faction overview, reinforcement panel and attack confirmation.
 - [ ] TASK-016: Add configurable mouse bindings and keyboard alternatives to the Godot application.
 - [ ] TASK-017: Connect Godot map interactions to campaign domain state.
-- [ ] TASK-018: Implement tested AI turns and campaign victory conditions in the domain layer.
+- [ ] TASK-018: Complete and validate AI turns, faction elimination, campaign victory conditions and difficulty balancing in the domain layer.\n  - Implemented first slice: public-state Risk-style reinforcement placement, scored adjacent attacks, seeded dice and automatic AI faction turns; tests added. Native UI integration and victory conditions remain open.
 - [ ] TASK-019: Implement versioned save/load and scenario validation.
 - [x] TASK-020: Add standalone browser playable slice with regional selection, Risk-style combat, reinforcements, basic AI, options and local save/load.
 - [x] TASK-021: Add Node syntax validation for the browser prototype to GitHub Actions.
