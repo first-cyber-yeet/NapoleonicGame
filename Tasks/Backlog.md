@@ -8,7 +8,7 @@
 - [x] TASK-012B: Add geometry/adjacency validation, isolate-region audit, and a projected SVG QA viewer using Lambert azimuthal equal-area.
 - [ ] TASK-012C: Resolve missing microstates and disputed/coastal edge cases; create source-backed Bavarian splits and curated gameplay merges; validate final region catalogue.\n- [x] TASK-012D: Add geodesic area, neighbor-count, isolation and review-flag audit plus human-review-only merge candidates.
 - [ ] TASK-013: Author and historically validate the 1800 faction ownership scenario separately from modern region geometry; a research checklist and known corrections are documented, full validation remains open.
-- [ ] TASK-014: Build the production Godot regional map view with pan, zoom, hover and selected-region styling.
+- [x] TASK-014A: Add a native Godot polygon-map QA viewer with Lambert equal-area projection, hover/selection, inspector, zoom and pan.\n- [ ] TASK-014: Refine the Godot regional map into the production campaign map after curated strategic regions and political ownership are available.
 - [ ] TASK-015: Build production Godot region inspector, faction overview, reinforcement panel and attack confirmation.
 - [ ] TASK-016: Add configurable mouse bindings and keyboard alternatives to the Godot application.
 - [ ] TASK-017: Connect the Godot map interactions to campaign domain state.

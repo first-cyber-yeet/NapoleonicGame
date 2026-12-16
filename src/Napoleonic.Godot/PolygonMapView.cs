@@ -78,7 +78,7 @@ public partial class PolygonMapView : Control
             foreach (var region in _regions)
             {
                 if (!_countryColors.ContainsKey(region.CountryCode))
-                    _countryColors[region.CountryCode] = Palette[Math.Abs(region.CountryCode.GetHashCode(StringComparison.Ordinal)) % Palette.Length];
+                    _countryColors[region.CountryCode] = Palette[(region.CountryCode.Aggregate(17, (hash, character) => unchecked(hash * 31 + character)) & int.MaxValue) % Palette.Length];
             }
             _loadError = "";
             QueueRedraw();
