@@ -29,7 +29,7 @@ Natural Earth describes the Admin-1 theme as beta. Review disputed boundaries an
 
 ## Historical curation catalogue
 
-See [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md) and [historical-region-catalogue.json](historical-region-catalogue.json) for the Game Director's first researched region-identity tranche. These records are candidates, not approved polygons or ownership. Do not feed them into production geometry generation until their status is explicitly approved. The current tranche has 140 candidate concepts covering Central Europe, Habsburg lands, Prussian partition lands and the Batavian Republic.
+See [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md) and [historical-region-catalogue.json](historical-region-catalogue.json) for the Game Director's first researched region-identity tranche. These records are candidates, not approved polygons or ownership. Do not feed them into production geometry generation until their status is explicitly approved. The current tranche has 153 candidate concepts covering Central Europe, Habsburg lands, Prussian partition lands and the Batavian Republic.
 
 
 The latest candidate tranches include 22 Italian and eastern Adriatic/Ionian region identities. See [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md) for the sourced historical notes and date-specific control warnings. Active Game Director research work is tracked in [GAME-DIRECTOR-NEXT.md](../../Tasks/GAME-DIRECTOR-NEXT.md).
@@ -42,3 +42,6 @@ The fourth researched tranche adds Spain and Portugal's late-18th-century geogra
 
 
 The fifth tranche includes Denmark-Norway, the Swedish realm and eastern crown lands, Swedish Pomerania, and the Russian Baltic provinces. It records Finland's position as part of the Swedish realm in 1800 and keeps Holstein's imperial-fief status distinct from Schleswig. See [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md).
+
+
+The sixth tranche adds Morocco, the three Beyliks of the Regency of Algiers, Tunis, Karamanli Tripolitania/Cyrenaica/Fezzan and the French-occupied Egyptian theatre. See [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md) for the distinction between Ottoman suzerainty, local dynastic authority and French military occupation.
