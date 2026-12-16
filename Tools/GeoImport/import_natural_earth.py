@@ -10,7 +10,7 @@ from shapely.strtree import STRtree
 VERSION = "5.1.1"
 URL = "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip"
 SHA256 = "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05"
-EXTENT = (-25.0, -5.0, 65.0, 75.0)  # lon/lat: Europe, North Africa, Near East
+EXTENT = (-25.0, 8.0, 65.0, 75.0)  # lon/lat: Europe, North Africa, Near East
 FIELDS = ("adm1_code", "name", "name_en", "name_de", "admin", "adm0_a3", "iso_3166_2", "type", "type_en", "region", "region_cod")
 
 def download(path: Path) -> None:
@@ -102,7 +102,7 @@ def main() -> None:
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(collection, ensure_ascii=False, separators=(",",":")), encoding="utf-8")
-    summary = {"source_version":VERSION,"source_sha256":SHA256,"source_record_count":len(reader),"output_region_count":len(features),"adjacency_edge_count":sum(map(len,adjacency.values()))//2,"isolated_regions":[k for k,v in adjacency.items() if not v],"skipped":skipped,"adjacency":adjacency,"extent":EXTENT}
+    summary = {"source_version":VERSION,"source_sha256":SHA256,"source_record_count":len(reader),"output_region_count":len(features),"adjacency_edge_count":sum(map(len,adjacency.values()))//2,"isolated_regions":[{"id":ids[i],"name":features[i]["properties"].get("name_en") or features[i]["properties"].get("name"),"country":features[i]["properties"].get("admin")} for i,k in enumerate(ids) if not adjacency[k]],"skipped":skipped,"adjacency":adjacency,"extent":EXTENT}
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding="utf-8")
     print(f"Imported {len(features)} polygons; {summary['adjacency_edge_count']} shared-border links; {len(summary['isolated_regions'])} isolated regions.")
