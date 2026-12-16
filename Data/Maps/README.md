@@ -29,7 +29,10 @@ Natural Earth describes the Admin-1 theme as beta. Review disputed boundaries an
 
 ## Historical curation catalogue
 
-See [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md) and [historical-region-catalogue.json](historical-region-catalogue.json) for the Game Director's first researched region-identity tranche. These records are candidates, not approved polygons or ownership. Do not feed them into production geometry generation until their status is explicitly approved. The current tranche has 75 candidate concepts covering Central Europe, Habsburg lands, Prussian partition lands and the Batavian Republic.
+See [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md) and [historical-region-catalogue.json](historical-region-catalogue.json) for the Game Director's first researched region-identity tranche. These records are candidates, not approved polygons or ownership. Do not feed them into production geometry generation until their status is explicitly approved. The current tranche has 100 candidate concepts covering Central Europe, Habsburg lands, Prussian partition lands and the Batavian Republic.
 
 
 The latest candidate tranches include 22 Italian and eastern Adriatic/Ionian region identities. See [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md) for the sourced historical notes and date-specific control warnings. Active Game Director research work is tracked in [GAME-DIRECTOR-NEXT.md](../../Tasks/GAME-DIRECTOR-NEXT.md).
+
+
+The current catalogue also includes date-specific concepts for Metropolitan France, the nine French-annexed Low Countries departments and the four left-bank Rhineland departments. Their status distinction is documented in [HISTORICAL-REGION-CATALOGUE.md](HISTORICAL-REGION-CATALOGUE.md): the annexed Low Countries and the occupied/administrated Rhineland were not in the same legal position on 1 January 1800.
