@@ -40,7 +40,7 @@ assert.ok(srcNode&&enemyNode,'Clickable geographic regions must be rendered');
 const pool=Number(get('poolCount').textContent);srcNode.click();assert.equal(get('deployBtn').disabled,false);
 get('deployAmount').value='2';get('deployBtn').click();assert.equal(Number(get('poolCount').textContent),pool-2);
 enemyNode.click();assert.equal(get('attackDialog').open,true,'Adjacent geographic enemy should open attack confirmation');
-get('cancelAttack').click();get('endTurnBtn').click();assert.match(get('turnLabel').textContent,/Runde 2/);
+get('cancelAttack').click();get('endTurnBtn').click();assert.match(get('turnLabel').textContent,/Runde 2/);assert.match(get('log').innerHTML,/verstärkt/,'AI factions should deploy reinforcements during their turn');
 get('saveBtn').click();get('loadBtn').click();assert.equal(get('gameScreen').hidden,false);
 get('menuOptionsBtn').click();assert.equal(get('optionsDialog').open,true);get('optionsDialog').close();
 get('menuHelpBtn').click();assert.equal(get('helpDialog').open,true);
