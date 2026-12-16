@@ -108,11 +108,8 @@ public static class BattlePresentationBuilder
         if (combat.AttackerLosses == combat.DefenderLosses)
             return BattleOutcome.BloodyStalemate;
 
-        if (combat.AttackerLosses > combat.DefenderLosses)
-            return combat.DefenderLosses == 0
-                ? BattleOutcome.DefenderDecisiveVictory
-                : BattleOutcome.DefenderHolds;
-
-        return BattleOutcome.AttackerTacticalAdvantage;
+        return combat.DefenderLosses == 0 && combat.AttackerLosses > 0
+            ? BattleOutcome.DefenderDecisiveVictory
+            : BattleOutcome.DefenderHolds;
     }
 }
