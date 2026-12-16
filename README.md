@@ -59,3 +59,7 @@ Open `project.godot` with the Godot .NET editor. The Godot application project i
 - [Strategic Map Foundation / M1](Data/Maps/M1-STRATEGIC-MAP-FOUNDATION.md)
 - [Section 1 QA Report](Documentation/QAReports/SECTION-1-DOMAIN.md)
 - [Mission 1 Browser QA Report](Documentation/QAReports/MISSION-1-BROWSER.md)
+
+## Windows installer (early development build)
+
+The repository now has a Windows x86_64 export and per-user installer pipeline. A successful [Build Windows installer](.github/workflows/build-windows-installer.yml) run publishes the `NapoleonicConquest-Windows-Installer` artifact; version tags `vX.Y.Z` attach the setup executable to a GitHub Release. See [Windows Build and Installer](Documentation/WindowsBuildAndInstaller.md) for requirements and limitations. The installer currently packages the main menu and polygon-map QA viewer, not a finished campaign game.
