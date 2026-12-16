@@ -1139,9 +1139,7 @@
       "geometry_reference_admin0_a3": [
         "DEU"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1591"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Map Ansbach, Bayreuth, Bamberg, Würzburg, smaller estates and free cities separately or group them by defensible strategic corridors.",
       "historical_basis": "The Franconian Circle was not identical to Bavarian Franconia; it included multiple imperial estates, including the Prussian Hohenzollern principalities and ecclesiastical territories.",
       "design_note": "",
@@ -1186,9 +1184,7 @@
         "DEU",
         "AUT"
       ],
-      "geometry_reference_source_feature_ids": [
-        "deu-1591"
-      ],
+      "geometry_reference_source_feature_ids": [],
       "geometry_method": "Identify major territories, free cities, abbeys, Württemberg, Baden and Further Austrian lands; use an imperial-estate historical map.",
       "historical_basis": "The Swabian Circle was a multi-polity patchwork, not equivalent to the modern Bavarian administrative district of Swabia or the modern state Baden-Württemberg.",
       "design_note": "",
@@ -1947,5 +1943,15 @@
       "question": "Use the eight 1798 departments or broader old-province geographic zones as the Netherlands game layout?",
       "why": "Both are historically defensible geographic schemes but represent different purposes and administrative dates."
     }
-  ]
+  ],
+  "catalogue_summary": {
+    "candidate_region_count": 75,
+    "documented_source_count": 34,
+    "researched_tranches": [
+      "Central Europe, Habsburg composite lands, Prussian partition lands, Batavian Republic",
+      "Italian peninsula, selected eastern Adriatic and Ionian theatres"
+    ],
+    "geometry_catalogue_approved": false,
+    "political_control_assignments_approved": false
+  }
 }
