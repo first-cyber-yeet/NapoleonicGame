@@ -23,13 +23,14 @@ The workflow `.github/workflows/build-windows-installer.yml`:
 6. Exports the `Windows Desktop` x86_64 preset with the resource pack embedded.
 7. Runs a headless smoke launch of the exported executable.
 8. Packages all exported runtime files (including the Godot .NET data directory) with Inno Setup.
-9. Uploads the installer as a GitHub Actions artifact. Pushing a version tag `vX.Y.Z` also attaches the installer to a GitHub Release.
+9. Installs the generated setup silently into a temporary directory, launches the installed executable headlessly, runs the uninstaller and verifies that the application executable is removed.
+10. Uploads the installer as a GitHub Actions artifact. Pushing a version tag `vX.Y.Z` also attaches the installer to a GitHub Release.
 
 The export uses a .NET-enabled Godot build because this project contains C# scripts. Godot 4.8 requires .NET 10 or later. Export templates must match the installed engine version and .NET flavour.
 
 ## Download
 
-For branch/manual builds, download the artifact named **NapoleonicConquest-Windows-Installer** from the successful [Build Windows Installer workflow](../.github/workflows/build-windows-installer.yml).
+For branch/manual builds, download the artifact named **NapoleonicConquest-Windows-Installer** from a successful [Build Windows Installer workflow](../.github/workflows/build-windows-installer.yml). The packaging pipeline checks export, launch, silent installation and silent uninstallation.
 
 For a versioned release, download the installer attached to the GitHub Release created from a `vX.Y.Z` tag.
 
