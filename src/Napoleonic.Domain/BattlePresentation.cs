@@ -4,7 +4,6 @@ public enum BattleOutcome
 {
     AttackerDecisiveVictory,
     AttackerCostlyVictory,
-    AttackerTacticalAdvantage,
     DefenderHolds,
     DefenderDecisiveVictory,
     BloodyStalemate
