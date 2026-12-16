@@ -35,7 +35,7 @@ def main() -> None:
     parser.add_argument("--geojson", type=Path, default=Path("build/europe-north-africa-near-east.geojson"))
     parser.add_argument("--summary", type=Path, default=Path("build/polygon-map-summary.json"))
     parser.add_argument("--out", type=Path, default=Path("build/region-audit"))
-    parser.add_argument("--merge-candidate-limit", type=int, default=500)
+    parser.add_argument("--merge-candidate-limit", type=int, default=5000)
     args = parser.parse_args()
 
     data = json.loads(args.geojson.read_text(encoding="utf-8"))
