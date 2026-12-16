@@ -28,8 +28,8 @@ public sealed class CombatResolverTests
     {
         var result = CombatResolver.Resolve([4, 6], [4, 5], attackerBattalions: 5, defenderBattalions: 2);
 
-        Assert.Equal([6, 4], result.AttackerDice);
-        Assert.Equal([5, 4], result.DefenderDice);
+        Assert.Equal(new[] { 6, 4 }, result.AttackerDice);
+        Assert.Equal(new[] { 5, 4 }, result.DefenderDice);
         Assert.Equal(1, result.AttackerLosses);
         Assert.Equal(1, result.DefenderLosses);
     }
