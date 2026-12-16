@@ -30,7 +30,7 @@ public sealed class CampaignState
 {
     private readonly Dictionary<string, Faction> _factions;
     private readonly Dictionary<string, CampaignRegion> _definitions;
-    private readonly Dictionary<string, int> _owners;
+    private readonly Dictionary<string, string> _owners;
     private readonly Dictionary<string, int> _garrisons;
     private readonly List<string> _turnOrder;
 
@@ -49,8 +49,7 @@ public sealed class CampaignState
     {
         _factions = factions.ToDictionary(f => f.Id);
         _definitions = regions.ToDictionary(r => r.Id);
-        _owners = _definitions.ToDictionary(pair => pair.Key,
-            pair => _factions.Keys.ToList().IndexOf(pair.Value.InitialOwnerId));
+        _owners = _definitions.ToDictionary(pair => pair.Key, pair => pair.Value.InitialOwnerId);
         _garrisons = _definitions.ToDictionary(pair => pair.Key, pair => pair.Value.InitialBattalions);
         _turnOrder = _factions.Keys.OrderBy(id => id, StringComparer.Ordinal).ToList();
         PlayerFactionId = playerFactionId;
@@ -69,13 +68,13 @@ public sealed class CampaignState
         return new CampaignState(factions, regions, playerFactionId);
     }
 
-    public string GetOwner(string regionId) => _turnOrder[_owners[regionId]];
+    public string GetOwner(string regionId) => _owners[regionId];
     public int GetBattalions(string regionId) => _garrisons[regionId];
     public CampaignRegion GetRegion(string regionId) => _definitions[regionId];
     public int GetTerritoryCount(string factionId) =>
-        _owners.Count(pair => _turnOrder[pair.Value] == factionId);
+        _owners.Count(pair => pair.Value == factionId);
     public int GetTotalBattalions(string factionId) =>
-        _owners.Where(pair => _turnOrder[pair.Value] == factionId).Sum(pair => _garrisons[pair.Key]);
+        _owners.Where(pair => pair.Value == factionId).Sum(pair => _garrisons[pair.Key]);
 
     public bool AreAdjacent(string firstRegionId, string secondRegionId) =>
         _definitions.TryGetValue(firstRegionId, out var first) &&
@@ -136,10 +135,17 @@ public sealed class CampaignState
     public void EndTurn()
     {
         EnsurePlayerTurn();
+        // AI factions are temporarily skipped until their decision-making task is implemented.
         ActiveFactionIndex = (ActiveFactionIndex + 1) % _turnOrder.Count;
         if (ActiveFactionIndex == 0)
             TurnNumber++;
-        ReinforcementsRemaining = CalculateReinforcements(ActiveFactionId);
+        while (ActiveFactionId != PlayerFactionId)
+        {
+            ActiveFactionIndex = (ActiveFactionIndex + 1) % _turnOrder.Count;
+            if (ActiveFactionIndex == 0)
+                TurnNumber++;
+        }
+        ReinforcementsRemaining = CalculateReinforcements(PlayerFactionId);
     }
 
     private int CalculateReinforcements(string factionId) =>
