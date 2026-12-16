@@ -6,6 +6,7 @@ on:
     paths:
       - "Tools/GeoImport/**"
       - "Data/Maps/region-overrides.json"
+      - "Data/Maps/geographic-scope.json"
       - ".github/workflows/build-polygon-map.yml"
 
 permissions:
