@@ -163,7 +163,7 @@ def main() -> None:
             "country_code": code,
             "country": country_features[0]["country"],
             "source_polygon_count": len(country_features),
-            "total_area_km2": round(sum(row["area_km2"] for row in country_features), 2),
+            "campaign_extent_area_km2": round(sum(row["area_km2"] for row in country_features), 2),
             "small_under_1500_km2": sum(row["area_km2"] < 1500 for row in country_features),
             "very_small_under_250_km2": sum(row["area_km2"] < 250 for row in country_features),
             "multipart_geometries": sum(row["geometry_parts"] > 1 for row in country_features),
