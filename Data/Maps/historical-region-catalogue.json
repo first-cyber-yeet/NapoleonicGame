@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "catalogue_version": "0.5.0",
+  "catalogue_version": "0.6.0",
   "as_of_date": "1800-01-01",
   "status": "draft-historical-framework; not a production geometry catalogue",
-  "scope": "Researched concept framework: Central Europe, Habsburg and Prussian lands, Batavian Republic, Italy and eastern Adriatic/Ionian theatres, Metropolitan France, annexed Belgian departments, left-bank Rhineland, Iberia, Scandinavia and Baltic provinces.",
+  "scope": "Researched concept framework: Central Europe, Habsburg and Prussian lands, Batavian Republic, Italy and eastern Adriatic/Ionian theatres, Metropolitan France, annexed Belgian departments, left-bank Rhineland, Iberia, Scandinavia, Baltic provinces, North Africa and Egypt.",
   "target_playable_region_count": {
     "minimum": 350,
     "maximum": 600,
@@ -557,6 +557,162 @@
       ]
     },
     {
+      "id": "north-africa-cyrenaica",
+      "name": "Cyrenaica / Benghazi hinterland",
+      "zone": "Central Maghreb — Karamanli domains",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "LBY"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Do not infer a modern Benghazi administrative border; map the broad 1800 Cyrenaican theatre and mark local control uncertainty.",
+      "historical_basis": "The Karamanli regime extended its authority over Cyrenaica, but the degree of local control and tribal allegiance varied. A separate eastern region improves the map's coast-to-Egypt corridor.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "karamanli-tripoli-crs"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "north-africa-tripolitania",
+      "name": "Tripolitania / Karamanli Pashalik",
+      "zone": "Central Maghreb — Karamanli domains",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "LBY"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Preserve Tripoli as a capital/port; distinguish the Karamanli dynasty from direct Ottoman administration.",
+      "historical_basis": "The Karamanli dynasty had ruled Tripoli since 1711, exercising semi-independent authority and extending control over Tripolitania and Cyrenaica. The Ottoman Porte recognised the dynasty as pashas, but the Karamanlis regarded their government as independent or allied rather than a normal subject province.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "karamanli-tripoli-crs",
+        "karamanli-ottoman-suzerainty"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "north-africa-algiers-constantine",
+      "name": "Beylik of Constantine",
+      "zone": "Central Maghreb — Regency of Algiers",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "DZA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Reconstruct the historical beylik boundary; preserve Constantine as a major city/fortress node.",
+      "historical_basis": "The eastern beylik of the Regency of Algiers, governed by a bey appointed by the Dey. It should be a distinct region from Algiers and Titteri.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "algiers-loc-country-study"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "north-africa-algiers-dar-sultan",
+      "name": "Dar al-Sultan / Regency of Algiers core",
+      "zone": "Central Maghreb — Regency of Algiers",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "DZA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Algiers should be a capital/fortress node within the direct Dey domain; distinguish direct domain from the three beyliks.",
+      "historical_basis": "The Dey of Algiers had direct administrative control over Dar al-Sultan, including Algiers and its environs and the Mitidja Plain. The Regency remained nominally Ottoman but the Porte had little effective influence over domestic affairs.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "algiers-loc-country-study",
+        "algeria-cambridge-history"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "north-africa-algiers-oran",
+      "name": "Beylik of Oran",
+      "zone": "Central Maghreb — Regency of Algiers",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "DZA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Do not use the full modern Oran province; reconstruct the 1800 beylik and retain Oran as a fortress/port node.",
+      "historical_basis": "The western beylik of the Regency of Algiers. Its seat had moved to Oran after Spain abandoned the city in 1791, following the earthquake; the province was governed by a bey appointed by the Dey.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "algiers-loc-country-study"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "north-africa-algiers-titteri",
+      "name": "Beylik of Titteri",
+      "zone": "Central Maghreb — Regency of Algiers",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "DZA"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Reconstruct the Titteri beylik boundary and keep its inland routes separate from Dar al-Sultan.",
+      "historical_basis": "One of the three provincial beyliks of the Regency of Algiers, governed by a bey appointed by the Dey; its capital was Médéa.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "algiers-loc-country-study"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "north-africa-fezzan",
+      "name": "Fezzan",
+      "zone": "Central Maghreb — Saharan frontier",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-and-local-authority-review-required",
+      "geometry_reference_admin0_a3": [
+        "LBY"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use a broad Saharan strategic region with locally documented authority; exact 1800 control and borders remain unresolved.",
+      "historical_basis": "The Fezzan region remained contested and was not uniformly under the Karamanli authority in the late eighteenth century. It should not be automatically coloured as a directly administered Ottoman or Tripolitanian province.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "karamanli-tripoli-crs"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
       "id": "scand-denmark-core",
       "name": "Kingdom of Denmark",
       "zone": "Danish composite monarchy",
@@ -728,6 +884,122 @@
       "design_note": "Draft concept only. Verify historical boundary, legal authority and de facto controller for 1 January 1800 before production use.",
       "source_refs": [
         "septinsular-oxford"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "north-africa-tunis",
+      "name": "Regency of Tunis / Husaynid Beylik",
+      "zone": "Eastern Maghreb",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "TUN"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the Tunis Regency's 1800 territorial scope; Tunis as a capital/port node. Record local Bey authority and Ottoman suzerainty separately.",
+      "historical_basis": "The Tunisian eyalet was governed by the Husaynid bey Hammuda Pasha (1777–1814). Its political and military structure remained deeply connected to the Ottoman Porte; avoid describing it simply as an independent state or a uniformly administered Ottoman province.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "tunis-hammuda-regency",
+        "karamanli-ottoman-suzerainty"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "egypt-alexandria",
+      "name": "Alexandria",
+      "zone": "Egypt — French expeditionary occupation",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "city-fortress-port-node-review-required",
+      "geometry_reference_admin0_a3": [
+        "EGY"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Give Alexandria a dedicated port/fortress node linked to the Delta and eastern Mediterranean naval routes.",
+      "historical_basis": "Alexandria was a major Mediterranean port captured during the 1798 expedition and remained a vital French-held position during the occupation.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "egypt-french-occupation-cambridge",
+        "egypt-bnf-campaign"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "egypt-cairo",
+      "name": "Cairo and central Nile",
+      "zone": "Egypt — French expeditionary occupation",
+      "status": "candidate-draft",
+      "concept_type": "city-fortress-node",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "city-fortress-node-review-required",
+      "geometry_reference_admin0_a3": [
+        "EGY"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Represent Cairo as a city/fortress node or small dedicated polygon, with control/status metadata separate from the wider Egyptian region.",
+      "historical_basis": "Cairo was the central political and logistical node of French-occupied Egypt, within an Ottoman-Mamluk political environment. Its value merits a separate city/fortress region.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "egypt-french-occupation-cambridge",
+        "egypt-bnf-campaign"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "egypt-lower",
+      "name": "Lower Egypt and Nile Delta",
+      "zone": "Egypt — French expeditionary occupation",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "EGY"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the Nile Delta and western/eastern branches as strategic geography; French occupation control should be dated and not treated as formal Ottoman sovereignty transfer.",
+      "historical_basis": "Egypt was an Ottoman province whose pre-invasion political reality included Mamluk power. The French military expedition conquered and occupied Egypt from 1798 to 1801; at the campaign start, political authority and actual military control must be recorded separately.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "egypt-french-occupation-cambridge",
+        "egypt-bnf-campaign",
+        "egypt-silvera-1798-1801"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
+    },
+    {
+      "id": "egypt-upper",
+      "name": "Upper Egypt / Said",
+      "zone": "Egypt — French expeditionary occupation",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-required",
+      "geometry_reference_admin0_a3": [
+        "EGY"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Treat as a broad Nile corridor region; source-based subregions can be introduced if campaign-scale battles warrant them.",
+      "historical_basis": "The Nile valley south of Cairo was a major theatre of the French expedition and Mamluk resistance; its local control and military situation varied by district and date.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "egypt-french-occupation-cambridge",
+        "egypt-silvera-1798-1801"
       ],
       "flags": [
         "historical-control-research-required"
@@ -3188,6 +3460,28 @@
       "flags": [
         "historical-control-research-required"
       ]
+    },
+    {
+      "id": "north-africa-morocco",
+      "name": "Sultanate of Morocco (Alaouite)",
+      "zone": "Western Maghreb",
+      "status": "candidate-draft",
+      "concept_type": "strategic-game-region",
+      "political_control_status": "not-assigned-in-this-catalogue",
+      "geometry_status": "historical-overlay-and-regional-review-required",
+      "geometry_reference_admin0_a3": [
+        "MAR"
+      ],
+      "geometry_reference_source_feature_ids": [],
+      "geometry_method": "Use the 1800 sultanate boundary and major coastal/imperial centres; do not extend Ottoman ownership westward across Morocco.",
+      "historical_basis": "Morocco was ruled by the Alaouite Sultan Mawlay Sulayman from 1792 to 1822. It was an independent sultanate, not an Ottoman regency; its internal provinces and tribal allegiances need separate treatment only if the campaign scale requires it.",
+      "design_note": "Draft identity only. Confirm period boundary, local status and valid-date authority/controller metadata before production implementation.",
+      "source_refs": [
+        "morocco-moulay-slimane"
+      ],
+      "flags": [
+        "historical-control-research-required"
+      ]
     }
   ],
   "sources": {
@@ -3532,6 +3826,60 @@
       "publisher": "Library of Congress digitised historical reference",
       "url": "https://tile.loc.gov/storage-services/service/gdc/gdclccn/a2/20/00/89/4/a22000894/a22000894.pdf",
       "use": "Explains that both duchies were under the Danish Crown by 1779, while Holstein remained a fief of the Holy Roman Empire until 1806; Schleswig retained its distinct Danish-fief status."
+    },
+    "morocco-moulay-slimane": {
+      "title": "Moulay Slimane (Alaouite Sultan of Morocco, 1792–1822)",
+      "publisher": "Islam Museum — biographical historical reference",
+      "url": "https://www.islam.museum/en/person/moulay-slimane/",
+      "use": "Identifies Mawlay Sulayman as Sultan of Morocco from 1792 to 1822, supporting a distinct Moroccan Alaouite monarchy at the 1800 start date."
+    },
+    "algiers-loc-country-study": {
+      "title": "Algeria: A Country Study — the Regency of Algiers",
+      "publisher": "Library of Congress, Federal Research Division",
+      "url": "https://www.loc.gov/resource/gdcmassbookdig.algeriacountryst00metz_0/?sp=64",
+      "use": "Explains that Algiers remained nominally Ottoman, while effective Porte influence had waned; the Dey controlled Dar al-Sultan directly and appointed beys over the provinces of Constantine, Titteri and Oran."
+    },
+    "algeria-cambridge-history": {
+      "title": "Ecologies, Societies, Cultures and the State, 1516–1830",
+      "publisher": "History of Algeria, Cambridge University Press",
+      "url": "https://www.cambridge.org/core/books/history-of-algeria/ecologies-societies-cultures-and-the-state-15161830/6C59DEAD9F70913EC060EDD1465FA6A5",
+      "use": "Scholarly treatment of the Dey's locally legitimised yet Ottoman-connected sovereignty and the institutional autonomy of the Regency of Algiers."
+    },
+    "tunis-hammuda-regency": {
+      "title": "The Regency of Tunis and the Ottoman Porte, 1777–1814",
+      "publisher": "Asma Moalla, Routledge",
+      "url": "https://www.routledge.com/The-Regency-of-Tunis-and-the-Ottoman-Porte-1777-1814-Army-and-Government-of-a-North-African-Eyalet-at-the-End-of-the-Eighteenth-Century/Moalla/p/book/9780415589413",
+      "use": "Scholarly study of the Tunisian eyalet under Hammuda Pasha (1777–1814), examining the local Husaynid dynasty and the continuing administrative and political authority of the Ottoman Porte."
+    },
+    "karamanli-tripoli-crs": {
+      "title": "Libya's Pre-Qadhafi History — The Ottoman Empire and Qaramanli Dynasty",
+      "publisher": "Congressional Research Service",
+      "url": "https://www.everycrsreport.com/files/20060613_RL33142_19a3d0dde5b0a703231ac2baab00cced8cdcc546.pdf",
+      "use": "Explains the 1711 emergence of the semi-independent Karamanli state in Tripoli, its expansion over Tripolitania and Cyrenaica, and the contested relationship with Fezzan."
+    },
+    "karamanli-ottoman-suzerainty": {
+      "title": "International legal status of the Ottoman Regencies",
+      "publisher": "United Nations / International Court of Justice case materials",
+      "url": "https://icj-web.leman.un-icc.cloud/sites/default/files/case-related/83/6691.pdf",
+      "use": "Summarises the continued nominal authority of the Ottoman Porte over the North African regencies, while Tripoli's Karamanli dynasty considered itself more an independent ally than a subject."
+    },
+    "egypt-french-occupation-cambridge": {
+      "title": "The French occupation of Egypt, 1798–1801",
+      "publisher": "Darrell Dykstra, The Cambridge History of Egypt",
+      "url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-egypt/french-occupation-of-egypt-17981801/EC35DFFD4C524E25F58937DDAA3E6FEA",
+      "use": "Scholarly overview of the French military conquest and occupation of Egypt from 1798 to 1801."
+    },
+    "egypt-bnf-campaign": {
+      "title": "The Egyptian Campaign",
+      "publisher": "Bibliothèque nationale de France — Patrimoines Partagés",
+      "url": "https://heritage.bnf.fr/bibliothequesorient/en/egyptian-campaign",
+      "use": "Explains the pre-invasion balance between distant Ottoman authority and Mamluk domination in Egypt, and the purpose and context of the French expedition."
+    },
+    "egypt-silvera-1798-1801": {
+      "title": "Egypt and the French Revolution, 1798–1801",
+      "publisher": "Alain Silvera, Persée",
+      "url": "https://www.persee.fr/doc/outre_0300-9513_1982_num_69_257_2389",
+      "use": "Scholarly article covering the 1798 French expedition and the 1798–1801 occupation period, with political context on Ottoman suzerainty and French invasion."
     }
   },
   "open_decisions": [
@@ -3562,14 +3910,15 @@
     }
   ],
   "catalogue_summary": {
-    "candidate_region_count": 140,
-    "documented_source_count": 57,
+    "candidate_region_count": 153,
+    "documented_source_count": 66,
     "researched_tranches": [
       "Central Europe, Habsburg composite lands, Prussian partition lands, Batavian Republic",
       "Italian peninsula, selected eastern Adriatic and Ionian theatres",
       "Metropolitan France strategic groupings, the nine French annexed Low Countries departments and four left-bank Rhineland departments",
       "Iberian strategic regions: late-18th-century Spanish provinces/intendancies, Portuguese historic provinces, Atlantic/Balearic islands and Gibraltar",
-      "Scandinavia and Baltic: Danish composite monarchy, Norway, Swedish realm and eastern crown lands, Swedish Pomerania, Estonia, Livonia and Courland"
+      "Scandinavia and Baltic: Danish composite monarchy, Norway, Swedish realm and eastern crown lands, Swedish Pomerania, Estonia, Livonia and Courland",
+      "North Africa and Egypt: Morocco, Algiers and its three beyliks, Tunis, Karamanli Tripolitania/Cyrenaica/Fezzan, and the French-occupied Egyptian theatre"
     ],
     "geometry_catalogue_approved": false,
     "political_control_assignments_approved": false
