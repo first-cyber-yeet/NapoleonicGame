@@ -1,9 +1,9 @@
 # QA Report — Mission 1 Browser Campaign Slice
 
 ## Verified CI baseline
-GitHub Actions run: https://github.com/first-cyber-yeet/NapoleonicGame/actions/runs/49841751352
+GitHub Actions run: https://github.com/first-cyber-yeet/NapoleonicGame/actions/runs/49841841993
 
-Results for commit `2aa1d7a7e3c5783300debb4a73551de433c48687`:
+Results for commit `3790edeef20e8a05b2029a773d2d050288e061b9` (includes the zoom/pan change):
 - Browser JavaScript syntax checks: passed.
 - Map/scenario consistency validator: passed; **43 regions and 19 factions** for `1800-01-01`.
 - Unit asset catalogue JSON parse: passed.
@@ -11,9 +11,7 @@ Results for commit `2aa1d7a7e3c5783300debb4a73551de433c48687`:
 - Release build: passed with 0 warnings and 0 errors.
 - xUnit: **12 passed, 0 failed**.
 
-## Changes after this verified baseline
-Mouse-wheel zoom and middle-button panning were added in commits after the verified run. A new CI run is queued/in progress for those changes; do not treat them as verified until that run completes.
-
+## Manual QA still outstanding
 ## Not yet tested
 - Manual browser playthrough in Firefox/Chrome/Edge.
 - Visual QA at desktop and mobile sizes.
