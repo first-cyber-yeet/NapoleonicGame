@@ -3,20 +3,57 @@
   "description": "Controlled edits for deriving original game regions from Natural Earth geometry. No guessed source IDs or geometry are silently applied.",
   "source": "Natural Earth Admin-1 1:10m v5.1.1",
   "merges": [],
-  "splits": [{
-    "parent_source_feature_id": "deu-1591",
-    "parent_source_admin1_code": "DEU-1591",
-    "country": "Germany",
-    "game_regions": [
-      {"id":"bavaria-altbayern","name":"Altbayern"},
-      {"id":"bavaria-franken","name":"Franken"},
-      {"id":"bavaria-schwaben","name":"Schwaben"}
-    ],
-    "status": "geometry-required",
-    "reason": "Natural Earth Admin-1 represents Bavaria as one federal-state polygon and cannot express the requested subdivisions.",
-    "geometry_source_required": "An openly licensed official regional boundary source or project-authored traced boundaries, with provenance and validation.",
-    "historical_note": "These are intended as game regions, not a claim that the three polygons reproduce every historical border in 1800."
-  }],
+  "splits": [
+    {
+      "parent_source_feature_id": "deu-1591",
+      "parent_source_admin1_code": "DEU-1591",
+      "country": "Germany",
+      "game_regions": [
+        {
+          "id": "bavaria-altbayern",
+          "name": "Altbayern"
+        },
+        {
+          "id": "bavaria-franken",
+          "name": "Franken"
+        },
+        {
+          "id": "bavaria-schwaben",
+          "name": "Schwaben"
+        }
+      ],
+      "status": "source-identified-not-imported",
+      "reason": "Natural Earth Admin-1 represents Bavaria as one federal-state polygon and cannot express the requested subdivisions.",
+      "geometry_source_required": "An openly licensed official regional boundary source or project-authored traced boundaries, with provenance and validation.",
+      "historical_note": "These are intended as game regions, not a claim that the three polygons reproduce every historical border in 1800.",
+      "geometry_source_candidate": {
+        "name": "BKG Verwaltungsgebiete 1:250 000 (VG250), Stand 01.01.",
+        "provider": "Bundesamt für Kartographie und Geodäsie (BKG)",
+        "service_url": "https://sgx.geodatenzentrum.de/wfs_vg250",
+        "product_url": "https://gdz.bkg.bund.de/index.php/default/wfs-verwaltungsgebiete-1-250-000-stand-01-01-wfs-vg250.html",
+        "hierarchy_level": "Regierungsbezirke",
+        "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)",
+        "required_attribution": "© BKG (Jahr des letzten Datenbezugs) dl-de/by-2-0, Datenquellen: https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf",
+        "proposed_grouping": {
+          "bavaria-altbayern": [
+            "Oberbayern",
+            "Niederbayern",
+            "Oberpfalz"
+          ],
+          "bavaria-franken": [
+            "Oberfranken",
+            "Mittelfranken",
+            "Unterfranken"
+          ],
+          "bavaria-schwaben": [
+            "Schwaben"
+          ]
+        },
+        "caveat": "Modern Regierungsbezirk geometry is a pragmatic geographic/game-region basis only, not a reconstruction of the borders or sovereignty of 1800.",
+        "implementation_status": "WFS layer schema, exact feature identifiers, coordinate reference system, geometry coverage and license attribution must be verified before import."
+      }
+    }
+  ],
   "renames": [],
   "rules": [
     "Never infer a historical border from modern Admin-1 geometry.",
