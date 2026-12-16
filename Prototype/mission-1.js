@@ -15,7 +15,7 @@ const regions=[
 ['brittany','Bretagne','fr',2,'hills',2,3],['normandy','Normandie','fr',2,'plains',3,3],['paris','Île-de-France','fr',3,'plains',4,3],['burgundy','Burgund','fr',2,'hills',5,3],['provence','Provence','fr',2,'hills',6,4],
 ['portugal','Portugal','pt',2,'hills',0,5],['castile','Kastilien','es',3,'plains',1,5],['catalonia','Katalonien','es',2,'hills',2,4],['holland','Holland','br',2,'plains',4,2],['flanders','Flandern','fr',1,'plains',5,2],['hanover','Hannover','pr',2,'plains',6,2],
 ['brandenburg','Brandenburg','pr',3,'plains',7,2],['saxony','Sachsen','pr',2,'hills',7,3],['franken','Franken','ba',2,'hills',8,3],['altbayern','Altbayern','ba',3,'hills',8,4],['schwaben','Schwaben','ba',2,'hills',7,4],
-['bohemia','Böhmen','at',2,'mountain',8,2],['austria','Österreich','at',3,'hills',9,3],['tyrol','Tirol','at',1,'mountain',9,4],['swiss','Schweiz','at',1,'mountain',6,4],
+['bohemia','Böhmen','at',2,'mountain',8,2],['austria','Österreich','at',3,'hills',9,3],['tyrol','Tirol','at',1,'mountain',9,4],['swiss','Schweiz','at',1,'mountain',5,4],
 ['piedmont','Piemont','fr',1,'mountain',5,5],['tuscany','Toskana','tu',1,'hills',6,5],['naples','Neapel','na',2,'hills',7,6],
 ['poland','Warschau','pr',2,'plains',9,1],['belarus','Weißrussland','ru',3,'forest',10,1],['ukraine','Ukraine','ru',3,'plains',10,2],['moscow','Großrussland','ru',4,'forest',11,0],
 ['serbia','Serbien','ot',1,'hills',10,4],['rumelia','Rumelien','ot',3,'hills',11,4],['anatolia','Anatolien','ot',3,'hills',12,4],['levant','Syrien','ot',2,'desert',13,4],
@@ -29,7 +29,7 @@ for(const x of regions)for(const [dq,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-
  const n=byCoord.get(key(x.q+dq,x.r+dr));if(n)neighbours.get(x.id).push(n.id);
 }
 // Add a small number of historically plausible sea connections to make the board playable.
-[['england','brittany'],['england','holland'],['sweden','denmark'],['naples','tripoli'],['anatolia','egypt'],['morocco','portugal']].forEach(([a,b])=>{if(!neighbours.get(a).includes(b))neighbours.get(a).push(b);if(!neighbours.get(b).includes(a))neighbours.get(b).push(a)});
+[['scot','england'],['ireland','england'],['norway','sweden'],['norway','denmark'],['england','normandy'],['england','holland'],['england','brittany'],['sweden','denmark'],['holland','hanover'],['brandenburg','poland'],['bohemia','austria'],['provence','swiss'],['provence','piedmont'],['swiss','tyrol'],['swiss','schwaben'],['swiss','tuscany'],['piedmont','tuscany'],['tuscany','naples'],['schwaben','tyrol'],['austria','serbia'],['ukraine','rumelia'],['ukraine','moscow'],['naples','tripoli'],['anatolia','egypt'],['egypt','levant'],['tripoli','egypt'],['morocco','algiers'],['algiers','tunis'],['tunis','tripoli'],['morocco','portugal']].forEach(([a,b])=>{if(!neighbours.get(a).includes(b))neighbours.get(a).push(b);if(!neighbours.get(b).includes(a))neighbours.get(b).push(a)});
 const state={player:'fr',turn:1,active:'fr',selected:null,target:null,reinforcements:0,log:[],options:{left:'select',right:'context',confirm:true},gameOver:false};
 const fallbackStore={};
 function storageGet(key){try{return localStorage.getItem(key)}catch{return fallbackStore[key]??null}}
