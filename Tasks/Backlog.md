@@ -21,7 +21,7 @@
 - [x] TASK-004A: Create the first Godot main-menu scene.
 
 ## Later — units and battle presentation
-- [ ] TASK-030: Build a data-driven unit asset catalogue (infantry, cavalry, artillery, officers, flags and uniforms).
+- [x] TASK-030: Establish a data-driven unit asset catalogue and first placeholder sprite atlas (historical uniform refinement remains open).
 - [ ] TASK-031: Add selectable unit stacks and visual selection states.
 - [ ] TASK-032: Add historical battlefield scenes and automatic combat animations (formation, musket volley, reload, bayonet charge, cavalry, artillery).
 - [ ] TASK-033: Add audio, campaign polish, accessibility and performance testing.
