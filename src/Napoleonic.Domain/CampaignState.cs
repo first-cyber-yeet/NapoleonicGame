@@ -136,12 +136,10 @@ public sealed class CampaignState
         while (true)
         {
             ActiveFactionIndex = (ActiveFactionIndex + 1) % _turnOrder.Count;
-            if (ActiveFactionIndex == 0)
-                TurnNumber++;
-
             var factionId = ActiveFactionId;
             if (factionId == PlayerFactionId)
             {
+                TurnNumber++;
                 ReinforcementsRemaining = CalculateReinforcements(PlayerFactionId);
                 return;
             }
